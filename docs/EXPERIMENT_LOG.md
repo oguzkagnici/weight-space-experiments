@@ -1501,3 +1501,19 @@ Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; ques
 - No loop changes overall accuracy (all |z| < 2). The large log P gains (+0.45 to +0.49, z > 5) for L08-15 and L06-17 at β1.0 come mostly from flatter distributions: less probability on the hop-1 person, not more on the answer (2–8 hops: P(hop-1) 0.252 → 0.17–0.20, P(gold) unchanged at 0.15). The loss at 3 hops (35 → 22.5–25) has the same cause: on 2-cycle questions the hop-1 bias was what got them right.
 - One tentative gain: on 2-hop questions the mid-layer loops move answers from the hop-1 person to the right one. L06-17 β1.0 goes from 10% to 25% (+6/−0, P(gold) 0.136 → 0.193), L08-15 β1.0 to 22.5% (+5/−0), L08-15 β0.5 to 20% (+4/−0). This subset was picked after seeing the table, so it is a hypothesis: one extra pass through the middle layers may give one extra hop. Deeper chains get nothing, which fits that reading.
 - Next (D81): 160 fresh 2-hop questions (`nhop2c`) for the champion, L06-17 β1.0, L08-15 β1.0 and L08-15 β0.5, queued ahead of the slow benchmarks.
+
+#### D81 confirmation: 2-hop loop effect on fresh questions (2026-12-02, 16:50 UTC)
+
+`nhop2c`: 160 new 2-hop questions (same generator, unseen items). Rule set before the run: a config is confirmed if it beats the champion with z ≥ 2 on paired accuracy.
+
+| Subject | Acc (SE) | Diff vs champion (SE, z), +/− | log P(gold) (diff, z) | Picks hop-1 | P(gold) | P(hop-1) |
+|---|---|---|---|---|---|---|
+| champion | 9.4 (2.3) | — | −4.455 | 41.9 | 0.102 | 0.359 |
+| L06-17 β1.0 | 13.1 (2.7) | +3.8 (2.3, 1.61), +10/−4 | −3.830 (+0.63, 5.19) | 35.0 | 0.120 | 0.296 |
+| L08-15 β1.0 | 13.1 (2.7) | +3.8 (2.3, 1.61), +10/−4 | −3.285 (+1.17, 8.64) | 31.9 | 0.119 | 0.243 |
+| L08-15 β0.5 | 11.2 (2.5) | +1.9 (2.1, 0.90), +7/−4 | −3.973 (+0.48, 5.97) | 34.4 | 0.119 | 0.332 |
+
+- **Not confirmed.** No config reaches z 2. The direction holds (all three are above the champion), but the size shrinks from +12.5–15 points on the 40 picked questions to +2–4 on fresh ones: the first estimate was inflated by selection, as D81 expected.
+- What does replicate is the shift away from the first-hop person (P(hop-1) 0.36 → 0.24–0.33). Only a small part of that probability reaches the right answer (P(gold) 0.10 → 0.12); the rest spreads over the other options. Looping weakens the wrong one-hop answer more than it adds a second hop.
+- L08-15 ×2 β0.5 on `nhopmc` (finished 16:45): 22.5% vs 22.2%, +25/−24 (z 0.14); 2 hops 22.5%, the same profile as the other mid-layer loops.
+- Per D81, looping stays closed: one pass of looping does not reliably add a hop to this model, and it costs accuracy in thinking mode (D79). The baseline continues with `nhop`, `knk`, `graphwalks`, `mrcr8` for base and champion (`nhop` base started 16:48).
