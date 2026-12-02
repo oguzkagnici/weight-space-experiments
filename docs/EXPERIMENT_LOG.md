@@ -1468,7 +1468,7 @@ The three benchmarks from the GLM-5.4 post that run here (D77), thinking mode at
 - Timing: a full 198-question GPQA run takes about 6 h here (3.4 tokens/s per slot, 16 slots). The champion's run took 87 min only because the answer cache kept 134 answers through the 00:40 container restart.
 - GPQA answer files stay out of git (`.gitignore`, so the questions are not published); only these summary numbers are logged.
 
-#### Reasoning baseline (D80), part 1: `nhopmc` and loops (2026-12-02, 16:20 UTC)
+#### Reasoning baseline (D80), part 1: `nhopmc` and loops (2026-12-02, 16:00 UTC)
 
 `nhopmc`: 320 made-up "mentor" chains (16 people, 1–8 hops × 40), 10-option multiple choice, read from the letter distribution after "The answer is (" (no written reasoning). Chance is 10%. Loop configs run on top of the champion; the champion's direct answers are identical to base (its edits act only in thinking mode), so the pairing baseline is the same either way.
 
@@ -1483,7 +1483,7 @@ The three benchmarks from the GLM-5.4 post that run here (D77), thinking mode at
 | L04-11 β1.0 | 18.1 (2.2) | −3.093 | 0.997 | 42.5 | 12.5 | 12.5 | 10 | 17.5 | 17.5 | 15 | 17.5 | −4.1 (−1.73), +22/−35 | +0.05 (0.45) |
 | L12-19 β1.0 | 18.8 (2.2) | −3.425 | 0.999 | 40 | 12.5 | 22.5 | 7.5 | 15 | 15 | 20 | 17.5 | −3.4 (−1.77), +14/−25 | −0.28 (−3.28) |
 
-L08-15 ×2 β0.5 was still running at 16:20 and is reported with the confirmation set.
+L08-15 ×2 β0.5 was still running at 16:00 and is reported with the confirmation set.
 
 Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; questions where the hop-1 person is also the answer are left out):
 
