@@ -35,13 +35,16 @@ BENCHES = {
     "graphwalks": ("GraphWalks (openai/graphwalks), 80 bfs + 80 parents with prompts <= 9,000 tokens; official set F1", 160),
     "mrcr8": ("OpenAI MRCR 8-needle, shortest prompts (<= 28,000 tokens); non-thinking; SequenceMatcher with hash check", None),
     "nhop": ("synthetic lookup chains (30 people, one 'mentor' each), 2-16 hops, 30 per hop; thinking; exact name", None),
-    "nhop_direct": ("synthetic lookup chains (16 people), 1-8 hops, 40 per hop; non-thinking, answer only; exact name", None),
+    # nhop_direct (free answer, thinking off) was dropped after its base run: the model writes reasoning into the
+    # 16-token answer instead of a name (2.8%), which measures format, not reasoning. nhopmc replaces it.
+    "nhopmc": ("synthetic lookup chains (16 people), 1-8 hops, 40 per hop, 10 options; direct answer (letter "
+               "distribution after 'The answer is (', the MMLU-Pro screen protocol, PyTorch engine)", None),
     "knk": ("Knights and Knaves (K-and-K) test, 40 each of 3/5/7 people; thinking; every role right", None),
 }
 
 # D80: generation settings per benchmark (cap, prompt room, slots); long prompts get fewer slots (KV memory)
 RUN = {"graphwalks": (8192, 10240, 16), "mrcr8": (2048, 28672, 8), "nhop": (8192, 1024, 16),
-       "nhop_direct": (16, 1024, 16), "knk": (8192, 1024, 16)}
+       "knk": (8192, 1024, 16)}
 DL = "/home/user/data_dl"   # downloaded parquet/jsonl files (graphwalks, mrcr, knk), outside the repo
 NAME_ON = ["b", "d", "f", "g", "k", "l", "m", "n", "p", "r", "s", "t", "v", "z", "br", "dr", "gr", "kl", "st", "tr"]
 NAME_V = ["a", "e", "i", "o", "u", "ai", "ou"]
@@ -55,6 +58,30 @@ def _names(rng, k):
         n = "".join(rng.choice(NAME_ON) + rng.choice(NAME_V) for _ in range(rng.choice([2, 2, 3]))) + rng.choice(NAME_CODA)
         out.add(n.capitalize())
     return sorted(out)
+
+
+def nhopmc_question(i, hops, n_people=16):
+    """MC form of a lookup chain for the direct-answer engine. Distractors put the chain's own people first (the
+    intermediate hops, the hop after the answer, the start), then random others: the tempting wrong answers."""
+    rng = random.Random(f"nhopmc:{hops}:{i}")
+    people = _names(rng, n_people)
+    mentor = {p: rng.choice([q for q in people if q != p]) for p in people}
+    start = rng.choice(people)
+    chain = [start]
+    for _ in range(hops + 1):
+        chain.append(mentor[chain[-1]])
+    gold = chain[hops]
+    opts = [gold]
+    for c in chain[1:hops] + [chain[hops + 1], start] + rng.sample(people, len(people)):
+        if c not in opts and len(opts) < 10:
+            opts.append(c)
+    rng.shuffle(opts)
+    facts = [f"{p}'s mentor is {mentor[p]}." for p in people]
+    rng.shuffle(facts)
+    q = ("Here are some facts about a group of people. Each person has exactly one mentor.\n\n" + "\n".join(facts)
+         + f"\n\nWho is {('the mentor of ' * hops).strip()} {start}?")
+    return {"id": f"nhopmc_{hops}_{i:03d}", "category": f"nhop:{hops}", "src": "synthetic", "question": q,
+            "options": opts, "answer": "ABCDEFGHIJ"[opts.index(gold)], "answer_index": opts.index(gold)}
 
 
 def nhop_item(tag, i, n_people, hops, direct):
@@ -162,10 +189,15 @@ def prep(bench):
         for h in (2, 4, 8, 12, 16):
             for i in range(30):
                 items.append(nhop_item("nhop", i, 30, h, direct=False))
-    elif bench == "nhop_direct":
-        for h in range(1, 9):
-            for i in range(40):
-                items.append(nhop_item("nhopd", i, 16, h, direct=True))
+    elif bench == "nhopmc":
+        from .data import REASON_FILE
+        qs = [nhopmc_question(i, h) for h in range(1, 9) for i in range(40)]
+        keep = [l for l in open(REASON_FILE)] if os.path.exists(REASON_FILE) else []
+        keep = [l for l in keep if not json.loads(l)["id"].startswith("nhopmc_")]
+        with open(REASON_FILE, "w") as f:
+            for l in keep: f.write(l)
+            for q in qs: f.write(json.dumps(q) + "\n")
+        items = [{"id": q["id"], "meta": {"hops": int(q["category"].split(":")[1])}} for q in qs]
     elif bench == "knk":
         for n in (3, 5, 7):
             rows = [json.loads(l) for l in open(os.path.join(DL, "knk", "test", f"people{n}_num100.jsonl"))]
@@ -208,6 +240,14 @@ def queue(bench, who, cap=None, priority=2, room=None, parallel=None):
     items_file = os.path.join(BDIR, bench, "items.jsonl")
     if not os.path.exists(items_file):
         prep(bench)
+    if bench == "nhopmc":   # direct-answer engine job (type "eval"), like the MMLU-Pro screen
+        from .ga import enqueue_eval
+        out = os.path.join(BDIR, bench, f"{who}_direct.jsonl")
+        if os.path.exists(out):
+            print("exists:", out); return
+        ids = [json.loads(l)["id"] for l in open(items_file)]
+        enqueue_eval(f"bench_nhopmc_{who}", weights, ids, out, priority); print("queued", f"bench_nhopmc_{who}")
+        return
     out = out_path(bench, who, cap)
     if os.path.exists(out):
         print("exists:", out); return
@@ -355,7 +395,7 @@ def score(bench, rows, items):
         return score_ifbench(rows, items)
     f = {"gsm8k": score_gsm8k, "medqa": score_mc, "math500": score_math, "gsm8k_boxed": score_math,
          "aime25": score_math, "graphwalks": score_graphwalks, "mrcr8": score_mrcr, "nhop": score_nhop,
-         "nhop_direct": score_nhop, "knk": score_knk}[bench]
+         "knk": score_knk}[bench]
     res = {}
     for it in items:
         r = rows[it["id"]]
@@ -374,7 +414,35 @@ def _paired(a, b, key="correct"):
             "plus": sum(x > 0 for x in d), "minus": sum(x < 0 for x in d)}
 
 
+def grade_mc(bench, whos):
+    """nhopmc: accuracy (argmax letter) and mean log P(gold letter), per hop count; later subjects paired with the first."""
+    items = [json.loads(l) for l in open(os.path.join(BDIR, bench, "items.jsonl"))]
+    hop = {it["id"]: it["meta"]["hops"] for it in items}
+    res = {}
+    for w in whos:
+        name, _ = _who(w); p = os.path.join(BDIR, bench, f"{name}_direct.jsonl")
+        if not os.path.exists(p):
+            print(f"{w}: not run yet ({p})"); continue
+        rows = {r["id"]: r for r in map(json.loads, open(p))}
+        n = len(rows); acc = sum(r["correct"] for r in rows.values()) / n
+        by = {}
+        for i, r in rows.items():
+            by.setdefault(hop[i], []).append(r["correct"])
+        summ = {"n": n, "acc": round(100 * acc, 2), "se": round(100 * math.sqrt(acc * (1 - acc) / n), 2),
+                "logp_gold": round(sum(r["logp_correct"] for r in rows.values()) / n, 3),
+                "letter_mass": round(sum(r["letter_mass"] for r in rows.values()) / n, 3),
+                "by_hops": {str(k): round(100 * sum(v) / len(v), 1) for k, v in sorted(by.items())}}
+        res[w] = (summ, rows); print(f"{w} ({name}): {json.dumps(summ)}")
+    names = list(res)
+    for w in names[1:]:
+        a, b = res[names[0]][1], res[w][1]
+        print(f"{w} vs {names[0]} (paired): acc", json.dumps(_paired(a, b)), "logp", json.dumps(_paired(a, b, "logp_correct")))
+    return res
+
+
 def grade(bench, whos=("base", "champion"), cap=8192, write=True):
+    if bench == "nhopmc":
+        return grade_mc(bench, whos)
     items = [json.loads(l) for l in open(os.path.join(BDIR, bench, "items.jsonl"))]
     res = {}
     for w in whos:
@@ -393,8 +461,8 @@ def grade(bench, whos=("base", "champion"), cap=8192, write=True):
             summ["inst_strict"] = round(100 * sum(inst) / len(inst), 2); summ["inst_loose"] = round(100 * sum(il) / len(il), 2)
         if bench in ("graphwalks", "mrcr8"):
             summ["mean_score"] = round(100 * sum(s["f1"] for s in sc.values()) / n, 2)
-        if bench in ("nhop", "nhop_direct", "knk", "graphwalks"):
-            key = {"nhop": "hops", "nhop_direct": "hops", "knk": "people", "graphwalks": "type"}[bench]
+        if bench in ("nhop", "knk", "graphwalks"):
+            key = {"nhop": "hops", "knk": "people", "graphwalks": "type"}[bench]
             by = {}
             for it in items:
                 by.setdefault(it["meta"][key], []).append(sc[it["id"]]["correct"])

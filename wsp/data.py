@@ -34,6 +34,7 @@ def build_splits():
 
 
 GPQA_FILE = os.path.join(DATA, "gpqa_diamond.jsonl")
+REASON_FILE = os.path.join(DATA, "reason_mc.jsonl")   # D80: synthetic reasoning questions in MC form (wsp.bench)
 
 
 def build_gpqa():
@@ -60,13 +61,13 @@ _QLOCK = threading.Lock()
 def questions():
     """All questions by id (thread-safe; reloads if the data files change)."""
     global _Q, _QSIG
-    sig = tuple(os.path.getmtime(f) if os.path.exists(f) else 0 for f in (QFILE, GPQA_FILE))
+    sig = tuple(os.path.getmtime(f) if os.path.exists(f) else 0 for f in (QFILE, GPQA_FILE, REASON_FILE))
     if _Q is not None and sig == _QSIG:
         return _Q
     with _QLOCK:
         if _Q is None or sig != _QSIG:
             new = {}
-            for fn in (QFILE, GPQA_FILE):
+            for fn in (QFILE, GPQA_FILE, REASON_FILE):
                 if os.path.exists(fn):
                     for line in open(fn):
                         q = json.loads(line); new[q["id"]] = q
