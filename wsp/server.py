@@ -168,7 +168,7 @@ class Server:
         cap = job.get("cap") or gen.THINK_CAP; room = job.get("room", 1024)
         self.beat(f"bench {job['bench']}: {len(items)} items with {key}")
         cpath = os.path.join(CACHE, f"bench_{job['bench']}_{key}_cap{cap}_{gen.ENGINE_TAG}.jsonl")
-        rows = gen.generate_bench(self.llama, path, items, cpath, cap, room)
+        rows = gen.generate_bench(self.llama, path, items, cpath, cap, room, job.get("parallel", gen.PARALLEL))
         os.makedirs(os.path.dirname(job["out"]), exist_ok=True)
         with open(job["out"], "w") as f:
             for r in rows: f.write(json.dumps(r) + "\n")

@@ -31,7 +31,52 @@ BENCHES = {
     # D78: from the GLM-5.4 loop ablation (GPQA-Diamond runs through `ga heldout --set gpqa --cap 8192`)
     "aime25": ("AIME 2025, all 30 problems (math-ai/aime25); last \\boxed{} vs integer gold with math-verify", None),
     "ifbench": ("IFBench test, all 300 prompts; official AllenAI checker, strict and loose", None),
+    # D80: reasoning suite (knowledge-light, multi-hop), after the Inkling 2 Mini post
+    "graphwalks": ("GraphWalks (openai/graphwalks), 80 bfs + 80 parents with prompts <= 9,000 tokens; official set F1", 160),
+    "mrcr8": ("OpenAI MRCR 8-needle, shortest prompts (<= 28,000 tokens); non-thinking; SequenceMatcher with hash check", None),
+    "nhop": ("synthetic lookup chains (30 people, one 'mentor' each), 2-16 hops, 30 per hop; thinking; exact name", None),
+    "nhop_direct": ("synthetic lookup chains (16 people), 1-8 hops, 40 per hop; non-thinking, answer only; exact name", None),
+    "knk": ("Knights and Knaves (K-and-K) test, 40 each of 3/5/7 people; thinking; every role right", None),
 }
+
+# D80: generation settings per benchmark (cap, prompt room, slots); long prompts get fewer slots (KV memory)
+RUN = {"graphwalks": (8192, 10240, 16), "mrcr8": (2048, 28672, 8), "nhop": (8192, 1024, 16),
+       "nhop_direct": (16, 1024, 16), "knk": (8192, 1024, 16)}
+DL = "/home/user/data_dl"   # downloaded parquet/jsonl files (graphwalks, mrcr, knk), outside the repo
+NAME_ON = ["b", "d", "f", "g", "k", "l", "m", "n", "p", "r", "s", "t", "v", "z", "br", "dr", "gr", "kl", "st", "tr"]
+NAME_V = ["a", "e", "i", "o", "u", "ai", "ou"]
+NAME_CODA = ["", "n", "r", "l", "s", "m", "th", "x"]
+
+
+def _names(rng, k):
+    """k distinct made-up names (two or three syllables), so no fact can be recalled from pretraining."""
+    out = set()
+    while len(out) < k:
+        n = "".join(rng.choice(NAME_ON) + rng.choice(NAME_V) for _ in range(rng.choice([2, 2, 3]))) + rng.choice(NAME_CODA)
+        out.add(n.capitalize())
+    return sorted(out)
+
+
+def nhop_item(tag, i, n_people, hops, direct):
+    """One lookup-chain question: every person has exactly one mentor (a random other person); ask for the h-th mentor."""
+    rng = random.Random(f"{tag}:{i}")
+    people = _names(rng, n_people)
+    mentor = {p: rng.choice([q for q in people if q != p]) for p in people}
+    start = rng.choice(people)
+    x = start
+    for _ in range(hops):
+        x = mentor[x]
+    facts = [f"{p}'s mentor is {mentor[p]}." for p in people]
+    rng.shuffle(facts)
+    chain = "the mentor of " * hops
+    q = f"Who is {chain.strip()} {start}?"
+    head = "Here are some facts about a group of people. Each person has exactly one mentor.\n\n" + "\n".join(facts) + "\n\n"
+    if direct:
+        content = head + q + "\nReply with the name only."
+    else:
+        content = head + q + '\n\nThink step by step, then finish with "The answer is NAME".'
+    return {"id": f"{tag}:{hops}:{i}", "messages": [{"role": "user", "content": content}], "think": not direct,
+            "meta": {"gold": x, "hops": hops, "people": people}}
 
 
 def _token():
@@ -86,6 +131,50 @@ def prep(bench):
         for r in map(json.loads, open(os.path.join(IFBENCH_SRC, "data", "IFBench_test.jsonl"))):
             items.append({"id": f"ifbench:{r['key']}", "messages": [{"role": "user", "content": r["prompt"]}],
                           "meta": {"key": r["key"], "instruction_id_list": r["instruction_id_list"], "kwargs": r["kwargs"]}})
+    elif bench == "graphwalks":
+        import pandas as pd
+        from transformers import AutoTokenizer
+        tk = AutoTokenizer.from_pretrained("/home/user/models/LFM3-1.7B")
+        g = pd.read_parquet(os.path.join(DL, "graphwalks", "graphwalks_128k_and_shorter.parquet"))
+        g = g[g.prompt_chars < 20000].reset_index()
+        g["ntok"] = [len(tk(x).input_ids) for x in g.prompt]
+        g = g[g.ntok <= 9000]
+        for typ in ("bfs", "parents"):
+            sub = g[g.problem_type == typ].sort_values("index")
+            rows = [r for _, r in sub.iterrows()]
+            for _, r in _sample(rows, 80, f"graphwalks:{typ}"):
+                items.append({"id": f"graphwalks:{r['index']}", "messages": [{"role": "user", "content": r.prompt}],
+                              "meta": {"gold": list(r.answer_nodes), "type": typ, "ntok": int(r.ntok)}})
+    elif bench == "mrcr8":
+        import pandas as pd
+        from transformers import AutoTokenizer
+        tk = AutoTokenizer.from_pretrained("/home/user/models/LFM3-1.7B")
+        m = pd.read_parquet(os.path.join(DL, "mrcr", "8needle", "8needle_0.parquet"))
+        m = m[m.n_chars < 128000].reset_index()
+        for _, r in m.iterrows():
+            msgs = json.loads(r.prompt)
+            ntok = sum(len(tk(x["content"]).input_ids) + 4 for x in msgs)
+            if ntok <= 28000:
+                items.append({"id": f"mrcr8:{r['index']}", "messages": msgs, "think": False,
+                              "meta": {"gold": r.answer, "hash": r.random_string_to_prepend, "ntok": ntok,
+                                       "desired_msg_index": int(r.desired_msg_index), "total_messages": int(r.total_messages)}})
+    elif bench == "nhop":
+        for h in (2, 4, 8, 12, 16):
+            for i in range(30):
+                items.append(nhop_item("nhop", i, 30, h, direct=False))
+    elif bench == "nhop_direct":
+        for h in range(1, 9):
+            for i in range(40):
+                items.append(nhop_item("nhopd", i, 16, h, direct=True))
+    elif bench == "knk":
+        for n in (3, 5, 7):
+            rows = [json.loads(l) for l in open(os.path.join(DL, "knk", "test", f"people{n}_num100.jsonl"))]
+            for i, r in _sample(rows, 40, f"knk:{n}"):
+                fmt = "\n".join(f"({k + 1}) {nm} is a knight/knave" for k, nm in enumerate(r["names"]))
+                content = (r["quiz"] + "\n\nThink step by step, then finish with your conclusion in exactly this format, "
+                           "one line per person, choosing knight or knave:\nCONCLUSION:\n" + fmt)
+                items.append({"id": f"knk:{n}:{i}", "messages": [{"role": "user", "content": content}],
+                              "meta": {"names": r["names"], "solution": r["solution"], "people": n}})
     else:
         sys.exit(f"unknown bench {bench}")
     os.makedirs(os.path.join(BDIR, bench), exist_ok=True)
@@ -96,6 +185,12 @@ def prep(bench):
 
 
 def _who(who):
+    """base | champion | <champion name> | loop:<config> (D80: champion + runs/loop/configs/<config>/loop.json)."""
+    if who.startswith("loop:"):
+        champ = json.load(open(os.path.join(ROOT, "runs", "ga_state.json")))["champion"]
+        name = who.split(":", 1)[1]
+        return f"loop_{name}", [os.path.join(ROOT, "runs", "champions", champ, "weights"),
+                                os.path.join(ROOT, "runs", "loop", "configs", name)]
     if who == "champion":
         who = json.load(open(os.path.join(ROOT, "runs", "ga_state.json")))["champion"]
     w = [] if who == "base" else [os.path.join(ROOT, "runs", "champions", who, "weights")]
@@ -106,8 +201,10 @@ def out_path(bench, who, cap):
     return os.path.join(BDIR, bench, f"{who}_cap{cap}.jsonl")
 
 
-def queue(bench, who, cap=8192, priority=2, room=1024):
+def queue(bench, who, cap=None, priority=2, room=None, parallel=None):
     who, weights = _who(who)
+    dc, dr, dp = RUN.get(bench, (8192, 1024, 16))
+    cap = cap or dc; room = room or dr; parallel = parallel or dp
     items_file = os.path.join(BDIR, bench, "items.jsonl")
     if not os.path.exists(items_file):
         prep(bench)
@@ -116,7 +213,7 @@ def queue(bench, who, cap=8192, priority=2, room=1024):
         print("exists:", out); return
     jid = f"bench_{bench}_{who}_cap{cap}"
     job = {"id": jid, "type": "bench", "bench": bench, "priority": priority, "created": time.time(),
-           "weights": weights, "items_file": items_file, "cap": cap, "room": room, "out": out}
+           "weights": weights, "items_file": items_file, "cap": cap, "room": room, "parallel": parallel, "out": out}
     p = os.path.join(QUEUE, "pending", jid + ".json")
     json.dump(job, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
     print("queued", jid)
@@ -203,13 +300,62 @@ def score_ifbench(rows, items):
     return out
 
 
+def score_graphwalks(row, meta):
+    """Official GraphWalks extraction (last line of the response must hold 'Final Answer: [...]') and set F1."""
+    line = (row["content"] or "").strip().split("\n")[-1]
+    truth = set(meta["gold"])
+    m = re.search(r"\[.*\]", line) if "Final Answer:" in line else None
+    if not m:
+        return {"correct": 0, "f1": 0.0, "parsed": 0}
+    got = {x.strip() for x in m.group(0).strip("[]").split(",") if x.strip()}
+    if not got and not truth:
+        return {"correct": 1, "f1": 1.0, "parsed": 1}
+    ov = len(got & truth); rec = ov / len(truth) if truth else 0; pre = ov / len(got) if got else 0
+    f1 = 2 * rec * pre / (rec + pre) if rec + pre else 0.0
+    return {"correct": int(got == truth), "f1": f1, "parsed": 1}
+
+
+def score_mrcr(row, meta):
+    """OpenAI MRCR: 0 unless the reply starts with the hash; else SequenceMatcher ratio of the rest to the gold."""
+    from difflib import SequenceMatcher
+    resp = row["content"] or ""; h = meta["hash"]
+    if not resp.startswith(h):
+        return {"correct": 0, "f1": 0.0, "parsed": 0}
+    r = SequenceMatcher(None, resp.removeprefix(h), meta["gold"].removeprefix(h)).ratio()
+    return {"correct": int(r >= 0.99), "f1": r, "parsed": 1}
+
+
+def score_nhop(row, meta):
+    txt = (row["content"] or "").strip()
+    m = re.findall(r"answer is\W*([A-Z][a-z]+)", txt)
+    if m:
+        pred = m[-1]
+    else:   # direct mode: the reply is the name; take the first known name in it
+        found = [w for w in re.findall(r"[A-Z][a-z]+", txt) if w in meta["people"]]
+        pred = found[0] if found else None
+    return {"correct": int(pred == meta["gold"]), "pred": pred}
+
+
+def score_knk(row, meta):
+    txt = row["content"] or ""
+    if "CONCLUSION" in txt.upper():
+        txt = txt[txt.upper().rfind("CONCLUSION"):]
+    ok = 1; got = []
+    for nm, knight in zip(meta["names"], meta["solution"]):
+        m = re.findall(rf"\b{re.escape(nm)}\b[^\n]*?\b(knight|knave)", txt, re.I)
+        g = m[-1].lower() if m else None
+        got.append(g); ok &= int(g == ("knight" if knight else "knave"))
+    return {"correct": ok, "pred": got}
+
+
 def score(bench, rows, items):
     if bench == "ifeval":
         return score_ifeval(rows, items)
     if bench == "ifbench":
         return score_ifbench(rows, items)
     f = {"gsm8k": score_gsm8k, "medqa": score_mc, "math500": score_math, "gsm8k_boxed": score_math,
-         "aime25": score_math}[bench]
+         "aime25": score_math, "graphwalks": score_graphwalks, "mrcr8": score_mrcr, "nhop": score_nhop,
+         "nhop_direct": score_nhop, "knk": score_knk}[bench]
     res = {}
     for it in items:
         r = rows[it["id"]]
@@ -245,6 +391,14 @@ def grade(bench, whos=("base", "champion"), cap=8192, write=True):
             summ["prompt_loose"] = round(100 * sum(s["loose"] for s in sc.values()) / n, 2)
             inst = [x for s in sc.values() for x in s["inst_strict"]]; il = [x for s in sc.values() for x in s["inst_loose"]]
             summ["inst_strict"] = round(100 * sum(inst) / len(inst), 2); summ["inst_loose"] = round(100 * sum(il) / len(il), 2)
+        if bench in ("graphwalks", "mrcr8"):
+            summ["mean_score"] = round(100 * sum(s["f1"] for s in sc.values()) / n, 2)
+        if bench in ("nhop", "nhop_direct", "knk", "graphwalks"):
+            key = {"nhop": "hops", "nhop_direct": "hops", "knk": "people", "graphwalks": "type"}[bench]
+            by = {}
+            for it in items:
+                by.setdefault(it["meta"][key], []).append(sc[it["id"]]["correct"])
+            summ["by_" + key] = {str(k): round(100 * sum(v) / len(v), 1) for k, v in sorted(by.items())}
         for i in sc:
             sc[i]["cut"] = rows[i]["cut"]; sc[i]["tokens"] = rows[i]["tokens"]
         res[w] = (summ, sc)
@@ -254,6 +408,8 @@ def grade(bench, whos=("base", "champion"), cap=8192, write=True):
         print("champion vs base (paired):", json.dumps(pr))
         if bench in ("ifeval", "ifbench"):
             print("  loose:", json.dumps(_paired(res["base"][1], res["champion"][1], "loose")))
+        if bench in ("graphwalks", "mrcr8"):
+            print("  score (F1 / ratio):", json.dumps(_paired(res["base"][1], res["champion"][1], "f1")))
         if write:
             json.dump({"bench": bench, "cap": cap, "summary": {w: v[0] for w, v in res.items()}, "paired": pr,
                        "scores": {w: v[1] for w, v in res.items()}},
@@ -264,13 +420,14 @@ def grade(bench, whos=("base", "champion"), cap=8192, write=True):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prep", "queue", "grade"]); ap.add_argument("bench", choices=list(BENCHES))
-    ap.add_argument("who", nargs="?", default="base,champion"); ap.add_argument("--cap", type=int, default=8192)
-    ap.add_argument("--priority", type=int, default=2); ap.add_argument("--room", type=int, default=1024)
+    ap.add_argument("who", nargs="?", default="base,champion"); ap.add_argument("--cap", type=int, default=None)
+    ap.add_argument("--priority", type=int, default=2); ap.add_argument("--room", type=int, default=None)
+    ap.add_argument("--parallel", type=int, default=None)
     a = ap.parse_args()
     if a.cmd == "prep":
         prep(a.bench)
     elif a.cmd == "queue":
         for w in a.who.split(","):
-            queue(a.bench, w, a.cap, a.priority, a.room)
+            queue(a.bench, w, a.cap, a.priority, a.room, a.parallel)
     else:
-        grade(a.bench, a.who.split(","), a.cap)
+        grade(a.bench, a.who.split(","), a.cap or RUN.get(a.bench, (8192,))[0])

@@ -407,3 +407,23 @@ The user approved all three proposals after D77: a looping track inside this exp
 - Stage 2 (thinking, 8,192 tokens, holdout48): L10-13 β0.5 −6.2 (z −1.35), L04-11 β0.5 −16.7 (z −2.42), L04-11 β1.0 −27.1 (z −3.80). No config is level, so none goes to the 256-question selection (the D65 rule needs z ≥ +2).
 - Not run: L08-15 β1.0 (undamped β1.0 was the worst in both stages; it is parked in `queue/held/`). Smaller β (e.g. 0.25) or narrower spans were not tried: the measured loss is monotone in the amount of looping, and β → 0 returns the champion exactly, so a milder loop can only land between −6 and 0.
 - Reading: without trained gates, an extra pass over the champion's own layers shifts the residual stream away from what the later layers and the thinking-mode habits were tuned for. The model stays fluent but hesitates more ("Wait" up to 3× as often) and runs out of tokens. GLM-5.4's gains came with continued training, which our ruleset excludes. The loop code stays in `wsp/loop.py` (loop.json in an edit dir) for any later use.
+
+### D80 (2026-12-02): Shift the target to reasoning; a knowledge-light reasoning baseline first
+
+The user moved the goal (same experiment, same rules): small training-free edits cannot add knowledge, so the target becomes reasoning ability, not MMLU-Pro or GPQA scores. The prompt was Thinking Machines' Inkling 2 Mini post: its looped middle layers help multi-hop and long-context reasoning (GraphWalks, MRCR, N-Hop Lookup, answers without written reasoning) and leave closed-book knowledge unchanged. The user also widened editor freedom: editors apply whatever change they judge could help (looping included, when they judge it meaningful), within the existing rules (no training, no learned weight updates).
+
+- **Step 1 (this decision): baseline the reasoning suite** on base and champion, all via `wsp.bench` (fixed seeds, det1 llama.cpp Q8_0, a trace cut at the cap scores 0):
+
+| Bench | Items | Mode, cap | What it tests |
+|---|---|---|---|
+| `nhop_direct` | 320: 16 made-up people, one "mentor" each, 1–8 hops × 40 | thinking off, 16 tokens, name only | multi-hop lookup inside one forward pass (Inkling's no-CoT / N-Hop axis) |
+| `nhop` | 150: 30 people, 2/4/8/12/16 hops × 30 | thinking, 8,192 | the same chains with written reasoning |
+| `knk` | 120: Knights and Knaves (K-and-K test), 40 each of 3/5/7 people | thinking, 8,192 | deductive logic, no knowledge |
+| `graphwalks` | 160: `openai/graphwalks` ≤ 9,000-token prompts (about 1k/2k/4k/8k), 80 BFS + 80 parents | thinking, 8,192; 16 slots, room 10,240 | multi-hop over an in-context graph; official set F1 and exact match |
+| `mrcr8` | 65: OpenAI MRCR 8-needle, all 8needle_0 prompts ≤ 28,000 tokens (16.7k–27.7k) | thinking off, 2,048; 8 slots, room 28,672 | long-context ordering / co-reference; official SequenceMatcher with hash check |
+
+  - "MRCR v2" as named by Inkling has no public dataset that I found; OpenAI's public MRCR (same 8-needle task) stands in. Inkling's lengths (256k+) are not feasible here: prompt reading runs at ~100–400 tokens/s on 4 cores.
+  - Made-up names (syllable strings) make `nhop` knowledge-free and let any number of fresh questions be generated (seeded by id), which suits later selection.
+  - Memory: measured 16 slots × 24,576 context = 8.7 GB resident with the Q8 model, so long-prompt benches use fewer slots (new job field `parallel`; `gen.LlamaServer.ensure` takes it). New item field `think: false` sends `enable_thinking: false` to the chat template.
+- **Loops get re-tested where the post says they help.** D79 closed looping on MMLU-Pro thinking mode; it never measured multi-hop or answers without written reasoning. `wsp.bench` accepts `loop:<config>` (champion + `runs/loop/configs/<config>`); configs go on `nhop_direct` first (minutes per config), and only those that help go on to the slow benches.
+- **Step 2 (after the baseline, with the user):** a reasoning-based selection score for generation 15 (fresh `nhop`-style items each generation plus GraphWalks), with MMLU-Pro and GSM8K as guards only.
