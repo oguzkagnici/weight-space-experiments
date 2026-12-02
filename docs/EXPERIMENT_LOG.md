@@ -1467,3 +1467,37 @@ The three benchmarks from the GLM-5.4 post that run here (D77), thinking mode at
 - The short-cap GPQA runs from earlier (3,072 tokens: base 12.6%, champion 19.2%, with 76–85% cut) are superseded by these.
 - Timing: a full 198-question GPQA run takes about 6 h here (3.4 tokens/s per slot, 16 slots). The champion's run took 87 min only because the answer cache kept 134 answers through the 00:40 container restart.
 - GPQA answer files stay out of git (`.gitignore`, so the questions are not published); only these summary numbers are logged.
+
+#### Reasoning baseline (D80), part 1: `nhopmc` and loops (2026-12-02, 16:20 UTC)
+
+`nhopmc`: 320 made-up "mentor" chains (16 people, 1–8 hops × 40), 10-option multiple choice, read from the letter distribution after "The answer is (" (no written reasoning). Chance is 10%. Loop configs run on top of the champion; the champion's direct answers are identical to base (its edits act only in thinking mode), so the pairing baseline is the same either way.
+
+| Subject | Acc (SE) | log P(gold) | Letter mass | 1 hop | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Acc diff vs champion (z), +/− | log P diff (z) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 22.2 (2.3) | −3.145 | 0.997 | 45 | 10 | 35 | 10 | 22.5 | 10 | 20 | 25 | — | — |
+| champion | 22.2 (2.3) | −3.144 | 0.997 | 45 | 10 | 35 | 10 | 22.5 | 10 | 20 | 25 | 0, +0/−0 | +0.001 (1.48) |
+| L08-15 β1.0 | 20.6 (2.3) | −2.650 | 0.933 | 50 | 22.5 | 25 | 15 | 17.5 | 7.5 | 10 | 17.5 | −1.6 (−0.65), +27/−32 | +0.49 (5.88) |
+| L08-15 β0.5 | 22.8 (2.4) | −2.891 | 0.993 | 47.5 | 20 | 25 | 10 | 25 | 12.5 | 17.5 | 25 | +0.6 (0.36), +16/−14 | +0.25 (5.39) |
+| L06-17 β1.0 | 21.9 (2.3) | −2.695 | 0.977 | 42.5 | 25 | 22.5 | 10 | 15 | 15 | 22.5 | 22.5 | −0.3 (−0.14), +25/−26 | +0.45 (5.32) |
+| L10-13 β1.0 | 21.6 (2.3) | −3.297 | 0.984 | 37.5 | 17.5 | 30 | 7.5 | 20 | 12.5 | 20 | 27.5 | −0.6 (−0.26), +29/−31 | −0.15 (−1.58) |
+| L04-11 β1.0 | 18.1 (2.2) | −3.093 | 0.997 | 42.5 | 12.5 | 12.5 | 10 | 17.5 | 17.5 | 15 | 17.5 | −4.1 (−1.73), +22/−35 | +0.05 (0.45) |
+| L12-19 β1.0 | 18.8 (2.2) | −3.425 | 0.999 | 40 | 12.5 | 22.5 | 7.5 | 15 | 15 | 20 | 17.5 | −3.4 (−1.77), +14/−25 | −0.28 (−3.28) |
+
+L08-15 ×2 β0.5 was still running at 16:20 and is reported with the confirmation set.
+
+Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; questions where the hop-1 person is also the answer are left out):
+
+| Subject | 2 hops (n 40): acc / picks hop-1 / P(gold) / P(hop-1) | 2–8 hops (n 256): acc / picks hop-1 / P(gold) / P(hop-1) |
+|---|---|---|
+| base | 10.0 / 50.0 / 0.136 / 0.390 | 16.8 / 28.5 / 0.154 / 0.252 |
+| L08-15 β1.0 | 22.5 / 35.0 / 0.168 / 0.283 | 16.8 / 17.6 / 0.145 / 0.169 |
+| L08-15 β0.5 | 20.0 / 45.0 / 0.166 / 0.374 | 18.4 / 24.2 / 0.155 / 0.226 |
+| L06-17 β1.0 | 25.0 / 35.0 / 0.193 / 0.296 | 16.4 / 23.8 / 0.148 / 0.195 |
+| L10-13 β1.0 | 17.5 / 35.0 / 0.158 / 0.326 | 17.6 / 23.4 / 0.154 / 0.199 |
+| L04-11 β1.0 | 12.5 / 40.0 / 0.107 / 0.293 | 12.5 / 21.1 / 0.123 / 0.174 |
+| L12-19 β1.0 | 12.5 / 35.0 / 0.133 / 0.321 | 13.3 / 22.7 / 0.139 / 0.216 |
+
+- Base does one lookup per forward pass. At 1 hop it is right 45% of the time; at 2 hops it names the hop-1 person half the time and is right 10% (chance). Its log P(gold) of −3.14 is below uniform (−2.30): it is confidently wrong, mostly on the hop-1 person. The bump at odd hop counts (3 hops: 35%) comes from 2-cycles in the random mentor graph, where the hop-1 person is also the answer.
+- No loop changes overall accuracy (all |z| < 2). The large log P gains (+0.45 to +0.49, z > 5) for L08-15 and L06-17 at β1.0 come mostly from flatter distributions: less probability on the hop-1 person, not more on the answer (2–8 hops: P(hop-1) 0.252 → 0.17–0.20, P(gold) unchanged at 0.15). The loss at 3 hops (35 → 22.5–25) has the same cause: on 2-cycle questions the hop-1 bias was what got them right.
+- One tentative gain: on 2-hop questions the mid-layer loops move answers from the hop-1 person to the right one. L06-17 β1.0 goes from 10% to 25% (+6/−0, P(gold) 0.136 → 0.193), L08-15 β1.0 to 22.5% (+5/−0), L08-15 β0.5 to 20% (+4/−0). This subset was picked after seeing the table, so it is a hypothesis: one extra pass through the middle layers may give one extra hop. Deeper chains get nothing, which fits that reading.
+- Next (D81): 160 fresh 2-hop questions (`nhop2c`) for the champion, L06-17 β1.0, L08-15 β1.0 and L08-15 β0.5, queued ahead of the slow benchmarks.

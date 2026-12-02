@@ -567,3 +567,9 @@ Two editors (Opus 5.5 fork, Fable 5.2) independently examined the parent's think
 - Thinking mode at 8,192 tokens, paired with base: AIME25 +10.0 (26.7 → 36.7, +3/−0), GPQA-Diamond +4.5 (36.9 → 41.4, +20/−11), IFBench prompt-strict −2.0 (45.0 → 43.0, +26/−32). No single result reaches z 2.
 - Evolved only on MMLU-Pro, the champion's gain carries over to two unseen reasoning benchmarks, and on both it comes the same way: more answers finish inside the token limit (GPQA: base alone cut on 26 questions, the champion alone on 11). Among answers both models finish, GPQA accuracy is about level (66 vs 63 of 82).
 - Instruction following (IFBench) is unchanged: the edits made the model reason more efficiently, not follow formats better.
+
+## Multi-hop lookup without written reasoning (D80–D81)
+
+- LFM3-1.7B answers a one-step lookup from in-context facts ("X's mentor is Y") in a single forward pass about half the time (45% at 1 hop, 10 options), but not a two-step one: at 2 hops it names the first-hop person half the time and is right at chance (10%), and confidently so (log P(gold) −3.14, worse than uniform). In this setting it does one lookup per pass.
+- The champion's edits change none of this; they act only in thinking mode.
+- Repeating the middle layers once (layers 6–17 or 8–15 run twice) lowers the pull toward the first-hop person on every chain length. On 2-hop questions some of that probability moves to the right answer (10% → 20–25% on 40 questions, picked after looking; a fresh confirmation set is running). Longer chains get no gain, and repeating early (4–11) or late (12–19) layers hurts. If the 2-hop gain holds, it is the effect the Inkling post credits looping with, at the scale of one extra hop.

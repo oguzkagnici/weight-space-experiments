@@ -39,8 +39,12 @@ BENCHES = {
     # 16-token answer instead of a name (2.8%), which measures format, not reasoning. nhopmc replaces it.
     "nhopmc": ("synthetic lookup chains (16 people), 1-8 hops, 40 per hop, 10 options; direct answer (letter "
                "distribution after 'The answer is (', the MMLU-Pro screen protocol, PyTorch engine)", None),
+    # D81: confirmation set for the 2-hop loop effect seen on nhopmc (found after looking, so it needs fresh items)
+    "nhop2c": ("fresh 2-hop lookup chains, same generator as nhopmc (items 100-259, unseen); direct answer", None),
     "knk": ("Knights and Knaves (K-and-K) test, 40 each of 3/5/7 people; thinking; every role right", None),
 }
+
+MC_BENCHES = ("nhopmc", "nhop2c")
 
 # D80: generation settings per benchmark (cap, prompt room, slots); long prompts get fewer slots (KV memory)
 RUN = {"graphwalks": (8192, 10240, 16), "mrcr8": (2048, 28672, 8), "nhop": (8192, 1024, 16),
@@ -60,7 +64,7 @@ def _names(rng, k):
     return sorted(out)
 
 
-def nhopmc_question(i, hops, n_people=16):
+def nhopmc_question(i, hops, n_people=16, tag="nhopmc"):
     """MC form of a lookup chain for the direct-answer engine. Distractors put the chain's own people first (the
     intermediate hops, the hop after the answer, the start), then random others: the tempting wrong answers."""
     rng = random.Random(f"nhopmc:{hops}:{i}")
@@ -80,7 +84,7 @@ def nhopmc_question(i, hops, n_people=16):
     rng.shuffle(facts)
     q = ("Here are some facts about a group of people. Each person has exactly one mentor.\n\n" + "\n".join(facts)
          + f"\n\nWho is {('the mentor of ' * hops).strip()} {start}?")
-    return {"id": f"nhopmc_{hops}_{i:03d}", "category": f"nhop:{hops}", "src": "synthetic", "question": q,
+    return {"id": f"{tag}_{hops}_{i:03d}", "category": f"nhop:{hops}", "src": "synthetic", "question": q,
             "options": opts, "answer": "ABCDEFGHIJ"[opts.index(gold)], "answer_index": opts.index(gold)}
 
 
@@ -189,11 +193,14 @@ def prep(bench):
         for h in (2, 4, 8, 12, 16):
             for i in range(30):
                 items.append(nhop_item("nhop", i, 30, h, direct=False))
-    elif bench == "nhopmc":
+    elif bench in MC_BENCHES:
         from .data import REASON_FILE
-        qs = [nhopmc_question(i, h) for h in range(1, 9) for i in range(40)]
+        if bench == "nhopmc":
+            qs = [nhopmc_question(i, h) for h in range(1, 9) for i in range(40)]
+        else:
+            qs = [nhopmc_question(i, 2, tag=bench) for i in range(100, 260)]
         keep = [l for l in open(REASON_FILE)] if os.path.exists(REASON_FILE) else []
-        keep = [l for l in keep if not json.loads(l)["id"].startswith("nhopmc_")]
+        keep = [l for l in keep if not json.loads(l)["id"].startswith(bench + "_")]
         with open(REASON_FILE, "w") as f:
             for l in keep: f.write(l)
             for q in qs: f.write(json.dumps(q) + "\n")
@@ -240,13 +247,13 @@ def queue(bench, who, cap=None, priority=2, room=None, parallel=None):
     items_file = os.path.join(BDIR, bench, "items.jsonl")
     if not os.path.exists(items_file):
         prep(bench)
-    if bench == "nhopmc":   # direct-answer engine job (type "eval"), like the MMLU-Pro screen
+    if bench in MC_BENCHES:   # direct-answer engine job (type "eval"), like the MMLU-Pro screen
         from .ga import enqueue_eval
         out = os.path.join(BDIR, bench, f"{who}_direct.jsonl")
         if os.path.exists(out):
             print("exists:", out); return
         ids = [json.loads(l)["id"] for l in open(items_file)]
-        enqueue_eval(f"bench_nhopmc_{who}", weights, ids, out, priority); print("queued", f"bench_nhopmc_{who}")
+        enqueue_eval(f"bench_{bench}_{who}", weights, ids, out, priority); print("queued", f"bench_{bench}_{who}")
         return
     out = out_path(bench, who, cap)
     if os.path.exists(out):
@@ -441,7 +448,7 @@ def grade_mc(bench, whos):
 
 
 def grade(bench, whos=("base", "champion"), cap=8192, write=True):
-    if bench == "nhopmc":
+    if bench in MC_BENCHES:
         return grade_mc(bench, whos)
     items = [json.loads(l) for l in open(os.path.join(BDIR, bench, "items.jsonl"))]
     res = {}
