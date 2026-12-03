@@ -1576,3 +1576,7 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - Paired: −2.5 (SE 4.0, z −0.62), +10/−13. No measurable difference. Both models are right on every answer they finish; both lose only to the cap, and the champion's edits do not shorten the reasoning here.
 - Two knowledge-free tests now agree: the MMLU-Pro-selected champion is level with base on `nhop` (+1.3) and `knk` (−2.5). Its decisiveness gains (AIME25 +10, GPQA-Diamond +4.5, D77) do not carry over to puzzles whose difficulty is the length of a correct chain of reasoning.
 - GraphWalks (base) started at 16:24; then GraphWalks champion and MRCR for both.
+
+#### Reasoning baseline (D80), part 6: GraphWalks parked (2026-12-03, 19:00 UTC)
+
+- Base, partial (48 of 160, BFS only, about 1k–5k-token prompts): 1 right (2.1%), 47 cut at 8,192 tokens, set F1 2.1%. Every prompt-length bucket is at the floor. Both GraphWalks jobs moved to `queue/held/` (D82); MRCR base started at 18:59.

@@ -437,3 +437,9 @@ The user moved the goal (same experiment, same rules): small training-free edits
 - **What follows.** A confirmed config goes on `nhop` (written reasoning) and `graphwalks`, editor's call per the user's 2026-12-02 instruction; the thinking-mode loss from D79 stays a known cost and must be checked there. If none is confirmed, looping stays closed and the result is that one pass of looping does not add a hop to this model.
 - **Code.** `wsp/bench.py`: `MC_BENCHES = ("nhopmc", "nhop2c")`; `nhopmc_question` takes a `tag` for the id prefix (seeds unchanged). Analysis: `scripts/nhop_chain_pos.py`.
 - **Queue** (16:00 UTC): the four `nhop2c` jobs at priority 2, after the running L08-15 ×2 β0.5 `nhopmc` job; then `nhop`, `knk`, `graphwalks`, `mrcr8` for base and champion as before.
+
+## D82 — GraphWalks parked: floor effect at 8,192 tokens (2026-12-03)
+
+- **What was seen.** After 2.5 h, the base GraphWalks run had 48 of 160 answers (all BFS items, prompts about 1k–5k tokens): 47 were cut at the 8,192-token cap and 1 was right (2.1%). The model traces the BFS edge by edge in its reasoning and never reaches the answer line. At this rate the two runs would take about 16 h and give base ≈ champion ≈ 2%, which says nothing.
+- **Decision.** Both GraphWalks jobs are parked in `queue/held/`; the 48 answers stay in the answer cache, so either run can resume. MRCR (base, then champion) runs now.
+- **Not tried yet, for the selection-score discussion:** GraphWalks with thinking off (direct answer) or with only the "parents" items (one hop over the edge list), which would test in-context graph lookup without the long trace. The knowledge-free tests that do separate models here are `nhop` (4–12 hops) and `knk` (5–7 people), where failures are length-bound but not at the floor.
