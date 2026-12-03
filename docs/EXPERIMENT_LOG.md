@@ -1517,3 +1517,20 @@ Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; ques
 - What does replicate is the shift away from the first-hop person (P(hop-1) 0.36 → 0.24–0.33). Only a small part of that probability reaches the right answer (P(gold) 0.10 → 0.12); the rest spreads over the other options. Looping weakens the wrong one-hop answer more than it adds a second hop.
 - L08-15 ×2 β0.5 on `nhopmc` (finished 16:45): 22.5% vs 22.2%, +25/−24 (z 0.14); 2 hops 22.5%, the same profile as the other mid-layer loops.
 - Per D81, looping stays closed: one pass of looping does not reliably add a hop to this model, and it costs accuracy in thinking mode (D79). The baseline continues with `nhop`, `knk`, `graphwalks`, `mrcr8` for base and champion (`nhop` base started 16:48).
+
+#### Reasoning baseline (D80), part 2: `nhop`, base (2026-12-03, 02:45 UTC)
+
+`nhop`: 150 made-up "mentor" chains (30 people), 2/4/8/12/16 hops × 30, thinking mode at 8,192 tokens, exact name. Base model only; the champion's run started at about 02:15.
+
+| Hops | Acc | Cut | Finished | Finished and right | Mean tokens | "Wait" per answer |
+|---|---|---|---|---|---|---|
+| 2 | 90.0 | 0 | 30 | 27 | 2,211 | 2.9 |
+| 4 | 53.3 | 8 | 22 | 16 | 5,339 | 9.3 |
+| 8 | 3.3 | 23 | 7 | 1 | 7,661 | 13.4 |
+| 12 | 0.0 | 29 | 1 | 0 | 8,116 | — |
+| 16 | 0.0 | 29 | 1 | 0 | 8,183 | — |
+| all | 29.3 (SE 3.7) | 89 (59%) | | | 6,302 | |
+
+- With written reasoning the model chains 2 hops reliably (90%) and 4 hops half the time; from 8 hops on it almost never finishes. The failure is cost, not logic: even 2 hops takes 2,200 tokens, and on finished 4-hop chains it is right 16 of 22.
+- Reading the traces: the model follows the chain step by step, then meets a 2-cycle in the mentor graph (A's mentor is B, B's mentor is A), distrusts its own reading, and starts copying the whole fact list out again ("Let's verify each line again and map"). The 8-hop trace shown was cut while re-listing all 30 facts. "Wait" grows with chain length (2.9 → 13.4 per answer).
+- This is the same re-checking habit the champion's L20 edit ("stop re-checking") was selected against on MMLU-Pro, so the champion's `nhop` run is a direct test of whether that edit carries over to a knowledge-free task.
