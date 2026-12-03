@@ -1563,3 +1563,16 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 
 - Every answer the base model finishes is right (75 of 75). All 45 failures are answers cut at the token limit. On this test the model's logic is sound; what it lacks is economy.
 - With `nhop`, this makes two knowledge-free tests where the failure is length, and "Wait" climbs with problem size in both (here 6 → 14 per answer). A selection score built on them rewards finishing a correct chain of reasoning sooner, which is a reasoning skill rather than knowledge. The champion's `knk` run started at about 11:45.
+
+#### Reasoning baseline (D80), part 5: `knk`, champion vs base (2026-12-03, 16:30 UTC)
+
+| People | Acc: base / champion | Cut | Finished and right | Mean tokens | "Wait" per answer |
+|---|---|---|---|---|---|
+| 3 | 95.0 / 85.0 | 2 / 6 | 38 of 38 / 34 of 34 | 4,451 / 4,652 | 6.2 / 6.9 |
+| 5 | 72.5 / 70.0 | 11 / 12 | 29 of 29 / 28 of 28 | 6,637 / 6,364 | 11.6 / 10.6 |
+| 7 | 20.0 / 25.0 | 32 / 30 | 8 of 8 / 10 of 10 | 7,962 / 7,890 | 13.8 / 13.7 |
+| all | 62.5 / 60.0 | 45 / 48 | 75 of 75 / 72 of 72 | 6,350 / 6,302 | |
+
+- Paired: −2.5 (SE 4.0, z −0.62), +10/−13. No measurable difference. Both models are right on every answer they finish; both lose only to the cap, and the champion's edits do not shorten the reasoning here.
+- Two knowledge-free tests now agree: the MMLU-Pro-selected champion is level with base on `nhop` (+1.3) and `knk` (−2.5). Its decisiveness gains (AIME25 +10, GPQA-Diamond +4.5, D77) do not carry over to puzzles whose difficulty is the length of a correct chain of reasoning.
+- GraphWalks (base) started at 16:24; then GraphWalks champion and MRCR for both.

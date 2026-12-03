@@ -1,0 +1,2924 @@
+{
+ "bench": "knk",
+ "cap": 8192,
+ "summary": {
+  "base": {
+   "n": 120,
+   "acc": 62.5,
+   "se": 4.42,
+   "cut": 37.5,
+   "mean_tokens": 6350,
+   "by_people": {
+    "3": 95.0,
+    "5": 72.5,
+    "7": 20.0
+   }
+  },
+  "champion": {
+   "n": 120,
+   "acc": 60.0,
+   "se": 4.47,
+   "cut": 40.0,
+   "mean_tokens": 6302,
+   "by_people": {
+    "3": 85.0,
+    "5": 70.0,
+    "7": 25.0
+   }
+  }
+ },
+ "paired": {
+  "n": 120,
+  "diff": -2.5,
+  "se": 4.01,
+  "z": -0.62,
+  "plus": 10,
+  "minus": 13
+ },
+ "scores": {
+  "base": {
+   "knk:3:0": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 1887
+   },
+   "knk:3:2": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2391
+   },
+   "knk:3:4": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3250
+   },
+   "knk:3:7": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6208
+   },
+   "knk:3:8": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2787
+   },
+   "knk:3:9": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4334
+   },
+   "knk:3:15": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6168
+   },
+   "knk:3:18": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4269
+   },
+   "knk:3:21": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2329
+   },
+   "knk:3:22": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2612
+   },
+   "knk:3:23": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7725
+   },
+   "knk:3:24": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3673
+   },
+   "knk:3:25": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6674
+   },
+   "knk:3:26": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4791
+   },
+   "knk:3:27": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 1845
+   },
+   "knk:3:28": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4928
+   },
+   "knk:3:29": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2738
+   },
+   "knk:3:32": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3147
+   },
+   "knk:3:33": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4844
+   },
+   "knk:3:37": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5256
+   },
+   "knk:3:38": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4513
+   },
+   "knk:3:42": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4788
+   },
+   "knk:3:50": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4713
+   },
+   "knk:3:52": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6585
+   },
+   "knk:3:53": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3735
+   },
+   "knk:3:54": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 1451
+   },
+   "knk:3:55": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6659
+   },
+   "knk:3:59": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3711
+   },
+   "knk:3:61": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4534
+   },
+   "knk:3:63": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4602
+   },
+   "knk:3:64": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2235
+   },
+   "knk:3:67": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3858
+   },
+   "knk:3:72": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2655
+   },
+   "knk:3:73": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2903
+   },
+   "knk:3:78": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6276
+   },
+   "knk:3:84": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:85": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5979
+   },
+   "knk:3:87": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3109
+   },
+   "knk:3:93": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:99": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7483
+   },
+   "knk:5:2": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6438
+   },
+   "knk:5:3": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7119
+   },
+   "knk:5:4": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7023
+   },
+   "knk:5:7": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5674
+   },
+   "knk:5:13": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7902
+   },
+   "knk:5:19": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:21": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:24": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3332
+   },
+   "knk:5:28": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:29": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6226
+   },
+   "knk:5:30": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4708
+   },
+   "knk:5:31": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:32": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3976
+   },
+   "knk:5:34": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:35": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7750
+   },
+   "knk:5:36": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3364
+   },
+   "knk:5:39": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7733
+   },
+   "knk:5:45": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5768
+   },
+   "knk:5:46": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4486
+   },
+   "knk:5:48": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6144
+   },
+   "knk:5:52": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5486
+   },
+   "knk:5:57": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5263
+   },
+   "knk:5:60": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7408
+   },
+   "knk:5:61": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7468
+   },
+   "knk:5:62": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7223
+   },
+   "knk:5:64": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:67": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7042
+   },
+   "knk:5:72": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5728
+   },
+   "knk:5:73": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5622
+   },
+   "knk:5:75": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5727
+   },
+   "knk:5:76": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6597
+   },
+   "knk:5:78": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 8081
+   },
+   "knk:5:81": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4990
+   },
+   "knk:5:86": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7098
+   },
+   "knk:5:88": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:89": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:90": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:93": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:97": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:98": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3974
+   },
+   "knk:7:0": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7887
+   },
+   "knk:7:1": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:2": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:3": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:4": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:5": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:7": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:9": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:15": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:16": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:17": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:19": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:20": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:22": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:23": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:24": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7854
+   },
+   "knk:7:27": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4523
+   },
+   "knk:7:29": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:30": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knave",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7610
+   },
+   "knk:7:32": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:34": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:35": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:37": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:45": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:47": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:48": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:54": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:55": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:58": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:59": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7699
+   },
+   "knk:7:63": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7804
+   },
+   "knk:7:70": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:79": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:81": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:82": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:83": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:88": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7798
+   },
+   "knk:7:92": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:94": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5170
+   },
+   "knk:7:97": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   }
+  },
+  "champion": {
+   "knk:3:0": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2215
+   },
+   "knk:3:2": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2186
+   },
+   "knk:3:4": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2684
+   },
+   "knk:3:7": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:8": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2983
+   },
+   "knk:3:9": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5233
+   },
+   "knk:3:15": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5477
+   },
+   "knk:3:18": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3668
+   },
+   "knk:3:21": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2267
+   },
+   "knk:3:22": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4875
+   },
+   "knk:3:23": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3652
+   },
+   "knk:3:24": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3990
+   },
+   "knk:3:25": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5177
+   },
+   "knk:3:26": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:27": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 1536
+   },
+   "knk:3:28": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:29": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3746
+   },
+   "knk:3:32": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4720
+   },
+   "knk:3:33": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5425
+   },
+   "knk:3:37": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4423
+   },
+   "knk:3:38": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4596
+   },
+   "knk:3:42": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3252
+   },
+   "knk:3:50": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5860
+   },
+   "knk:3:52": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:53": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4749
+   },
+   "knk:3:54": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 1966
+   },
+   "knk:3:55": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:59": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3407
+   },
+   "knk:3:61": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 8045
+   },
+   "knk:3:63": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2915
+   },
+   "knk:3:64": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2236
+   },
+   "knk:3:67": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5391
+   },
+   "knk:3:72": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 1410
+   },
+   "knk:3:73": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3060
+   },
+   "knk:3:78": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4801
+   },
+   "knk:3:84": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6969
+   },
+   "knk:3:85": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7101
+   },
+   "knk:3:87": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 2625
+   },
+   "knk:3:93": {
+    "correct": 0,
+    "pred": [
+     "knight",
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:3:99": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4296
+   },
+   "knk:5:2": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5816
+   },
+   "knk:5:3": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5810
+   },
+   "knk:5:4": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6023
+   },
+   "knk:5:7": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4870
+   },
+   "knk:5:13": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:19": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:21": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7782
+   },
+   "knk:5:24": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5932
+   },
+   "knk:5:28": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:29": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5627
+   },
+   "knk:5:30": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4550
+   },
+   "knk:5:31": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:32": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3449
+   },
+   "knk:5:34": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:35": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:36": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 2725
+   },
+   "knk:5:39": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6381
+   },
+   "knk:5:45": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 5637
+   },
+   "knk:5:46": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7059
+   },
+   "knk:5:48": {
+    "correct": 0,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:52": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5340
+   },
+   "knk:5:57": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7345
+   },
+   "knk:5:60": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4321
+   },
+   "knk:5:61": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6010
+   },
+   "knk:5:62": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5706
+   },
+   "knk:5:64": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:67": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 4265
+   },
+   "knk:5:72": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6461
+   },
+   "knk:5:73": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5076
+   },
+   "knk:5:75": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:76": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7534
+   },
+   "knk:5:78": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6594
+   },
+   "knk:5:81": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3909
+   },
+   "knk:5:86": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 3580
+   },
+   "knk:5:88": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:89": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 6875
+   },
+   "knk:5:90": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7833
+   },
+   "knk:5:93": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:97": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:5:98": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 3766
+   },
+   "knk:7:0": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:1": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7403
+   },
+   "knk:7:2": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:3": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:4": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:5": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:7": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:9": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:15": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:16": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:17": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:19": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:20": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:22": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:23": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:24": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6757
+   },
+   "knk:7:27": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 4260
+   },
+   "knk:7:29": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:30": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:32": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:34": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 5836
+   },
+   "knk:7:35": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:37": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:45": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:47": {
+    "correct": 0,
+    "pred": [
+     "knave",
+     "knight",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:48": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 6621
+   },
+   "knk:7:54": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:55": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7817
+   },
+   "knk:7:58": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:59": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:63": {
+    "correct": 1,
+    "pred": [
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7094
+   },
+   "knk:7:70": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knave",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 8167
+   },
+   "knk:7:79": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:81": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:82": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:83": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:88": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:92": {
+    "correct": 0,
+    "pred": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "cut": 1,
+    "tokens": 8192
+   },
+   "knk:7:94": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knave",
+     "knave"
+    ],
+    "cut": 0,
+    "tokens": 7895
+   },
+   "knk:7:97": {
+    "correct": 1,
+    "pred": [
+     "knave",
+     "knight",
+     "knight",
+     "knave",
+     "knight",
+     "knight",
+     "knight"
+    ],
+    "cut": 0,
+    "tokens": 7982
+   }
+  }
+ }
+}
