@@ -85,7 +85,13 @@ def cmd_new_gen(a):
     if os.path.exists(gd):
         sys.exit(f"{gd} exists")
     sel_pool = data.splits()["selection"]
-    if a.sel_from:   # D68: reuse an earlier generation's selection questions (same parent -> its cached answers are reused)
+    reason_items = None
+    if a.protocol == "reason":   # D84: hidden reasoning puzzles (nhop 3-6 hops, knk 5-7 people), secret salt
+        import secrets
+        from .reason import selection_items
+        salt = secrets.token_hex(8); reason_items = selection_items(g, salt, per=a.sel_per)
+        sel = [it["id"] for it in reason_items]; a.sel_n = len(sel); a.sel_from = None
+    elif a.sel_from:   # D68: reuse an earlier generation's selection questions (same parent -> its cached answers are reused)
         sel = json.load(open(os.path.join(gen_dir(a.sel_from), "gen.json")))["selection_questions"]
         a.sel_n = len(sel)
     else:
@@ -95,6 +101,10 @@ def cmd_new_gen(a):
            "editors": a.editors.split(","), "budget": a.budget, "max_candidates": a.max_cands,
            "selection_questions": sel, "created": time.time(), "focus": json.loads(a.focus) if a.focus else {},
            "protocol": a.protocol, "template": a.template, "sel_cap": a.sel_cap, "sel_from": a.sel_from}
+    if reason_items:
+        gen["sel_salt"] = salt; gen["sel_cap"] = a.sel_cap or 8192
+        with open(os.path.join(gd, "selection", "items.jsonl"), "w") as f:
+            for it in reason_items: f.write(json.dumps(it) + "\n")
     if a.trace_bank:
         tb = os.path.abspath(a.trace_bank)
         gen["trace_bank"] = tb; gen["trace_n"] = sum(1 for _ in open(tb))
@@ -140,6 +150,8 @@ def cmd_select(a):
     sel = gen["selection_questions"]
     parent = [d for d in [gen["parent_weights"]] if d]
     cap = gen.get("sel_cap")
+    if gen.get("protocol") == "reason":
+        return select_reason(a, g, gd, gen, parent)
     if a.parent_chunks:
         # D65: run the parent's side early in small jobs (per-item cache), so editor passes can run in between
         os.makedirs(os.path.join(gd, "selection", "prerun"), exist_ok=True)
@@ -167,6 +179,61 @@ def cmd_select(a):
             r = res[j]; print(k, "ERROR " + r["error"] if "error" in r else f"acc {r['result']['acc']} ({r['seconds']}s)")
 
 
+def enqueue_bench(jid, bench, weights, items_file, out, cap, priority):
+    job = {"id": jid, "type": "bench", "bench": bench, "priority": priority, "created": time.time(), "weights": weights,
+           "items_file": items_file, "cap": cap, "room": 1024, "parallel": 16, "out": out}
+    p = os.path.join(QUEUE, "pending", jid + ".json"); json.dump(job, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
+
+
+def select_reason(a, g, gd, gen, parent):
+    """D84: selection on the hidden reasoning items, as bench jobs (per-item cache bench_rs<g>_<key>_cap<cap>)."""
+    items_file = os.path.join(gd, "selection", "items.jsonl"); cap = gen["sel_cap"]; bench = f"rs{g}"
+    if a.parent_chunks:
+        items = load_rows(items_file); pd_ = os.path.join(gd, "selection", "prerun"); os.makedirs(pd_, exist_ok=True)
+        order = sorted(items, key=lambda it: it["id"].split(":")[-1])   # mix kinds and sizes within each chunk
+        for i in range(0, len(order), a.parent_chunks):
+            jid = f"{gen['name']}_prerun_parent_{i // a.parent_chunks:02d}"
+            f_ = os.path.join(pd_, jid + "_items.jsonl")
+            with open(f_, "w") as f:
+                for it in order[i:i + a.parent_chunks]: f.write(json.dumps(it) + "\n")
+            enqueue_bench(jid, bench, parent, f_, os.path.join(pd_, jid + ".jsonl"), cap, a.priority)
+        print(f"enqueued the parent's {len(items)} selection answers in chunks of {a.parent_chunks} (cap {cap})"); return
+    jobs = []
+    out = os.path.join(gd, "selection", "champion.jsonl")
+    if not os.path.exists(out):
+        enqueue_bench(f"{gen['name']}_sel_champion", bench, parent, items_file, out, cap, a.priority); jobs.append("champion")
+    for c in candidates(g):
+        safe = c["name"].replace("/", "__"); out = os.path.join(gd, "selection", f"{safe}.jsonl")
+        if os.path.exists(out): continue
+        enqueue_bench(f"{gen['name']}_sel_{safe}", bench, parent + [os.path.join(c["dir"], "edited")], items_file, out, cap,
+                      a.priority); jobs.append(c["name"])
+    print(f"enqueued {len(jobs)} reasoning selection runs on {len(gen['selection_questions'])} hidden items: {jobs}")
+
+
+def reason_table(g, gd, gen):
+    from . import reason
+    items = load_rows(os.path.join(gd, "selection", "items.jsonl"))
+    ch = load_rows(os.path.join(gd, "selection", "champion.jsonl"))
+    c8, c4 = reason.score_rows(ch, items), reason.score_rows(ch, items, 4096)
+    champ = reason.summary(c8); champ["at_cap4096"] = reason.summary(c4)
+    table = []
+    for c in candidates(g):
+        p = os.path.join(gd, "selection", c["name"].replace("/", "__") + ".jsonl")
+        if not os.path.exists(p):
+            table.append({"name": c["name"], "status": "not evaluated"}); continue
+        rows = load_rows(p)
+        r8, r4 = reason.score_rows(rows, items), reason.score_rows(rows, items, 4096)
+        pr = reason.paired(c8, r8); p4 = reason.paired(c4, r4); s = reason.summary(r8)
+        table.append({"name": c["name"], "acc": s["acc"], **{k: pr[k] for k in ("n", "acc_diff", "acc_diff_se", "z",
+                      "wrong_to_right", "right_to_wrong", "both_right", "tokens_diff_both_right")},
+                      "logp_correct_diff": 0.0, "acc4k": reason.summary(r4)["acc"], "acc4k_diff": p4["acc_diff"],
+                      "acc4k_se": p4["acc_diff_se"], "z4k": p4["z"], "by_size": s["by_size"], "cut_share": s["cut_share"],
+                      **guard_result(g, c["name"]), **mmlu_guard_result(g, c["name"]),
+                      "weights_changed": sum(v["changed_bf16"] for v in c["manifest"]["tensors"].values()),
+                      "description": c["description"]})
+    return champ, table
+
+
 def gen_protocol(g):
     return json.load(open(os.path.join(gen_dir(g), "gen.json"))).get("protocol", "direct")
 
@@ -176,6 +243,8 @@ def selection_table(g):
     champ_p = os.path.join(gd, "selection", "champion.jsonl")
     if not os.path.exists(champ_p):
         return None, []
+    if gen_protocol(g) == "reason":
+        return reason_table(g, gd, json.load(open(os.path.join(gd, "gen.json"))))
     ch = load_rows(champ_p)
     table = []
     if gen_protocol(g) == "think":
@@ -222,13 +291,43 @@ def guard_path(g, who):
     return os.path.join(gen_dir(g), "guard", who.replace("/", "__") + f"_{GUARD}_cap8192.jsonl")
 
 
+MMLU_GUARD_GEN = 14   # D84: MMLU-Pro guard = generation 14's 256 selection questions at 8,192 (the parent's answers are cached)
+
+
+def mmlu_guard_path(g, who):
+    return os.path.join(gen_dir(g), "guard", who.replace("/", "__") + "_mmlupro256_cap8192.jsonl")
+
+
+def mmlu_guard_result(g, name):
+    pp, cp = mmlu_guard_path(g, "parent"), mmlu_guard_path(g, name)
+    if not (os.path.exists(pp) and os.path.exists(cp)):
+        return {}
+    from .gen import paired_gen
+    pr = paired_gen(load_rows(pp), load_rows(cp))
+    return {"mmlu_diff": pr["acc_diff"], "mmlu_se": pr["acc_diff_se"]}
+
+
 def cmd_guard(a):
-    """Queue the D65 transfer guard (GSM8K with a \\boxed{} answer, 250 items, cap 8,192) for the parent and every candidate."""
+    """Queue the D65 transfer guard (GSM8K with a \\boxed{} answer, 250 items, cap 8,192) for the parent and every candidate
+    (D84: or only --cands; with --mmlupro also the MMLU-Pro guard on generation 14's 256 selection questions)."""
     g = state()["gen"]; gen = json.load(open(os.path.join(gen_dir(g), "gen.json")))
+    if a.mmlupro:
+        qids = json.load(open(os.path.join(gen_dir(MMLU_GUARD_GEN), "gen.json")))["selection_questions"]
+        parent = [d for d in [gen["parent_weights"]] if d]
+        sel = [c for c in candidates(g) if not a.cands or c["name"] in a.cands.split(",")]
+        whos = [("parent", parent)] + [(c["name"], parent + [os.path.join(c["dir"], "edited")]) for c in sel]
+        os.makedirs(os.path.join(gen_dir(g), "guard"), exist_ok=True)
+        for who, w in whos:
+            out = mmlu_guard_path(g, who)
+            if os.path.exists(out): continue
+            jid = f"{gen['name']}_mmluguard_{who.replace('/', '__')}"
+            enqueue_eval(jid, w, qids, out, priority=a.priority, protocol="think", cap=8192); print("queued", jid)
+        return
     from .bench import BDIR
     items_file = os.path.join(BDIR, GUARD, "items.jsonl")
     parent = [d for d in [gen["parent_weights"]] if d]
-    whos = [("parent", parent)] + [(c["name"], parent + [os.path.join(c["dir"], "edited")]) for c in candidates(g)]
+    whos = [("parent", parent)] + [(c["name"], parent + [os.path.join(c["dir"], "edited")]) for c in candidates(g)
+                                   if not a.cands or c["name"] in a.cands.split(",")]
     os.makedirs(os.path.join(gen_dir(g), "guard"), exist_ok=True)
     for who, w in whos:
         out = guard_path(g, who)
@@ -258,7 +357,10 @@ def cmd_decide(a):
     if champ is None:
         sys.exit("run `ga select --wait` first")
     ev = [t for t in table if "acc_diff" in t]
-    ev.sort(key=lambda t: (t["acc_diff"], t["logp_correct_diff"]), reverse=True)
+    if gen_protocol(g) == "reason":   # D84 tie-break: fewer tokens on items both get right
+        ev.sort(key=lambda t: (t["acc_diff"], -(t.get("tokens_diff_both_right") or 0)), reverse=True)
+    else:
+        ev.sort(key=lambda t: (t["acc_diff"], t["logp_correct_diff"]), reverse=True)
     print(f"champion ({st['champion']}): acc {champ['acc']} on {champ['n']} hidden selection questions")
     for t in ev:
         print(f"  {t['name']:40s} acc {t['acc']:6.2f}  diff {t['acc_diff']:+6.2f} (SE {t['acc_diff_se']}, z {t['z']:+.2f})"
@@ -266,12 +368,21 @@ def cmd_decide(a):
         if "bf_diff" in t:
             print(f"      both finished: n {t['bf_n']}, diff {t['bf_diff']:+.2f} (SE {t['bf_se']}, z {t['bf_z']:+.2f}), "
                   f"+{t['bf_plus']}/-{t['bf_minus']}")
+        if "acc4k_diff" in t:
+            print(f"      at cap 4,096: acc {t['acc4k']} diff {t['acc4k_diff']:+.2f} (SE {t['acc4k_se']}, z {t['z4k']:+.2f}); "
+                  f"tokens on both-right ({t['both_right']}): {t['tokens_diff_both_right']}; by size {t['by_size']}")
         if "guard_diff" in t:
             print(f"      guard {GUARD}: diff {t['guard_diff']:+.2f} (SE {t['guard_se']}, z {t['guard_z']})")
+        if "mmlu_diff" in t:
+            print(f"      guard MMLU-Pro 256: diff {t['mmlu_diff']:+.2f} (SE {t['mmlu_se']})")
+    if a.dry:
+        return
     def ok(t):
         if a.bf_z is not None and not (t.get("bf_z") is not None and t["bf_z"] >= a.bf_z and t.get("bf_diff", 0) > 0):
             return False
         if a.guard_z is not None and not ("guard_z" in t and (t["guard_z"] or 0) > a.guard_z):
+            return False
+        if a.mmlu_min is not None and not ("mmlu_diff" in t and t["mmlu_diff"] >= a.mmlu_min):
             return False
         return True
     winner = None
@@ -282,7 +393,8 @@ def cmd_decide(a):
     rec = {"gen": g, "parent": st["champion"], "champion_selection": champ, "candidates": table,
            "winner": winner["name"] if winner else None,
            "rule": f"z >= {a.z}" + (f"; both-finish z >= {a.bf_z}" if a.bf_z is not None else "")
-                   + (f"; {GUARD} guard z > {a.guard_z}" if a.guard_z is not None else ""), "time": time.time()}
+                   + (f"; {GUARD} guard z > {a.guard_z}" if a.guard_z is not None else "")
+                   + (f"; MMLU-Pro guard diff >= {a.mmlu_min}" if a.mmlu_min is not None else ""), "time": time.time()}
     if winner:
         cid = f"gen{g:03d}_{winner['name'].replace('/', '_')}"
         cdir = os.path.join(RUNS, "champions", cid, "weights"); os.makedirs(cdir)
@@ -303,7 +415,8 @@ def cmd_decide(a):
     st["history"].append({k: rec[k] for k in ("gen", "parent", "winner", "rule")} | {
         "champion_acc": champ["acc"], "candidates": [{k: t.get(k) for k in ("name", "acc", "acc_diff", "acc_diff_se", "z",
         "wrong_to_right", "right_to_wrong", "logp_correct_diff", "weights_changed", "description", "bf_n", "bf_diff", "bf_se",
-        "bf_z", "bf_plus", "bf_minus", "guard_diff", "guard_se", "guard_z")} for t in table]})
+        "bf_z", "bf_plus", "bf_minus", "guard_diff", "guard_se", "guard_z", "acc4k_diff", "z4k", "tokens_diff_both_right",
+        "mmlu_diff", "mmlu_se")} for t in table]})
     save_state(st)
     json.dump(rec, open(os.path.join(gd, "decision.json"), "w"), indent=1)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
@@ -420,7 +533,7 @@ def cmd_report(a):
          f"- Created: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(gen['created']))}",
          f"- Parent: `{gen['parent']}`",
          f"- Editors: {', '.join(gen['editors'])}; budget {gen['budget']} passes each; up to {gen['max_candidates']} candidates each",
-         f"- Hidden selection subset: {len(gen['selection_questions'])} questions (seed `selection-gen-{g}`)", ""]
+         f"- Hidden selection subset: {len(gen['selection_questions'])} " + ("reasoning items (nhop 3-6 hops, knk 5-7 people; secret salt, D84)" if gen.get("protocol") == "reason" else f"questions (seed `selection-gen-{g}`)"), ""]
     if gen.get("focus"):
         L += ["## Suggested starting points", ""] + [f"- **{e}**: {t}" for e, t in gen["focus"].items()] + [""]
     L += ["## Forward passes", "", "| editor | pass | type | model | n | headline | seconds |", "|---|---|---|---|---|---|---|"]
@@ -507,7 +620,8 @@ def main():
     p = sp.add_parser("new-gen"); p.add_argument("--editors", required=True); p.add_argument("--budget", type=int, default=6)
     p.add_argument("--max-cands", type=int, default=2); p.add_argument("--sel-n", type=int, default=800)
     p.add_argument("--focus", default=None, help="JSON {editor: suggested starting point}")
-    p.add_argument("--protocol", choices=["direct", "think"], default="direct")
+    p.add_argument("--protocol", choices=["direct", "think", "reason"], default="direct")
+    p.add_argument("--sel-per", type=int, default=24, help="D84: reason protocol, hidden items per (kind, size)")
     p.add_argument("--template", default="editor_task.md")
     p.add_argument("--trace-bank", default=None, help="jsonl of base-model thinking traces shared with editors (phase 2)")
     p.add_argument("--sel-cap", type=int, default=None, help="thinking budget of the selection runs (D65: 8192)")
@@ -520,6 +634,8 @@ def main():
     p.add_argument("--bf-z", type=float, default=None, help="D65: also require both-finish paired z >= this (and > 0)")
     p.add_argument("--guard-z", type=float, default=None, help="D65: also require the transfer guard's paired z > this")
     p.add_argument("--keep", action="store_true")
+    p.add_argument("--mmlu-min", type=float, default=None, help="D84: require the MMLU-Pro guard diff >= this (points)")
+    p.add_argument("--dry", action="store_true", help="print the table only")
     p = sp.add_parser("heldout"); p.add_argument("who", nargs="?", default="champion"); p.add_argument("--n", type=int, default=1000)
     p.add_argument("--set", choices=["mmlupro", "gpqa"], default="mmlupro")
     p.add_argument("--protocol", choices=["direct", "think"], default="direct")
@@ -528,6 +644,7 @@ def main():
     p = sp.add_parser("brief"); p.add_argument("editor", nargs="?")
     p = sp.add_parser("report"); p.add_argument("--gen", type=int)
     p = sp.add_parser("guard"); p.add_argument("--priority", type=int, default=9)
+    p.add_argument("--cands", default=None); p.add_argument("--mmlupro", action="store_true")
     p = sp.add_parser("crossover"); p.add_argument("cands"); p.add_argument("--into", required=True); p.add_argument("--gen", type=int)
     a = ap.parse_args()
     os.makedirs(RUNS, exist_ok=True)

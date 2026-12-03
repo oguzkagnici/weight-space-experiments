@@ -277,6 +277,26 @@ def generate_bench(server, gguf_path, items, cache_path, cap, room=1024, paralle
     return [cache[it["id"]] for it in items]
 
 
+def generate_bench_multi(server, gguf_path, items, cache_of, cap, room=1024, parallel=PARALLEL):
+    """D84: like generate_bench, but each item is cached in the file cache_of(item_id) (items from several sets share one
+    batch, so the slots stay full)."""
+    cache = {}
+    for cp in {cache_of(it["id"]) for it in items}:
+        if os.path.exists(cp):
+            for line in open(cp):
+                r = json.loads(line); cache[(cp, r["id"])] = r
+    todo = [it for it in items if (cache_of(it["id"]), it["id"]) not in cache]
+    if todo:
+        server.ensure(gguf_path, cap, room, parallel)
+        with cf.ThreadPoolExecutor(parallel) as ex:
+            futs = [ex.submit(server.ask_bench, it, cap) for it in todo]
+            for f in cf.as_completed(futs):
+                r = f.result(); cp = cache_of(r["id"]); cache[(cp, r["id"])] = r
+                with open(cp, "a") as fh:
+                    fh.write(json.dumps(r) + "\n")
+    return [cache[(cache_of(it["id"]), it["id"])] for it in items]
+
+
 def summarize_gen(rows):
     n = len(rows)
     if not n:

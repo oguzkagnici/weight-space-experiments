@@ -88,6 +88,25 @@ def drop_edit(name):
         os.remove(_p(EDITED, name))
 
 
+def set_loop(span, repeats=1, beta=1.0):
+    """D84 (user's 2026-12-02 instruction: loops are the editor's call): run layers span[0]..span[1] again right after
+    themselves, `repeats` extra times, with every residual write of an extra pass scaled by beta (a number, or one per
+    extra pass). Same weights, no training. Stored as edited/loop.json; applies to read, score and generate passes and
+    to a submitted candidate. drop_loop() removes it."""
+    a, b = int(span[0]), int(span[1])
+    if not (0 <= a <= b < 24) or int(repeats) < 1:
+        raise ValueError("span must be 0 <= a <= b <= 23 and repeats >= 1")
+    spec = {"span": [a, b], "repeats": int(repeats), "beta": beta}
+    json.dump(spec, open(os.path.join(EDITED, "loop.json"), "w"))
+    return f"loop staged: {spec}"
+
+
+def drop_loop():
+    p = os.path.join(EDITED, "loop.json")
+    if os.path.exists(p):
+        os.remove(p)
+
+
 def _sha(t):
     return hashlib.sha256(t.bfloat16().view(torch.int16).numpy().tobytes()).hexdigest()[:16]
 
@@ -102,7 +121,8 @@ def submit_candidate(label, description):
     if len(existing) >= META["max_candidates"]:
         raise ValueError(f"at most {META['max_candidates']} candidates per editor per generation")
     names = edited()
-    if not names:
+    lp = os.path.join(EDITED, "loop.json")
+    if not names and not os.path.exists(lp):
         raise ValueError("no edits staged")
     dst = os.path.join(cdir, label)
     os.makedirs(os.path.join(dst, "edited"))
@@ -112,6 +132,8 @@ def submit_candidate(label, description):
         t, o = load(n), load_original(n)
         man["tensors"][n] = {"changed_bf16": int((t.bfloat16() != o.bfloat16()).sum()), "numel": t.numel(),
                              "rel_change": float((t - o).norm() / o.norm()), "sha_bf16": _sha(t)}
+    if os.path.exists(lp):
+        shutil.copy2(lp, os.path.join(dst, "edited", "loop.json")); man["loop"] = json.load(open(lp))
     open(os.path.join(dst, "description.md"), "w").write(description)
     json.dump(man, open(os.path.join(dst, "manifest.json"), "w"), indent=1)
     tot = sum(v["changed_bf16"] for v in man["tensors"].values())
@@ -160,7 +182,30 @@ def trace_text(row):
     return p + raw
 
 
+def reason_items():
+    """D84: {id: item} for the reasoning practice items (rprac*, the D80 nhop/knk items) and the editor hold-out (rhold*).
+    item = {id, messages, meta: {kind 'nhop'|'knk', size, gold | names+solution, ...}}. Selection items are hidden."""
+    from .reason import practice_items
+    return practice_items()
+
+
+def render_reason(item_id):
+    """The exact thinking-mode prompt of a reasoning item (chat template, thinking enabled); ends with "<think>"."""
+    it = reason_items()[item_id]
+    return tok.apply_chat_template(it["messages"], add_generation_prompt=True, tokenize=False, enable_thinking=True)
+
+
+def reason_trace_text(row):
+    """Prompt + exactly what the model generated, for a row of a reasoning generate pass or of the reasoning trace bank
+    (same leading-"<think>" fix as trace_text)."""
+    p, raw = render_reason(row["id"]), row["raw"]
+    if p.endswith("<think>") and raw.startswith("<think>"):
+        raw = raw[len("<think>"):]
+    return p + raw
+
+
 LETTER_IDS = [tok.encode(_data.ASSISTANT_PREFIX + l, add_special_tokens=False)[-1] for l in LETTERS] if tok else None
 
 __all__ = ["NAMES", "SHAPES", "load", "load_original", "load_base", "save_edit", "drop_edit", "edited",
-           "submit_candidate", "tok", "questions", "render", "render_think", "trace_text", "LETTER_IDS", "EDIR", "META"]
+           "submit_candidate", "tok", "questions", "render", "render_think", "trace_text", "LETTER_IDS", "EDIR", "META",
+           "reason_items", "render_reason", "reason_trace_text", "set_loop", "drop_loop"]

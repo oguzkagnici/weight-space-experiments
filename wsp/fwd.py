@@ -19,7 +19,10 @@ Request JSON (one pass each, whatever the size; failed requests do not count):
  {"type": "generate", "model": "original" | "edited" | "both", "questions": [...] or "sample": {...}, "n": samples,
   "cap": 3072 | 8192}
      thinking-mode answers (llama.cpp, Q8_0): at most 48 per model (32 with "both") at cap 3,072 (default),
-     24 (16) at cap 8,192 (D65)."""
+     24 (16) at cap 8,192 (D65).
+ {"type": "generate", "set": "reason", "model": ..., "questions": ["<reasoning practice id>", ...], "cap": 4096 | 8192}
+     D84: thinking-mode answers on reasoning items (editor.reason_items()), one per item, scored by kind; at most 32 per
+     model at cap 8,192 (also with "both"), 64 at cap 4,096. A cap-8,192 result also reports the cap-4,096 score."""
 import json, os, random, shutil, sys, time, uuid
 
 from .config import QUEUE, MAX_SCORE_ITEMS, MAX_SCORE_ITEMS_BOTH, MAX_READ_TEXTS, MAX_READ_TOKENS, MAX_TEXT_TOKENS
@@ -29,6 +32,7 @@ from . import data
 WAIT = int(os.environ.get("WSP_WAIT", "540"))
 GEN_MAX, GEN_MAX_BOTH = 48, 32      # thinking-mode generations per model per pass
 GEN_CAPS = {3072: (48, 32), 8192: (24, 16)}   # D65: generate passes may use the 8,192 selection budget (fewer answers)
+REASON_CAPS = {4096: (64, 64), 8192: (32, 32)}  # D84: reasoning items; answers already cached for a model are free
 
 
 def fail(msg):
@@ -62,7 +66,22 @@ def submit(req):
     job = {"id": jid, "k": k, "type": t, "model": model, "priority": 5, "created": time.time(),
            "editor": meta["editor"], "gen": meta["gen"], "parent_weights": meta.get("parent_weights"),
            "state_file": sfile, "out_dir": os.path.join(edir, "work", f"fwd_{k:02d}"), "request": req}
-    if t == "generate":
+    if t == "generate" and req.get("set") == "reason":   # D84: reasoning practice items, scored by kind
+        if model not in ("original", "edited", "both"):
+            fail("model must be original, edited or both")
+        from .reason import practice_items
+        P = practice_items(); qs = list(req.get("questions") or [])
+        bad = [q for q in qs if q not in P]
+        if bad:
+            fail(f"{len(bad)} ids are not reasoning practice items, e.g. {bad[:3]}")
+        cap = int(req.get("cap", 8192))
+        if cap not in REASON_CAPS:
+            fail(f"cap must be one of {sorted(REASON_CAPS)}")
+        lim = REASON_CAPS[cap][1] if model == "both" else REASON_CAPS[cap][0]
+        if not qs or len(qs) > lim or len(set(qs)) < len(qs):
+            fail(f"1..{lim} distinct items per model at cap {cap} (one answer per item: its seed is fixed)")
+        job["questions"] = qs; job["n"] = 1; job["cap"] = cap; job["set"] = "reason"
+    elif t == "generate":
         if model not in ("original", "edited", "both"):
             fail("model must be original, edited or both")
         if "questions" in req:

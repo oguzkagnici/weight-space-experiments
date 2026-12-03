@@ -128,8 +128,38 @@ class Server:
         cap = cap or gen.THINK_CAP
         return gen.generate(self.llama, path, items, cache_path=os.path.join(CACHE, f"gen_{key}_cap{cap}" + (f"_{gen.ENGINE_TAG}" if gen.ENGINE_TAG else "") + ".jsonl"), cap=cap), key
 
+    def run_generate_reason(self, job):
+        """D84: thinking-mode answers on reasoning practice items (wsp.reason), cap 4,096 or 8,192, scored by kind."""
+        from . import gen, reason
+        if self.llama is None:
+            self.llama = gen.LlamaServer()
+        P = reason.practice_items(); items = [P[q] for q in job["questions"]]
+        models = ["original", "edited"] if job["model"] == "both" else [job["model"]]
+        out_dir = job["out_dir"]; os.makedirs(out_dir, exist_ok=True)
+        cap = job["cap"]; res, sc = {}, {}
+        for m in models:
+            t = time.time(); dirs = self.weights(job, m); key = weights_key(dirs)
+            self.beat(f"building gguf {key}" if dirs else "base gguf")
+            path = gen.build_gguf(dirs, key)
+            self.beat(f"reason generate {len(items)} answers with {key}")
+            cache_of = lambda i, key=key: os.path.join(CACHE, f"bench_{reason.source(i)}_{key}_cap{cap}_{gen.ENGINE_TAG}.jsonl")
+            rows = gen.generate_bench_multi(self.llama, path, items, cache_of, cap, 1024, gen.PARALLEL)
+            sc[m] = reason.score_rows(rows, items)
+            with open(os.path.join(out_dir, f"gen_{job['k']}_{m}.jsonl"), "w") as f:
+                for r, s in zip(rows, sc[m]):
+                    f.write(json.dumps({**r, **{k: s[k] for k in ("correct", "pred", "kind", "size")}}) + "\n")
+            res[m] = reason.summary(sc[m]); res[m]["seconds"] = round(time.time() - t, 1)
+            if cap > 4096:
+                res[m]["at_cap4096"] = {k: v for k, v in reason.summary(reason.score_rows(rows, items, 4096)).items()
+                                        if k in ("acc", "cut_share", "by_size")}
+        if len(models) == 2:
+            res["paired_edited_minus_original"] = reason.paired(sc["original"], sc["edited"])
+        return res
+
     def run_generate(self, job):
         from . import gen
+        if job.get("set") == "reason":
+            return self.run_generate_reason(job)
         models = ["original", "edited"] if job["model"] == "both" else [job["model"]]
         out_dir = job["out_dir"]; os.makedirs(out_dir, exist_ok=True)
         items = [(q, s) for q in job["questions"] for s in range(job.get("n", 1))]
