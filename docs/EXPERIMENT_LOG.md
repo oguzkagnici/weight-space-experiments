@@ -1549,3 +1549,17 @@ Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; ques
 - Paired: +1.3 (SE 2.8, z 0.47), +10/−8. No measurable difference.
 - The champion's decisiveness edits shorten easy chains (2 hops: −17% tokens, same accuracy) but do not stop the re-listing on long ones: "Wait" per answer barely moves (13.4 → 13.2 at 8 hops). The re-checking on this task is triggered by apparent contradictions in the fact list (2-cycles), which the MMLU-Pro-selected edits were never shown. The 3 right answers at 12 hops (base 0) are too few to read anything into.
 - For a reasoning-based selection score this matters: `nhop` at 4–12 hops has room (base 0–53%) and its failures are mostly cuts, so an edit that makes the model trust a step it has already checked would show up directly.
+
+#### Reasoning baseline (D80), part 4: `knk`, base (2026-12-03, 11:55 UTC)
+
+Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking mode at 8,192 tokens; correct only if every role is right.
+
+| People | Acc | Cut | Finished and right | Mean tokens | "Wait" per answer |
+|---|---|---|---|---|---|
+| 3 | 95.0 | 2 | 38 of 38 | 4,451 | 6.2 |
+| 5 | 72.5 | 11 | 29 of 29 | 6,637 | 11.6 |
+| 7 | 20.0 | 32 | 8 of 8 | 7,962 | 13.8 |
+| all | 62.5 (SE 4.4) | 45 (37.5%) | 75 of 75 | 6,350 | |
+
+- Every answer the base model finishes is right (75 of 75). All 45 failures are answers cut at the token limit. On this test the model's logic is sound; what it lacks is economy.
+- With `nhop`, this makes two knowledge-free tests where the failure is length, and "Wait" climbs with problem size in both (here 6 → 14 per answer). A selection score built on them rewards finishing a correct chain of reasoning sooner, which is a reasoning skill rather than knowledge. The champion's `knk` run started at about 11:45.
