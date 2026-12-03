@@ -1,0 +1,1848 @@
+{
+ "bench": "nhop",
+ "cap": 8192,
+ "summary": {
+  "base": {
+   "n": 150,
+   "acc": 29.33,
+   "se": 3.72,
+   "cut": 59.3,
+   "mean_tokens": 6302,
+   "by_hops": {
+    "2": 90.0,
+    "4": 53.3,
+    "8": 3.3,
+    "12": 0.0,
+    "16": 0.0
+   }
+  },
+  "champion": {
+   "n": 150,
+   "acc": 30.67,
+   "se": 3.76,
+   "cut": 56.0,
+   "mean_tokens": 6073,
+   "by_hops": {
+    "2": 93.3,
+    "4": 46.7,
+    "8": 0.0,
+    "12": 10.0,
+    "16": 3.3
+   }
+  }
+ },
+ "paired": {
+  "n": 150,
+  "diff": 1.33,
+  "se": 2.84,
+  "z": 0.47,
+  "plus": 10,
+  "minus": 8
+ },
+ "scores": {
+  "base": {
+   "nhop:2:0": {
+    "correct": 1,
+    "pred": "Gesam",
+    "cut": 0,
+    "tokens": 1784
+   },
+   "nhop:2:1": {
+    "correct": 1,
+    "pred": "Koufel",
+    "cut": 0,
+    "tokens": 1010
+   },
+   "nhop:2:2": {
+    "correct": 1,
+    "pred": "Pufou",
+    "cut": 0,
+    "tokens": 1307
+   },
+   "nhop:2:3": {
+    "correct": 1,
+    "pred": "Nitrum",
+    "cut": 0,
+    "tokens": 1732
+   },
+   "nhop:2:4": {
+    "correct": 1,
+    "pred": "Gipa",
+    "cut": 0,
+    "tokens": 785
+   },
+   "nhop:2:5": {
+    "correct": 1,
+    "pred": "Korix",
+    "cut": 0,
+    "tokens": 1087
+   },
+   "nhop:2:6": {
+    "correct": 1,
+    "pred": "Gaisoubrom",
+    "cut": 0,
+    "tokens": 1509
+   },
+   "nhop:2:7": {
+    "correct": 1,
+    "pred": "Lotodrith",
+    "cut": 0,
+    "tokens": 1511
+   },
+   "nhop:2:8": {
+    "correct": 1,
+    "pred": "Gikith",
+    "cut": 0,
+    "tokens": 1575
+   },
+   "nhop:2:9": {
+    "correct": 1,
+    "pred": "Makloum",
+    "cut": 0,
+    "tokens": 2224
+   },
+   "nhop:2:10": {
+    "correct": 0,
+    "pred": "Klodufu",
+    "cut": 0,
+    "tokens": 2200
+   },
+   "nhop:2:11": {
+    "correct": 1,
+    "pred": "Lopen",
+    "cut": 0,
+    "tokens": 3809
+   },
+   "nhop:2:12": {
+    "correct": 1,
+    "pred": "Trefour",
+    "cut": 0,
+    "tokens": 2255
+   },
+   "nhop:2:13": {
+    "correct": 1,
+    "pred": "Maistainith",
+    "cut": 0,
+    "tokens": 1796
+   },
+   "nhop:2:14": {
+    "correct": 1,
+    "pred": "Trudraril",
+    "cut": 0,
+    "tokens": 5574
+   },
+   "nhop:2:15": {
+    "correct": 1,
+    "pred": "Mital",
+    "cut": 0,
+    "tokens": 1197
+   },
+   "nhop:2:16": {
+    "correct": 1,
+    "pred": "Daidraibouth",
+    "cut": 0,
+    "tokens": 1841
+   },
+   "nhop:2:17": {
+    "correct": 0,
+    "pred": "Patatoth",
+    "cut": 0,
+    "tokens": 2511
+   },
+   "nhop:2:18": {
+    "correct": 1,
+    "pred": "Lenol",
+    "cut": 0,
+    "tokens": 3291
+   },
+   "nhop:2:19": {
+    "correct": 1,
+    "pred": "Braibritroul",
+    "cut": 0,
+    "tokens": 3336
+   },
+   "nhop:2:20": {
+    "correct": 1,
+    "pred": "Rekulim",
+    "cut": 0,
+    "tokens": 1599
+   },
+   "nhop:2:21": {
+    "correct": 1,
+    "pred": "Nikor",
+    "cut": 0,
+    "tokens": 2331
+   },
+   "nhop:2:22": {
+    "correct": 1,
+    "pred": "Bitrouklour",
+    "cut": 0,
+    "tokens": 2636
+   },
+   "nhop:2:23": {
+    "correct": 1,
+    "pred": "Braikom",
+    "cut": 0,
+    "tokens": 1215
+   },
+   "nhop:2:24": {
+    "correct": 1,
+    "pred": "Pabrus",
+    "cut": 0,
+    "tokens": 980
+   },
+   "nhop:2:25": {
+    "correct": 1,
+    "pred": "Drestaloth",
+    "cut": 0,
+    "tokens": 800
+   },
+   "nhop:2:26": {
+    "correct": 0,
+    "pred": "Moudar",
+    "cut": 0,
+    "tokens": 4606
+   },
+   "nhop:2:27": {
+    "correct": 1,
+    "pred": "Trobru",
+    "cut": 0,
+    "tokens": 4967
+   },
+   "nhop:2:28": {
+    "correct": 1,
+    "pred": "Telairus",
+    "cut": 0,
+    "tokens": 2148
+   },
+   "nhop:2:29": {
+    "correct": 1,
+    "pred": "Nunazin",
+    "cut": 0,
+    "tokens": 2720
+   },
+   "nhop:4:0": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:1": {
+    "correct": 1,
+    "pred": "Zivaix",
+    "cut": 0,
+    "tokens": 2985
+   },
+   "nhop:4:2": {
+    "correct": 1,
+    "pred": "Gogrem",
+    "cut": 0,
+    "tokens": 4158
+   },
+   "nhop:4:3": {
+    "correct": 1,
+    "pred": "Popostaim",
+    "cut": 0,
+    "tokens": 2435
+   },
+   "nhop:4:4": {
+    "correct": 1,
+    "pred": "Drugain",
+    "cut": 0,
+    "tokens": 2401
+   },
+   "nhop:4:5": {
+    "correct": 1,
+    "pred": "Fofain",
+    "cut": 0,
+    "tokens": 4438
+   },
+   "nhop:4:6": {
+    "correct": 1,
+    "pred": "Falaistox",
+    "cut": 0,
+    "tokens": 6601
+   },
+   "nhop:4:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:8": {
+    "correct": 1,
+    "pred": "Zouma",
+    "cut": 0,
+    "tokens": 4912
+   },
+   "nhop:4:9": {
+    "correct": 1,
+    "pred": "Nolar",
+    "cut": 0,
+    "tokens": 4271
+   },
+   "nhop:4:10": {
+    "correct": 1,
+    "pred": "Drubogres",
+    "cut": 0,
+    "tokens": 4144
+   },
+   "nhop:4:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:12": {
+    "correct": 1,
+    "pred": "Groklail",
+    "cut": 0,
+    "tokens": 5319
+   },
+   "nhop:4:13": {
+    "correct": 0,
+    "pred": "Bouklidaith",
+    "cut": 0,
+    "tokens": 4535
+   },
+   "nhop:4:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:15": {
+    "correct": 1,
+    "pred": "Vekibour",
+    "cut": 0,
+    "tokens": 3744
+   },
+   "nhop:4:16": {
+    "correct": 0,
+    "pred": "Baifi",
+    "cut": 0,
+    "tokens": 1929
+   },
+   "nhop:4:17": {
+    "correct": 0,
+    "pred": "Klasozem",
+    "cut": 0,
+    "tokens": 4190
+   },
+   "nhop:4:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:21": {
+    "correct": 1,
+    "pred": "Soraix",
+    "cut": 0,
+    "tokens": 7915
+   },
+   "nhop:4:22": {
+    "correct": 0,
+    "pred": "Felan",
+    "cut": 0,
+    "tokens": 7792
+   },
+   "nhop:4:23": {
+    "correct": 0,
+    "pred": "Kenail",
+    "cut": 0,
+    "tokens": 1725
+   },
+   "nhop:4:24": {
+    "correct": 1,
+    "pred": "Pabrus",
+    "cut": 0,
+    "tokens": 3353
+   },
+   "nhop:4:25": {
+    "correct": 0,
+    "pred": "Rodukix",
+    "cut": 0,
+    "tokens": 6788
+   },
+   "nhop:4:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:27": {
+    "correct": 1,
+    "pred": "Kozes",
+    "cut": 0,
+    "tokens": 3886
+   },
+   "nhop:4:28": {
+    "correct": 1,
+    "pred": "Foulul",
+    "cut": 0,
+    "tokens": 3626
+   },
+   "nhop:4:29": {
+    "correct": 1,
+    "pred": "Susum",
+    "cut": 0,
+    "tokens": 3481
+   },
+   "nhop:8:0": {
+    "correct": 1,
+    "pred": "Gesam",
+    "cut": 0,
+    "tokens": 5260
+   },
+   "nhop:8:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:3": {
+    "correct": 0,
+    "pred": "Kolupus",
+    "cut": 0,
+    "tokens": 3382
+   },
+   "nhop:8:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:6": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:8": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:9": {
+    "correct": 0,
+    "pred": "Brustitrax",
+    "cut": 0,
+    "tokens": 7950
+   },
+   "nhop:8:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:12": {
+    "correct": 0,
+    "pred": "Sezox",
+    "cut": 0,
+    "tokens": 4291
+   },
+   "nhop:8:13": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:15": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:16": {
+    "correct": 0,
+    "pred": "Zouzu",
+    "cut": 0,
+    "tokens": 6996
+   },
+   "nhop:8:17": {
+    "correct": 0,
+    "pred": "Gimaith",
+    "cut": 0,
+    "tokens": 6790
+   },
+   "nhop:8:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:22": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:25": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:27": {
+    "correct": 0,
+    "pred": "Drogou",
+    "cut": 0,
+    "tokens": 6742
+   },
+   "nhop:8:28": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:29": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:0": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:6": {
+    "correct": 0,
+    "pred": "Gaisoubrom",
+    "cut": 0,
+    "tokens": 5922
+   },
+   "nhop:12:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:8": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:9": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:12": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:13": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:15": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:16": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:17": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:22": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:25": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:27": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:28": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:29": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:0": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:6": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:8": {
+    "correct": 0,
+    "pred": "Rostoulor",
+    "cut": 0,
+    "tokens": 7910
+   },
+   "nhop:16:9": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:12": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:13": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:15": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:16": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:17": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:22": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:25": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:27": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:28": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:29": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   }
+  },
+  "champion": {
+   "nhop:2:0": {
+    "correct": 1,
+    "pred": "Gesam",
+    "cut": 0,
+    "tokens": 1472
+   },
+   "nhop:2:1": {
+    "correct": 1,
+    "pred": "Koufel",
+    "cut": 0,
+    "tokens": 794
+   },
+   "nhop:2:2": {
+    "correct": 1,
+    "pred": "Pufou",
+    "cut": 0,
+    "tokens": 1869
+   },
+   "nhop:2:3": {
+    "correct": 1,
+    "pred": "Nitrum",
+    "cut": 0,
+    "tokens": 790
+   },
+   "nhop:2:4": {
+    "correct": 1,
+    "pred": "Gipa",
+    "cut": 0,
+    "tokens": 566
+   },
+   "nhop:2:5": {
+    "correct": 1,
+    "pred": "Korix",
+    "cut": 0,
+    "tokens": 409
+   },
+   "nhop:2:6": {
+    "correct": 1,
+    "pred": "Gaisoubrom",
+    "cut": 0,
+    "tokens": 1334
+   },
+   "nhop:2:7": {
+    "correct": 1,
+    "pred": "Lotodrith",
+    "cut": 0,
+    "tokens": 1252
+   },
+   "nhop:2:8": {
+    "correct": 1,
+    "pred": "Gikith",
+    "cut": 0,
+    "tokens": 1190
+   },
+   "nhop:2:9": {
+    "correct": 1,
+    "pred": "Makloum",
+    "cut": 0,
+    "tokens": 2198
+   },
+   "nhop:2:10": {
+    "correct": 1,
+    "pred": "Bounaivoum",
+    "cut": 0,
+    "tokens": 1176
+   },
+   "nhop:2:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:2:12": {
+    "correct": 1,
+    "pred": "Trefour",
+    "cut": 0,
+    "tokens": 1416
+   },
+   "nhop:2:13": {
+    "correct": 1,
+    "pred": "Maistainith",
+    "cut": 0,
+    "tokens": 1106
+   },
+   "nhop:2:14": {
+    "correct": 1,
+    "pred": "Trudraril",
+    "cut": 0,
+    "tokens": 6032
+   },
+   "nhop:2:15": {
+    "correct": 1,
+    "pred": "Mital",
+    "cut": 0,
+    "tokens": 1059
+   },
+   "nhop:2:16": {
+    "correct": 1,
+    "pred": "Daidraibouth",
+    "cut": 0,
+    "tokens": 1265
+   },
+   "nhop:2:17": {
+    "correct": 1,
+    "pred": "Funath",
+    "cut": 0,
+    "tokens": 3614
+   },
+   "nhop:2:18": {
+    "correct": 0,
+    "pred": "Brourin",
+    "cut": 0,
+    "tokens": 1861
+   },
+   "nhop:2:19": {
+    "correct": 1,
+    "pred": "Braibritroul",
+    "cut": 0,
+    "tokens": 1803
+   },
+   "nhop:2:20": {
+    "correct": 1,
+    "pred": "Rekulim",
+    "cut": 0,
+    "tokens": 1481
+   },
+   "nhop:2:21": {
+    "correct": 1,
+    "pred": "Nikor",
+    "cut": 0,
+    "tokens": 1020
+   },
+   "nhop:2:22": {
+    "correct": 1,
+    "pred": "Bitrouklour",
+    "cut": 0,
+    "tokens": 1382
+   },
+   "nhop:2:23": {
+    "correct": 1,
+    "pred": "Braikom",
+    "cut": 0,
+    "tokens": 984
+   },
+   "nhop:2:24": {
+    "correct": 1,
+    "pred": "Pabrus",
+    "cut": 0,
+    "tokens": 1362
+   },
+   "nhop:2:25": {
+    "correct": 1,
+    "pred": "Drestaloth",
+    "cut": 0,
+    "tokens": 589
+   },
+   "nhop:2:26": {
+    "correct": 1,
+    "pred": "Bitruth",
+    "cut": 0,
+    "tokens": 3645
+   },
+   "nhop:2:27": {
+    "correct": 1,
+    "pred": "Trobru",
+    "cut": 0,
+    "tokens": 2138
+   },
+   "nhop:2:28": {
+    "correct": 1,
+    "pred": "Telairus",
+    "cut": 0,
+    "tokens": 1407
+   },
+   "nhop:2:29": {
+    "correct": 1,
+    "pred": "Nunazin",
+    "cut": 0,
+    "tokens": 1663
+   },
+   "nhop:4:0": {
+    "correct": 0,
+    "pred": "Moulal",
+    "cut": 0,
+    "tokens": 6919
+   },
+   "nhop:4:1": {
+    "correct": 1,
+    "pred": "Zivaix",
+    "cut": 0,
+    "tokens": 3157
+   },
+   "nhop:4:2": {
+    "correct": 0,
+    "pred": "Lostir",
+    "cut": 0,
+    "tokens": 4815
+   },
+   "nhop:4:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:4": {
+    "correct": 1,
+    "pred": "Drugain",
+    "cut": 0,
+    "tokens": 2444
+   },
+   "nhop:4:5": {
+    "correct": 1,
+    "pred": "Fofain",
+    "cut": 0,
+    "tokens": 5760
+   },
+   "nhop:4:6": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:8": {
+    "correct": 1,
+    "pred": "Zouma",
+    "cut": 0,
+    "tokens": 5762
+   },
+   "nhop:4:9": {
+    "correct": 0,
+    "pred": "Baistai",
+    "cut": 0,
+    "tokens": 6497
+   },
+   "nhop:4:10": {
+    "correct": 1,
+    "pred": "Drubogres",
+    "cut": 0,
+    "tokens": 2941
+   },
+   "nhop:4:11": {
+    "correct": 1,
+    "pred": "Bosir",
+    "cut": 0,
+    "tokens": 4657
+   },
+   "nhop:4:12": {
+    "correct": 1,
+    "pred": "Groklail",
+    "cut": 0,
+    "tokens": 3789
+   },
+   "nhop:4:13": {
+    "correct": 0,
+    "pred": "Bouklidaith",
+    "cut": 0,
+    "tokens": 2255
+   },
+   "nhop:4:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:15": {
+    "correct": 1,
+    "pred": "Vekibour",
+    "cut": 0,
+    "tokens": 2143
+   },
+   "nhop:4:16": {
+    "correct": 0,
+    "pred": "Baifi",
+    "cut": 0,
+    "tokens": 4707
+   },
+   "nhop:4:17": {
+    "correct": 1,
+    "pred": "Tigroul",
+    "cut": 0,
+    "tokens": 3886
+   },
+   "nhop:4:18": {
+    "correct": 0,
+    "pred": "Brourin",
+    "cut": 0,
+    "tokens": 3493
+   },
+   "nhop:4:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:21": {
+    "correct": 1,
+    "pred": "Soraix",
+    "cut": 0,
+    "tokens": 1886
+   },
+   "nhop:4:22": {
+    "correct": 0,
+    "pred": "Felan",
+    "cut": 0,
+    "tokens": 1656
+   },
+   "nhop:4:23": {
+    "correct": 1,
+    "pred": "Groklas",
+    "cut": 0,
+    "tokens": 4679
+   },
+   "nhop:4:24": {
+    "correct": 0,
+    "pred": "Nainas",
+    "cut": 0,
+    "tokens": 5497
+   },
+   "nhop:4:25": {
+    "correct": 0,
+    "pred": "Raifos",
+    "cut": 0,
+    "tokens": 3943
+   },
+   "nhop:4:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:4:27": {
+    "correct": 1,
+    "pred": "Kozes",
+    "cut": 0,
+    "tokens": 5532
+   },
+   "nhop:4:28": {
+    "correct": 1,
+    "pred": "Foulul",
+    "cut": 0,
+    "tokens": 4442
+   },
+   "nhop:4:29": {
+    "correct": 1,
+    "pred": "Susum",
+    "cut": 0,
+    "tokens": 1496
+   },
+   "nhop:8:0": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:6": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:8": {
+    "correct": 0,
+    "pred": "Rostoulor",
+    "cut": 0,
+    "tokens": 6812
+   },
+   "nhop:8:9": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:12": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:13": {
+    "correct": 0,
+    "pred": "Maistainith",
+    "cut": 0,
+    "tokens": 5872
+   },
+   "nhop:8:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:15": {
+    "correct": 0,
+    "pred": "Putu",
+    "cut": 0,
+    "tokens": 4217
+   },
+   "nhop:8:16": {
+    "correct": 0,
+    "pred": "Doukain",
+    "cut": 0,
+    "tokens": 4571
+   },
+   "nhop:8:17": {
+    "correct": 0,
+    "pred": "Gimaith",
+    "cut": 0,
+    "tokens": 7353
+   },
+   "nhop:8:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:19": {
+    "correct": 0,
+    "pred": "Klidaith",
+    "cut": 0,
+    "tokens": 3252
+   },
+   "nhop:8:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:22": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:25": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:27": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:28": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:8:29": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:0": {
+    "correct": 0,
+    "pred": "Gesam",
+    "cut": 0,
+    "tokens": 5673
+   },
+   "nhop:12:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:6": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:7": {
+    "correct": 1,
+    "pred": "Vuklal",
+    "cut": 0,
+    "tokens": 6470
+   },
+   "nhop:12:8": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:9": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:12": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:13": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:15": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:16": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:17": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:20": {
+    "correct": 1,
+    "pred": "Rekulim",
+    "cut": 0,
+    "tokens": 7089
+   },
+   "nhop:12:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:22": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:25": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:27": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:12:28": {
+    "correct": 1,
+    "pred": "Sukais",
+    "cut": 0,
+    "tokens": 6984
+   },
+   "nhop:12:29": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:0": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:1": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:2": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:3": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:4": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:5": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:6": {
+    "correct": 0,
+    "pred": "Gaisoubrom",
+    "cut": 0,
+    "tokens": 6188
+   },
+   "nhop:16:7": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:8": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:9": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:10": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:11": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:12": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:13": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:14": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:15": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:16": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:17": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:18": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:19": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:20": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:21": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:22": {
+    "correct": 0,
+    "pred": "Loubraix",
+    "cut": 0,
+    "tokens": 7629
+   },
+   "nhop:16:23": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:24": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:25": {
+    "correct": 0,
+    "pred": "Modam",
+    "cut": 0,
+    "tokens": 5912
+   },
+   "nhop:16:26": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:27": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:28": {
+    "correct": 0,
+    "pred": null,
+    "cut": 1,
+    "tokens": 8192
+   },
+   "nhop:16:29": {
+    "correct": 1,
+    "pred": "Susum",
+    "cut": 0,
+    "tokens": 5538
+   }
+  }
+ }
+}

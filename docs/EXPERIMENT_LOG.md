@@ -1534,3 +1534,18 @@ Which person in the chain the answer lands on (`scripts/nhop_chain_pos.py`; ques
 - With written reasoning the model chains 2 hops reliably (90%) and 4 hops half the time; from 8 hops on it almost never finishes. The failure is cost, not logic: even 2 hops takes 2,200 tokens, and on finished 4-hop chains it is right 16 of 22.
 - Reading the traces: the model follows the chain step by step, then meets a 2-cycle in the mentor graph (A's mentor is B, B's mentor is A), distrusts its own reading, and starts copying the whole fact list out again ("Let's verify each line again and map"). The 8-hop trace shown was cut while re-listing all 30 facts. "Wait" grows with chain length (2.9 → 13.4 per answer).
 - This is the same re-checking habit the champion's L20 edit ("stop re-checking") was selected against on MMLU-Pro, so the champion's `nhop` run is a direct test of whether that edit carries over to a knowledge-free task.
+
+#### Reasoning baseline (D80), part 3: `nhop`, champion vs base (2026-12-03, 07:05 UTC)
+
+| Hops | Acc: base / champion | Cut | Finished and right | Mean tokens | "Wait" per answer |
+|---|---|---|---|---|---|
+| 2 | 90.0 / 93.3 | 0 / 1 | 27 / 28 | 2,211 / 1,836 | 2.9 / 2.7 |
+| 4 | 53.3 / 46.7 | 8 / 7 | 16 / 14 | 5,339 / 4,990 | 9.3 / 8.9 |
+| 8 | 3.3 / 0.0 | 23 / 24 | 1 / 0 | 7,661 / 7,623 | 13.4 / 13.2 |
+| 12 | 0.0 / 10.0 | 29 / 26 | 0 / 3 | 8,116 / 7,974 | 13.5 / 12.4 |
+| 16 | 0.0 / 3.3 | 29 / 26 | 0 / 1 | 8,183 / 7,942 | 13.5 / 11.7 |
+| all | 29.3 / 30.7 | 89 / 84 | | 6,302 / 6,073 | |
+
+- Paired: +1.3 (SE 2.8, z 0.47), +10/−8. No measurable difference.
+- The champion's decisiveness edits shorten easy chains (2 hops: −17% tokens, same accuracy) but do not stop the re-listing on long ones: "Wait" per answer barely moves (13.4 → 13.2 at 8 hops). The re-checking on this task is triggered by apparent contradictions in the fact list (2-cycles), which the MMLU-Pro-selected edits were never shown. The 3 right answers at 12 hops (base 0) are too few to read anything into.
+- For a reasoning-based selection score this matters: `nhop` at 4–12 hops has room (base 0–53%) and its failures are mostly cuts, so an edit that makes the model trust a step it has already checked would show up directly.
