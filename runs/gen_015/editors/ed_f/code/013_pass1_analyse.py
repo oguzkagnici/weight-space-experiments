@@ -1,7 +1,7 @@
 # Hypothesis: count readout undercounts with h; table of argmax / mean number per probe and h; copy probe P(the) vs P(name).
 import json,numpy as np,collections,sys
 from wsp.editor import *
-D='work/fwd_1/'
+D='work/fwd_01/'
 meta=json.load(open('work/p1_meta.json')); M=json.load(open(D+'meta.json'))
 ti=np.load(D+'topk_ids.npy'); tl=np.load(D+'topk_logprobs.npy'); print(ti.shape, M['files'].keys())
 words=['one','two','three','four','five','six','seven','eight','nine','ten']

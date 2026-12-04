@@ -1,7 +1,7 @@
 # Hypothesis: the count is a (compressive) number-line in the residual at the readout position; logit lens by layer + step geometry.
 import json,numpy as np,collections,torch
 from wsp.editor import *
-D='work/fwd_1/'
+D='work/fwd_01/'
 meta=json.load(open('work/p1_meta.json'))
 E=load_original('model.embed_tokens.weight').float(); g=load_original('model.embedding_norm.weight').float()
 words=['one','two','three','four','five','six','seven','eight','nine']

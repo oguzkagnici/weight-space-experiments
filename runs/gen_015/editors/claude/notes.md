@@ -15,3 +15,4 @@
 
 ## Pass 2 (read, original): copy probe
 - 430 texts: A = prompt + "We need to find <the mentor of x h> <Start>." (rprac h3-6 + bank all h); B = same restatement after 2,000 chars of the parent's own thinking (bank h4/h8, 40); D = rprac truncated at the (h-1)-th and h-th " of" (attn_last all layers). token_logprobs + topk 20 at all positions.
+- Pass 1 result (code/010): the model's direct count of "the mentor of" repetitions saturates at 4 (subitizing): template T2 argmax = h for h 3 (20/20) and 4 (20/20, P .88), but "four" for h 5 (20/20, P(correct) .01) and h 6 (18/20 say four). Natural openings at 4 hops state "three" 11/14 ("steps beyond the first"). So the model cannot count h >= 5 at a glance; it must parse/copy the phrase.

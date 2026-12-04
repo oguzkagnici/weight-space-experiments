@@ -1,7 +1,7 @@
 # H: P(correct count word) falls with h and errors are biased short (h-1); test at template positions T1/T2 and natural count positions.
 import json, numpy as np, collections
 from wsp.editor import *
-D="work/fwd_1/"; meta=json.load(open("work/req1_meta.json"))
+D="work/fwd_01/"; meta=json.load(open("work/req1_meta.json"))
 I=np.load(D+"topk_ids.npy"); V=np.load(D+"topk_logprobs.npy")
 words=["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen"]
 def tid(s):
@@ -10,6 +10,7 @@ W={tid(" "+w):i+1 for i,w in enumerate(words)}; W.update({tid(" "+w.capitalize()
 W.pop(None,None)
 res=collections.defaultdict(list)
 for j,m in enumerate(meta):
+    if m["tpl"]=="nat" and m["stated"]<2: continue
     p=collections.defaultdict(float)
     for t,lp in zip(I[j],V[j]):
         if int(t) in W: p[W[int(t)]]+=float(np.exp(lp))

@@ -1,7 +1,7 @@
 # H: premature stops: at the k-th " of" (k<h) of a restatement P(start name) is substantial and grows with k; compare first restatement (A) with one after the model's own thinking (B).
 import json, numpy as np, collections, sys
 from wsp.editor import *
-D=sys.argv[1] if len(sys.argv)>1 else "work/fwd_2/"
+D=sys.argv[1] if len(sys.argv)>1 else "work/fwd_02/"
 req=json.load(open("work/req2.json")); meta=json.load(open("work/req2_meta.json")); M=json.load(open(D+"meta.json"))
 TL=np.load(D+"token_logprobs.npy"); I=np.load(D+"topk_ids.npy"); V=np.load(D+"topk_logprobs.npy"); off=np.load(D+"offsets.npy")
 def ids(s):
