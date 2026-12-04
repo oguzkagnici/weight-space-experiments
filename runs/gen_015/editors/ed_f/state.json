@@ -1,7 +1,6 @@
 {
- "passes_used": 1,
+ "passes_used": 2,
  "pending": [
-  "gen_015_ed_f_p02_fe5673",
   "gen_015_ed_f_p03_198e62"
  ],
  "passes": [
@@ -10,6 +9,12 @@
    "id": "gen_015_ed_f_p01_47828a",
    "type": "read",
    "seconds": 1647.3
+  },
+  {
+   "k": 2,
+   "id": "gen_015_ed_f_p02_fe5673",
+   "type": "read",
+   "seconds": 906.2
   }
  ]
 }
