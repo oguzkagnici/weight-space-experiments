@@ -65,6 +65,7 @@ def build_gguf(weight_dirs, key, loop=True):
         has_tensors = any(fn.endswith(".safetensors") for d in weight_dirs if d and os.path.isdir(d) for fn in os.listdir(d))
         parent = build_gguf(weight_dirs, weights_key(weight_dirs, include_loop=False), loop=False) if has_tensors else BASE_Q8
         os.utime(parent) if parent != BASE_Q8 else None
+        kill_strays()   # D86: a live llama-server keeps a deleted GGUF mapped, so eviction would free no disk
         for f in os.listdir(GGUF_CACHE):                      # disk: keep only the parent
             fp = os.path.join(GGUF_CACHE, f)
             if fp != parent and f.endswith(".gguf"):
@@ -90,6 +91,7 @@ def build_gguf(weight_dirs, key, loop=True):
             if fn.endswith(".safetensors"):
                 edits[fn[:-12]] = load_file(os.path.join(d, fn))["tensor"]
     # evict before building (a build needs ~5.3 GB of scratch: bf16 GGUF + Q8_0) so a full disk cannot fail it
+    kill_strays()   # D86: a live llama-server keeps a deleted GGUF mapped, so eviction would free no disk
     files = sorted((f for f in os.listdir(GGUF_CACHE) if f.endswith(".q8_0.gguf")),
                    key=lambda f: os.path.getmtime(os.path.join(GGUF_CACHE, f)))
     keep = MAX_GGUF_CACHE - 1

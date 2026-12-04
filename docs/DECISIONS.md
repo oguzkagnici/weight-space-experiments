@@ -464,3 +464,8 @@ The user moved the goal (same experiment, same rules): small training-free edits
 
 - **What was seen.** Base MRCR (65 items) scores 2.4% (exact 0 of 65; 16 of 65 replies start with the hash). The first grading gave 0.0 because non-thinking replies open with an empty `<think></think>` block; `score_mrcr` now strips it.
 - **Decision.** The champion's 16-item check (D83) is stopped at 4 of 16 and held: a floor of 2.4% cannot separate the two models, and the check would delay generation 15 by about 1.5 h. Generation 15 (D84) starts now, as the user asked ("after MRCR").
+
+## D86 — Stop llama-server before evicting GGUF files (2026-12-04)
+
+- **What was seen.** Model builds failed on a full disk (generation 15, 08:50–11:50 and again at 12:56). A build needs about 5.3 GB of scratch. `build_gguf` evicts the cached Q8_0 files first, but the running llama-server still maps the evicted file, so its 1.85 GB is not freed until the server stops: each build had 1.85 GB less than planned.
+- **Fix.** `build_gguf` calls `kill_strays()` (stop every llama-server on our port) before evicting, in both the plain and the loop path. The server object restarts llama-server on the next request, as after any model switch.
