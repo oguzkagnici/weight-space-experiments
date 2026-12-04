@@ -31,3 +31,8 @@
 - C4 (E1: write E[four]-E[three]): held-out A probes h=4: P(three) .33 -> .07, P(four) .11 -> .54; h=3 unchanged (.86); but h=5,6,7: P(four) .39 -> .84 (unwanted: more wrong "four" statements at 5+ hops). Real 4-hop statements that said "three" (n 15): three .48 -> .22, four .12 -> .42.
 - E2 (current): C4 write changed to ge*(0.45*E[four] - E[three])/g2 (norm 2.25 before clip): predicted at act 1: three -2.1 relative to " the", four -0.15 (neutral) -> suppresses the wrong "three" at count-4 states without boosting "four" at 5+. S unchanged.
 - Pass 5 = generate both, bank ids nhop:4:0-15, knk:5:0-7, knk:7:0-7 (parent cached).
+
+## Pass 5 (generate both, E2, bank dev32: nhop:4:0-15, 8 knk:5, 8 knk:7; parent cached)
+- 46.9 -> 78.1, +31.25 (SE 11.4, z 2.74), +13/-3; cut 13 -> 7; tokens on both-right 4702 -> 3198 (-1504); finished-and-right 100% (25/25).
+- nhop4 8/16 -> 14/16 (W>R 4, X>R 3, R>X 1); knk5 6 -> 7; knk7 1 -> 4. First count statement in nhop:4 traces: three 9 / four 5 -> three 5 / four 9 (+2 "4"); several traces diverge exactly at "three steps" -> "four steps".
+- Pass 6 = generate both on 32 fresh rprac puzzles (nhop 3:6-11, 4:6-9, 5:6-12, 6:6-12; knk 5:0-2, 6:0-2, 7:0-1).

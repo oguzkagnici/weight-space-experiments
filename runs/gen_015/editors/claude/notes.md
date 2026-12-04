@@ -34,3 +34,14 @@
 
 ## Pass 5 (read, edited): gate test
 - pass-2 A/B restatements (paired with pass 2), 90 fresh clhold restatements (h3-8, own generator salt), the 24 pass-4 background texts (paired token logprobs).
+- PASS 5 RESULT (code/032), P(correct next token) at the k-th " of" of a restatement, original -> E1:
+  - first restatement (pass-2 texts, paired): h5 k=h-1 .56 -> 1.00, h6 .30 -> .82, h8 .26 -> .52; k=h stops h4-h8 .96-1.00 -> .99-1.00; k<=h-2 unchanged (1.00).
+  - after 1,500-2,000 chars of own thinking (B): h4 k=h-1 .76 -> .95, h8 k=h-2 .49 -> .70; stops unchanged.
+  - fresh clhold puzzles (held out, E1 only): k=h-1 h5 1.00, h6 .72, h7 .62, h8 .34; k=h .99-1.00 (rprac original: h5 .56, h6 .30).
+  - h12/h16: no help (k-2 .19 -> .14), stops unchanged.
+  - background tokens (24 traces, paired with pass 4): mean dlogp -0.0035, |d|>0.5 on 0.33% of tokens; knk traces max |d| ~0.4, only inside the prompt; natural " mentor of" positions: cont mean -0.01..-0.18, stop_k1 -0.08 (min -2.8), stop_k3 -0.88, stop_k6 -2.0 (premature stops in 4/8-hop traces pushed to continue).
+- Gate passed: the unit fixes the copy decision at k=h-1 for h5/h6 on held-out puzzles without moving stops or ordinary tokens.
+
+## Pass 6 (generate, both, cap 8192): rprac nhop h5 x16 + h6 x16
+
+## Pass 7 (generate, both, cap 8192; parent cached): bank nhop:4 x30 + nhop:8:0-1
