@@ -45,3 +45,4 @@
 ## Pass 6 (generate, both, cap 8192): rprac nhop h5 x16 + h6 x16
 
 ## Pass 7 (generate, both, cap 8192; parent cached): bank nhop:4 x30 + nhop:8:0-1
+- Passes 6 and 7 FAILED in the server (llama-quantize of the parent GGUF failed, not charged); disk cleanup of work/ (snapshots, used o_proj arrays); resubmitted.

@@ -36,3 +36,10 @@
 - 46.9 -> 78.1, +31.25 (SE 11.4, z 2.74), +13/-3; cut 13 -> 7; tokens on both-right 4702 -> 3198 (-1504); finished-and-right 100% (25/25).
 - nhop4 8/16 -> 14/16 (W>R 4, X>R 3, R>X 1); knk5 6 -> 7; knk7 1 -> 4. First count statement in nhop:4 traces: three 9 / four 5 -> three 5 / four 9 (+2 "4"); several traces diverge exactly at "three steps" -> "four steps".
 - Pass 6 = generate both on 32 fresh rprac puzzles (nhop 3:6-11, 4:6-9, 5:6-12, 6:6-12; knk 5:0-2, 6:0-2, 7:0-1).
+
+## Pass 6 first attempt (generate rprac) FAILED in quantisation (disk full, not counted); parent side was written: parent on fresh rprac 3-hop 6/6, 4-hop 3/4, 5-hop 0/7 (all answer the 4th mentor, say "four"), 6-hop 1/7, knk 4/8.
+## Pass 6 (read edited E2, last positions, 140 texts: real count statements of rprac parent traces + bank, enumeration controls)
+- Question: can real 5/6-hop count statements be separated from 4-hop ones at the MLP input of L16/20/22/23 (to gate "five"/"six" units)?
+- Answer NO: leave-one-puzzle-out mean-difference d' 5v4 = 0.14-0.22, 6v4 = 0.4-0.9, 56v4 = 0.5-0.8 (4v3 = 2.7 for comparison). The model has no usable count beyond 4 at the statement -> no C5/C6 unit; keep E2.
+- Edited E2 at real statements: 4-hop P(three) .16, P(four) .2-.29; 5/6-hop P(five)=P(six)=0.
+- Pass 7 = generate both on 32 rprac puzzles (fresh-puzzle check of E2), then passes 8-9 = holdout.
