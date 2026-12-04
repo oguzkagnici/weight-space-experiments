@@ -43,3 +43,8 @@
 - Answer NO: leave-one-puzzle-out mean-difference d' 5v4 = 0.14-0.22, 6v4 = 0.4-0.9, 56v4 = 0.5-0.8 (4v3 = 2.7 for comparison). The model has no usable count beyond 4 at the statement -> no C5/C6 unit; keep E2.
 - Edited E2 at real statements: 4-hop P(three) .16, P(four) .2-.29; 5/6-hop P(five)=P(six)=0.
 - Pass 7 = generate both on 32 rprac puzzles (fresh-puzzle check of E2), then passes 8-9 = holdout.
+
+## Pass 7 (generate EDITED E2 on the 32 rprac puzzles; parent traces from the failed first attempt, saved as work/rprac32_parent.jsonl)
+- ALL 43.8 -> 46.9, +3.1 (SE 7.1), +3/-2. knk (8): 50 -> 75 (+2/-0, both cut->right; drafts written inside <think> drop from ~6-11 to 1-3 = S works). nhop (24): 41.7 -> 37.5 (+1/-2): 3-hop 6/6 -> 6/6; 4-hop 3 -> 3 (one W>R diverging exactly at "three steps" -> "up four levels", one R>X meander); 5-hop 0 -> 0; 6-hop 1 -> 0 (R>X meander on a 2-cycle puzzle).
+- The two R>X are long meanders about misspelt names / parsing, diverging at near-tie tokens not at a count word: decoding chaos from tiny logit shifts, not a mechanism. 5/6-hop puzzles remain wrong (model still says "four").
+- Decision: keep E2 unchanged, go to holdout (passes 8, 9).
