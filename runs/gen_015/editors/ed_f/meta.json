@@ -4,6 +4,7 @@
  "gen_name": "gen_015",
  "parent": "gen008_carry_stack_shortans_L23_finalist_L22",
  "parent_weights": "/home/user/weight-space-experiments/runs/champions/gen008_carry_stack_shortans_L23_finalist_L22/weights",
- "budget": 10,
- "max_candidates": 1
+ "budget": 12,
+ "max_candidates": 1,
+ "budget_note": "10 + 2 recovery passes after the container loss (D87)"
 }

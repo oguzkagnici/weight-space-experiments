@@ -1,9 +1,6 @@
 {
  "passes_used": 7,
- "pending": [
-  "gen_015_claude_p08_d0bbab",
-  "gen_015_claude_p09_777937"
- ],
+ "pending": [],
  "passes": [
   {
    "k": 1,
@@ -47,5 +44,9 @@
    "type": "generate",
    "seconds": 4834.8
   }
+ ],
+ "lost_in_container_loss": [
+  "gen_015_claude_p08_d0bbab",
+  "gen_015_claude_p09_777937"
  ]
 }

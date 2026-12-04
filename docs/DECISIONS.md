@@ -469,3 +469,13 @@ The user moved the goal (same experiment, same rules): small training-free edits
 
 - **What was seen.** Model builds failed on a full disk (generation 15, 08:50–11:50 and again at 12:56). A build needs about 5.3 GB of scratch. `build_gguf` evicts the cached Q8_0 files first, but the running llama-server still maps the evicted file, so its 1.85 GB is not freed until the server stops: each build had 1.85 GB less than planned.
 - **Fix.** `build_gguf` calls `kill_strays()` (stop every llama-server on our port) before evicting, in both the plain and the loop path. The server object restarts llama-server on the next request, as after any model switch.
+
+## D87 — Recovery after the container loss of 2026-12-04 (generation 15)
+
+- **What was lost.** At about 20:55 UTC the session moved to a new container; only pushed files survived. Lost: the Python environment, the model downloads, the llama.cpp build, all caches, the queue, both editors' agent sessions, and each editor's gitignored `edited/` weights and `work/` pass outputs. Kept: everything committed, including the champion deltas, the bench and hold-out answers, the generation 15 briefs and selection files, and each editor's notes, code, request log and pass summaries.
+- **Rebuild (user go-ahead, 2026-12-04).**
+  - Same packages (torch 2.15.0+cpu, transformers 5.22.1, numpy 2.5.4, …); llama.cpp at the approved commit 2ada830, `build-det` with `-DGGML_LLAMAFILE=OFF -DGGML_CPU_REPACK=OFF`; model and official GGUFs re-downloaded from `LiquidAI/LFM3-1.7B(-GGUF)`; MMLU-Pro rebuilt (12,032 questions; `mmlupro_splits.json` byte-identical).
+  - Champions restored from `delta.npz`; the parent's weights key is unchanged (`9a73e24928252811ccb0`), so committed answers stay valid.
+  - Caches seeded from committed outputs: bench answers (base and parent), the parent's 63 hold-out answers, and the parent's 256 MMLU-Pro guard answers (`runs/gen_014/selection/champion.jsonl`). Reasoning trace bank rebuilt from `runs/bench/{nhop,knk}` (parent 118/270 right, base 119/270, as in D80).
+  - Engine check: the base model reproduced 4 of 4 committed traces byte for byte, and the rebuilt parent GGUF (patched and quantised here) reproduced 3 of 3 committed hold-out traces.
+- **Editors.** Their earlier passes on the unedited model are re-run without charge into the same `work/fwd_NN` folders (`scripts/replay_lost_passes.py`; deterministic, so the outputs are the ones they had). Outputs of passes on edited weights cannot be replayed (the edited weights at the time are lost), so each editor's budget rises from 10 to 12 (2 recovery passes, the same for both). Each editor restarts as a fresh agent from its committed notes and code and rebuilds its edit from its scripts.

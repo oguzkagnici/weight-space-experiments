@@ -1,9 +1,6 @@
 {
  "passes_used": 7,
- "pending": [
-  "gen_015_ed_f_p08_2c5805",
-  "gen_015_ed_f_p09_9aa969"
- ],
+ "pending": [],
  "passes": [
   {
    "k": 1,
@@ -47,5 +44,9 @@
    "type": "generate",
    "seconds": 4706.6
   }
+ ],
+ "lost_in_container_loss": [
+  "gen_015_ed_f_p08_2c5805",
+  "gen_015_ed_f_p09_9aa969"
  ]
 }
