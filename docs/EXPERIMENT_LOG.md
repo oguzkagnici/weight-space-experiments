@@ -1587,3 +1587,9 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - Grader fix (D85): non-thinking replies open with an empty `<think></think>` block (`--reasoning-format none`), so the first grading gave 0.0 on every item. `score_mrcr` now strips it; the 2.4% above is after the fix.
 - The champion's 16-item check was stopped at 4 of 16 and moved to `queue/held/` (D85): at the floor it cannot show a difference. The container restarted at about 00:25 UTC during the base run; the server resumed from the 49 cached answers.
 - Reasoning baseline closed: `nhop` and `knk` are the two tests with room (D84); GraphWalks and MRCR are at the floor for this model. Generation 15 starts next.
+
+### Generation 15 (D84): launched 2026-12-04, 02:55 UTC
+
+- Selection: 168 fresh reasoning puzzles (`nhop` 3–6 hops, `knk` 5/6/7 people, 24 each), thinking mode, cap 8,192; rule paired z ≥ 2 vs the parent, accuracy at 4,096 reported, guards GSM8K-boxed z > −2 and MMLU-Pro drop ≤ 3 points.
+- Parent: `gen008_carry_stack_shortans_L23_finalist_L22`. Editors: `claude` (fork; focus: re-verification in lookup chains) and `ed_f` (Fable 5.2; focus: where the Knights-and-Knaves budget goes), 10 passes and 1 candidate each, brief `prompts/editor_task_reason_g15.md`.
+- Queue: the parent's 63 hold-out answers (`bench_rhold_parent_cap8192`) run first; the parent's 168 selection answers are pre-run in 6 chunks of 32 at priority 9, between editor passes.
