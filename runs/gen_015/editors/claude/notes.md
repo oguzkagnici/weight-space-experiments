@@ -47,3 +47,4 @@
 ## Pass 7 (generate, both, cap 8192; parent cached): bank nhop:4 x30 + nhop:8:0-1
 - Passes 6 and 7 FAILED in the server (llama-quantize of the parent GGUF failed, not charged); disk cleanup of work/ (snapshots, used o_proj arrays); resubmitted.
 - Pass 6 original (rprac h5/h6, parent): h5 0/16 right (12 of 14 wrong = 4th mentor, h-1; 2 cut), h6 1/16 (8 wrong = 4th mentor, h-2; 6 cut). The h6 errors sit at 4 = the subitizing limit of pass 1.
+- 12:56 UTC: p06/p07 failed again on a full disk (server bug); the orchestrator requeued both under the same ids (not charged). Waiting.
