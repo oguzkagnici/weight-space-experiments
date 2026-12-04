@@ -1,1 +1,7 @@
-{"passes_used": 0, "pending": []}
+{
+ "passes_used": 0,
+ "pending": [
+  "gen_015_claude_p01_aa2d1a",
+  "gen_015_claude_p02_6a8b3c"
+ ]
+}
