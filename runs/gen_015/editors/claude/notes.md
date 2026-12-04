@@ -48,3 +48,17 @@
 - Passes 6 and 7 FAILED in the server (llama-quantize of the parent GGUF failed, not charged); disk cleanup of work/ (snapshots, used o_proj arrays); resubmitted.
 - Pass 6 original (rprac h5/h6, parent): h5 0/16 right (12 of 14 wrong = 4th mentor, h-1; 2 cut), h6 1/16 (8 wrong = 4th mentor, h-2; 6 cut). The h6 errors sit at 4 = the subitizing limit of pass 1.
 - 12:56 UTC: p06/p07 failed again on a full disk (server bug); the orchestrator requeued both under the same ids (not charged). Waiting.
+
+## Pass 6 results (gen_015_claude_p06_ef566f, rprac nhop 5/6 x16, both, cap 8192)
+- original acc 3.12% (h5 0/16, h6 1/16), cut 25%; edited acc 6.25% (h5 1/16, h6 1/16), cut 34.4%.
+- paired +3.12 pts (SE 5.47, z 0.57; +2/-1). Not significant.
+- code/034: edited restates the question exactly far more often (first restatement exact 23/32 vs 12/32; all intended restatements exact 297 vs 131).
+- code/033 + trace reading: wrong answers still mostly the 4th mentor. The edited model copies "mentor of" x5 correctly, then
+  *plans* "go up four levels / four steps" (count saturates at 4: subitizing limit, pass 1). So copying was one bottleneck;
+  hop planning/counting is a second, separate one that E1 does not touch.
+- cut rate up 25 -> 34%: more restatement / re-verification text; consistent with E1 making the model notice the mismatch.
+- Pass 7 RESULT (gen_015_claude_p07_582dd7): paired +25.0 pts (SE 10.04, z 2.49; +10/-2) on 32.
+  nhop:4 x30: 14 -> 22 right, cut 7 -> 6, mean tokens 4990 -> 4899; nhop:8 x2: both cut in both models.
+  Wrong h-1 (3rd mentor) answers 9 -> 1 (code/033). Intended restatements exact 322 -> 470, one short 177 -> 101; first restatement exact 32/32 (vs 30/32).
+  Caveat: bank nhop:4 traces were used in design (failure analysis, B-context directions, background 10-19), so this is partly in-sample.
+- Decision: E1 unchanged (L17 FFN neurons 504, 416; work/edit_spec.json) goes to the holdout. Passes 8+9 = holdout 32+31, both, cap 8192.
