@@ -365,7 +365,7 @@ def score_graphwalks(row, meta):
 def score_mrcr(row, meta):
     """OpenAI MRCR: 0 unless the reply starts with the hash; else SequenceMatcher ratio of the rest to the gold."""
     from difflib import SequenceMatcher
-    resp = row["content"] or ""; h = meta["hash"]
+    resp = re.sub(r"^\s*<think>\s*</think>\s*", "", row["content"] or ""); h = meta["hash"]   # non-thinking replies open with an empty think block (D85)
     if not resp.startswith(h):
         return {"correct": 0, "f1": 0.0, "parsed": 0}
     r = SequenceMatcher(None, resp.removeprefix(h), meta["gold"].removeprefix(h)).ratio()

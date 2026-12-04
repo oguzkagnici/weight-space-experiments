@@ -1580,3 +1580,10 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 #### Reasoning baseline (D80), part 6: GraphWalks parked (2026-12-03, 19:00 UTC)
 
 - Base, partial (48 of 160, BFS only, about 1k–5k-token prompts): 1 right (2.1%), 47 cut at 8,192 tokens, set F1 2.1%. Every prompt-length bucket is at the floor. Both GraphWalks jobs moved to `queue/held/` (D82); MRCR base started at 18:59.
+
+#### Reasoning baseline (D80), part 7: MRCR at the floor (2026-12-04, 02:45 UTC)
+
+- Base, all 65 items (8-needle, about 19k–23k-token prompts, non-thinking, cap 2,048): mean MRCR score 2.4%, exact 0 of 65. Only 16 of 65 replies start with the required hash; 46 contain it somewhere. With the hash rule ignored, the mean similarity is 10.6% and 1 reply is at least 90% similar: the model mostly reproduces the wrong one of the 8 same-topic requests. A 1.7B model at this length is at the floor, like GraphWalks (part 6).
+- Grader fix (D85): non-thinking replies open with an empty `<think></think>` block (`--reasoning-format none`), so the first grading gave 0.0 on every item. `score_mrcr` now strips it; the 2.4% above is after the fix.
+- The champion's 16-item check was stopped at 4 of 16 and moved to `queue/held/` (D85): at the floor it cannot show a difference. The container restarted at about 00:25 UTC during the base run; the server resumed from the 49 cached answers.
+- Reasoning baseline closed: `nhop` and `knk` are the two tests with room (D84); GraphWalks and MRCR are at the floor for this model. Generation 15 starts next.
