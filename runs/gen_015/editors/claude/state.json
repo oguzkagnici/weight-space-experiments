@@ -1,6 +1,10 @@
 {
  "passes_used": 7,
- "pending": [],
+ "pending": [
+  "gen_015_claude_p08_d9ff1b",
+  "gen_015_claude_p09_983925",
+  "gen_015_claude_p10_a9f7d4"
+ ],
  "passes": [
   {
    "k": 1,

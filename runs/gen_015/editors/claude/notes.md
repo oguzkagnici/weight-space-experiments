@@ -62,3 +62,9 @@
   Wrong h-1 (3rd mentor) answers 9 -> 1 (code/033). Intended restatements exact 322 -> 470, one short 177 -> 101; first restatement exact 32/32 (vs 30/32).
   Caveat: bank nhop:4 traces were used in design (failure analysis, B-context directions, background 10-19), so this is partly in-sample.
 - Decision: E1 unchanged (L17 FFN neurons 504, 416; work/edit_spec.json) goes to the holdout. Passes 8+9 = holdout 32+31, both, cap 8192.
+
+## RECOVERY (D87, 2026-12-04/05)
+- Container loss: edited/ and work/ lost. Replayed fwd_01-04 (original) arrived; re-ran code/015, 020 (request texts identical to requests.jsonl passes 3/4), 019, 023, 024, 025, 028, 030.
+- Rebuilt E1 matches the notes exactly: neurons 504, 416 of L17; a(h6,k-1) .99; shifts h4 +2.46, h5 +2.38, h6 +1.51, h8 +0.55 at k=h-1, -0.19..-0.48 at k=h; 4094+4096+4094 = 12,284 weights; background fire 0.60%, q99.9 .72.
+- Budget now 12 (7 used). Resubmitting holdout passes 8 (rhold nhop 3-6 part) and 9 (rest) with the identical requests.
+- Pass 10 queued: MMLU-Pro direct-answer score, both, n256 seed 0 (harm check for the guards).
