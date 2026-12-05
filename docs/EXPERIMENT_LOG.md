@@ -1610,3 +1610,4 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
   - MMLU-Pro direct answer (256): no prediction changed.
 - **Editor's expectation on selection:** a real gain on 3–4-hop chains, about zero on Knights and Knaves. Passes 12 of 12 (5 read, 6 generate, 1 score).
 - **Infrastructure:** at about 08:09 UTC the server was killed by the out-of-memory killer (13.9 GB, during `ed_f`'s replayed pass 1); the watchdog restarted it and the replay resumed.
+- 2026-12-05 17:05 UTC: the parent's 168 selection answers are done (6 chunks). `ed_f` resumed after the Fable limit reset. The `claude` candidate's selection run (one 168-item job, about 8 h) was stopped a few minutes in and re-queued as 6 chunks of 32 at priority 9 (per-item cache), with the full job last at priority 10, so `ed_f`'s passes can run in between.
