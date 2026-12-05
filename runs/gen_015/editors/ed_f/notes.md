@@ -48,3 +48,7 @@
 - ALL 43.8 -> 46.9, +3.1 (SE 7.1), +3/-2. knk (8): 50 -> 75 (+2/-0, both cut->right; drafts written inside <think> drop from ~6-11 to 1-3 = S works). nhop (24): 41.7 -> 37.5 (+1/-2): 3-hop 6/6 -> 6/6; 4-hop 3 -> 3 (one W>R diverging exactly at "three steps" -> "up four levels", one R>X meander); 5-hop 0 -> 0; 6-hop 1 -> 0 (R>X meander on a 2-cycle puzzle).
 - The two R>X are long meanders about misspelt names / parsing, diverging at near-tie tokens not at a count word: decoding chaos from tiny logit shifts, not a mechanism. 5/6-hop puzzles remain wrong (model still says "four").
 - Decision: keep E2 unchanged, go to holdout (passes 8, 9).
+
+## RESUME after container loss (D87)
+- Rebuilt work/ intermediates with 011, 020, 023, 025, 030 (requests byte-identical to the originals in requests.jsonl; replayed fwd_02/03 token counts match) and the edit E2 with `036_save_units_v2.py 0.45 2.25 save`: w1 4096, w3 4095, w2 6143 entries changed (14,334 weights; L23 MLP n881 = S, n5105 = C4, both folded into n331). Checks reproduce the notes: stop gate held-out 90% of draft-end breaks z>0, 104 of 47,089 other positions; C4 at act 1: three -2.76, " the" -0.73, four -0.82.
+- Passes 8, 9 (holdout, generate both, 32 + 31) resubmitted unchanged.
