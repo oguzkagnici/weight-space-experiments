@@ -1,8 +1,8 @@
 {
- "passes_used": 8,
+ "passes_used": 10,
  "pending": [
-  "gen_015_claude_p09_983925",
-  "gen_015_claude_p10_a9f7d4"
+  "gen_015_claude_p11_89e9df",
+  "gen_015_claude_p12_a46f95"
  ],
  "passes": [
   {
@@ -52,6 +52,18 @@
    "id": "gen_015_claude_p08_d9ff1b",
    "type": "generate",
    "seconds": 2563.2
+  },
+  {
+   "k": 9,
+   "id": "gen_015_claude_p09_983925",
+   "type": "generate",
+   "seconds": 4521.4
+  },
+  {
+   "k": 10,
+   "id": "gen_015_claude_p10_a9f7d4",
+   "type": "score",
+   "seconds": 884.3
   }
  ],
  "lost_in_container_loss": [

@@ -72,3 +72,9 @@
   by size orig/edit: h3 88.9/100, h4 66.7/88.9, h5 0/11.1, h6 0/0. Wrong answers: orig h4 2 x h-1, h5 7 x pos4 (h-1), h6 4 x pos4 (h-2); edited h4 0 wrong, h5 5 x pos4, h6 3 x pos4.
   First restatement exact 25/32 -> 29/32; all intended restatements exact 204 -> 191, one-short 153 -> 88. 0/32 traces identical (divergence often in the first 300 chars: resampling).
   Reading: E1 fixes the h-1 copy error at h3/h4; at h5/h6 the model still plans "four levels" (count ceiling at 4), as in pass 6.
+- PASS 9 RESULT (gen_015_claude_p09_983925, holdout rest: nhop:6:5-8 + knk 5/6/7 x9): orig 22.58 -> edit 45.16, paired +22.6 (SE 8.93, +8/-1); cut 67.7 -> 48.4%; knk5 3->7, knk6 4->5, knk7 0->2 of 9; nhop6 0->0.
+- HOLDOUT 63 TOTAL (code/035): 33.33 -> 50.79, +17.46 (SE 5.33, +12/-1); cut 41.3 -> 33.3%; tokens 5833 -> 5530. nhop 36: +4/-0 (+11.1); knk 27: +8/-1.
+  Caveat: the unit cannot fire on knk text (no " mentor of"); knk traces diverge within the first 24-1,500 chars (small background perturbation -> resampling), 0/31 identical. The knk gain is resampling, not the mechanism, unless it replicates.
+- Passes 11+12 queued: all 60 rprac knk puzzles (32+28), both, cap 8192 -- test whether the knk gain replicates (expect ~0).
+- PASS 10 RESULT (gen_015_claude_p10_a9f7d4, MMLU-Pro direct answer, both, n256 seed 0): 30.86 -> 30.86, 0 predictions changed; logp(correct) -0.0066 (SE .0028). No harm on general QA read-out.
+- Candidate SUBMITTED: claude_g15_copy_continue_L17 (3 tensors, 12,284 weights; description in candidates/.../description.md).
