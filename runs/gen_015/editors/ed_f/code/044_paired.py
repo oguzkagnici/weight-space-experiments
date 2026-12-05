@@ -26,4 +26,4 @@ for nm,S in (('orig',O),('edit',E)):
         if 'nhop' in i:
             m=re.search(r"\b(one|two|three|four|five|six|seven|\d)[- ](steps?|levels?|times)\b",S[i]['think'])
             c[(i.split(':')[-2],m.group(1) if m else None)]+=1
-    print(nm,'first count statement:',sorted(c.items()))
+    print(nm,'first count statement:',sorted(c.items(),key=str))
