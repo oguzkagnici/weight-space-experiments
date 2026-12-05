@@ -78,3 +78,5 @@
 - Passes 11+12 queued: all 60 rprac knk puzzles (32+28), both, cap 8192 -- test whether the knk gain replicates (expect ~0).
 - PASS 10 RESULT (gen_015_claude_p10_a9f7d4, MMLU-Pro direct answer, both, n256 seed 0): 30.86 -> 30.86, 0 predictions changed; logp(correct) -0.0066 (SE .0028). No harm on general QA read-out.
 - Candidate SUBMITTED: claude_g15_copy_continue_L17 (3 tensors, 12,284 weights; description in candidates/.../description.md).
+- PASS 11 RESULT (gen_015_claude_p11_89e9df, rprac knk 5/6/7 i0-9 + 5:10, 6:10, both, cap 8192): orig 28.1 -> edit 37.5, +9.38 (SE 6.9, z 1.36, +4/-1); cut 71.9 -> 59.4%; both-right tokens +1261; 0/32 identical.
+- code/036 (knk text, holdout + practice, 59 traces, median divergence at char 322): Wait/1k tok 1.80 -> 1.63 (-0.17, SE .08); assume/case -0.08 (SE .05); re-check -0.04 (SE .08); re-list -0.01; "contradiction" -0.04. No clear change of reasoning style; knk so far +12/-2 over 59 puzzles, which the mechanism does not predict (the unit needs " mentor of" context). Unresolved: chance, or a diffuse effect of the 0.6% background firing.
