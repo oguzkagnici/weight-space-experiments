@@ -68,3 +68,7 @@
 - Rebuilt E1 matches the notes exactly: neurons 504, 416 of L17; a(h6,k-1) .99; shifts h4 +2.46, h5 +2.38, h6 +1.51, h8 +0.55 at k=h-1, -0.19..-0.48 at k=h; 4094+4096+4094 = 12,284 weights; background fire 0.60%, q99.9 .72.
 - Budget now 12 (7 used). Resubmitting holdout passes 8 (rhold nhop 3-6 part) and 9 (rest) with the identical requests.
 - Pass 10 queued: MMLU-Pro direct-answer score, both, n256 seed 0 (harm check for the guards).
+- PASS 8 RESULT (gen_015_claude_p08_d9ff1b, holdout rhold nhop 3-6 (+ all h3-h6 x9 except nhop:6:5-8), both, cap 8192): orig 43.75 -> edit 56.25, paired +12.5 (SE 5.94, z 2.10, +4/-0); cut 15.6 -> 18.8%; tokens 4250 -> 3828, both-right tokens -664.
+  by size orig/edit: h3 88.9/100, h4 66.7/88.9, h5 0/11.1, h6 0/0. Wrong answers: orig h4 2 x h-1, h5 7 x pos4 (h-1), h6 4 x pos4 (h-2); edited h4 0 wrong, h5 5 x pos4, h6 3 x pos4.
+  First restatement exact 25/32 -> 29/32; all intended restatements exact 204 -> 191, one-short 153 -> 88. 0/32 traces identical (divergence often in the first 300 chars: resampling).
+  Reading: E1 fixes the h-1 copy error at h3/h4; at h5/h6 the model still plans "four levels" (count ceiling at 4), as in pass 6.
