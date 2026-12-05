@@ -1597,3 +1597,16 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - 12:56 UTC: the disk filled again during a rebuild of the parent GGUF. Cause found (D86): llama-server kept the evicted Q8_0 mapped, so eviction freed nothing. llama-server stopped by hand (2.8 GB freed at once); `build_gguf` now stops it before evicting; server told to reload (`queue/RESTART`).
 - 2026-12-04 20:55 UTC: container loss (D87): the session moved to a new container; only pushed files survived. Both editors' sessions, their edited weights and pass outputs, the queue and all caches were lost (7 passes used each; passes 8–9 queued, never run).
 - 2026-12-04 ~23:20 UTC: rebuilt (D87). Environment, llama.cpp 2ada830 `build-det`, model downloads, MMLU-Pro; champions restored from deltas (parent key unchanged); caches seeded from committed outputs; trace bank rebuilt. Engine check: base 4/4 and rebuilt parent 3/3 committed traces byte-identical. Editors' original-model passes re-queued without charge (claude 1–4, 6, 7; ed_f 1–3, 5), budgets 10 → 12, editors relaunched as fresh agents from their committed notes and code; the parent's 168 selection answers re-queued in 6 chunks.
+
+#### Generation 15: editor `claude` hand-back (2026-12-05, 08:10 UTC)
+
+- **Candidate `claude_g15_copy_continue_L17`:** 3 tensors in `model.layers.17.feed_forward` (w1 rows, w3 rows, w2 columns of neurons 504 and 416), 12,284 weights, no loop. Saved as `delta.npz` against the base in the candidate folder (the edited tensors are gitignored).
+- **Finding (lookup chains):** fact lookup is almost never wrong (0.27% of 19,699 claims). Finished-wrong chains are one hop short: when the model restates "the mentor of the mentor of … X" it stops one repetition early (P = .44 at 5 hops, .70 at 6, .01 at 4). The hidden state separates "keep copying" from "stop" within each length, but the boundary drifts toward stop as chains get longer. A second limit remains: the model's count of the repeats tops out at 4.
+- **Mechanism:** both neurons become one gated "keep copying" unit. The gate is a paired continue-minus-stop direction plus a context direction, thresholded through a bias proxy (fires 100% at the second-to-last copy step at 4–5 hops, 95% at 6, never at the true end, 0.6% of background tokens). It writes the model's own continue-minus-stop direction, clipped to the Q8 block absmax.
+- **Editor-measured, paired vs the parent at 8,192 tokens:**
+  - hold-out (63): 33.3% → 50.8%, **+17.46 (SE 5.33, +12/−1)**; lookup chains +4/−0 (3 hops 8→9, 4 hops 6→8, 5 hops 0→1 of 9), Knights and Knaves +8/−1; cut share 41.3% → 33.3%;
+  - bank 4-hop chains: +25.0 (SE 10.0, +10/−2), partly used in design; practice 5–6-hop chains: +3.1 (+2/−1);
+  - Knights and Knaves on practice (60): +5.0 (+7/−4). The unit cannot fire on that text and traces diverge about 310 characters in, so the editor reads the Knights-and-Knaves gain as resampling;
+  - MMLU-Pro direct answer (256): no prediction changed.
+- **Editor's expectation on selection:** a real gain on 3–4-hop chains, about zero on Knights and Knaves. Passes 12 of 12 (5 read, 6 generate, 1 score).
+- **Infrastructure:** at about 08:09 UTC the server was killed by the out-of-memory killer (13.9 GB, during `ed_f`'s replayed pass 1); the watchdog restarted it and the replay resumed.

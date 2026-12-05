@@ -24,3 +24,9 @@ MEASURED (thinking mode, cap 8,192, paired vs parent):
 - Practice nhop 5/6 x16 each (pass 6): +3.1 (SE 5.5, +2/-1).
 
 LIMIT. At 5-6 hops the copy is now exact, but the model then plans "go up four levels". Its direct count of the repeats saturates at 4 (pass 1: for h5 the count probe says "four" 20/20), and wrong answers remain the 4th mentor. A second, separate bottleneck (hop counting beyond 4) is untouched.
+
+ADDENDUM (passes 10-12, after submission; the edit is unchanged):
+- MMLU-Pro direct answer, 256 questions, both: 30.86 -> 30.86, 0 predictions changed; mean logp(correct) -0.007 (SE .003).
+- Knights-and-Knaves replication on all 60 practice puzzles (rprac knk 5/6/7 x20, both, cap 8,192): +7/-4, +5.0 points (pass 11: +4/-1; pass 12: +3/-3).
+- Pooled with the holdout, Knights and Knaves (87 puzzles): +15/-5, +11.5 (SE 5.0). The effect shrinks out of the holdout. It is most likely resampling; there is no change in reasoning markers (Wait -0.09 per 1k tokens, SE .07).
+- The expected selection gain comes from lookup chains at 3-4 hops: holdout +4/-0 of 36 chains; bank 4-hop +10/-2.

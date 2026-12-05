@@ -80,3 +80,49 @@
 - Candidate SUBMITTED: claude_g15_copy_continue_L17 (3 tensors, 12,284 weights; description in candidates/.../description.md).
 - PASS 11 RESULT (gen_015_claude_p11_89e9df, rprac knk 5/6/7 i0-9 + 5:10, 6:10, both, cap 8192): orig 28.1 -> edit 37.5, +9.38 (SE 6.9, z 1.36, +4/-1); cut 71.9 -> 59.4%; both-right tokens +1261; 0/32 identical.
 - code/036 (knk text, holdout + practice, 59 traces, median divergence at char 322): Wait/1k tok 1.80 -> 1.63 (-0.17, SE .08); assume/case -0.08 (SE .05); re-check -0.04 (SE .08); re-list -0.01; "contradiction" -0.04. No clear change of reasoning style; knk so far +12/-2 over 59 puzzles, which the mechanism does not predict (the unit needs " mentor of" context). Unresolved: chance, or a diffuse effect of the 0.6% background firing.
+- PASS 12 RESULT (gen_015_claude_p12_a46f95, rprac knk remaining 28, both, cap 8192): 32.1 -> 32.1, +0.0 (SE 8.9, +3/-3); cut 67.9 -> 67.9%; both-right tokens -766.
+- Knights and Knaves pooled (holdout 27 + practice 60 = 87): +15/-5, +11.5 (SE 5.0). Practice only (60): +7/-4, +5.0. The effect fades on practice puzzles: consistent with resampling (plus perhaps a small diffuse effect); expect ~0 to small on selection knk. code/036 on 87: Wait -0.09/1k (SE .07), other markers ~0.
+- All 12 passes used. Server reported NOT RUNNING after my pass 12 finished (OOM kill seen in the session); not touched by me.
+
+## REPORT
+(report.md could not be written by this agent; this is the report.)
+
+Editor claude, generation 15.
+- Candidate `claude_g15_copy_continue_L17`: 3 tensors, 12,284 weights (L17 MLP neurons 504 and 416: w1 row, w3 row, w2 column), no loop.
+- HOLDOUT63 at 8,192 tokens: 33.3 -> 50.8, +17.46 (SE 5.33, +12/-1); cut 41.3 -> 33.3%; tokens 5,833 -> 5,530.
+  - Lookup chains (36): +4/-0.
+  - Knights and Knaves (27): +8/-1, most likely resampling (see below).
+- Passes: all 12 used (5 read, 6 generate, 1 score).
+- After the D87 loss, the edit was rebuilt from code/015, 020, 019, 023, 024, 025, 028 and 030 on the replayed passes 3 and 4. It matches the notes exactly.
+
+WHAT GOES WRONG (lookup chains).
+- Look-ups are right: 0.27% of 19,699 claims are wrong.
+- Finished-wrong chains are one hop short (4 hops: 9/9 are the (h-1)-th mentor).
+- Cause: the model copies "the mentor of" x h one short when it restates the question, then re-parses its own copy.
+  - Teacher-forced P(stop one early) right after <think>: .01 (h4), .44 (h5), .70 (h6), .74 (h8).
+  - After 2k characters of its own thinking: .24 at h4.
+- The residual stream separates continue from stop perfectly within h (AUC 1.00 at L12-22), but the score drifts toward stop as h grows, so one read-out threshold fails at h >= 5.
+- A second, separate limit: the count of repeats saturates at 4 (h5 probe: "four" 20/20). At 5-6 hops, even with an exact copy, the model plans "four levels" and answers the 4th mentor.
+
+CHANGE.
+- Gated "keep copying" unit at L17 (two neurons, same unit).
+- Gate: item-paired continue-minus-stop MLP-input direction + 0.75 x decision-context direction - threshold via a bias proxy. It fires at k=h-1 (100% at h4/h5, 95% at h6), never at k=h, and on 0.6% of background tokens.
+- Up: the bias proxy.
+- Write: the paired h18 continue-minus-stop direction, clipped to the Q8 block absmax.
+
+EVIDENCE.
+- Read gate (pass 5), P(continue) at k=h-1: h5 .56 -> 1.00, h6 .30 -> .82; stops stay .99-1.00; background mean dlogp -0.0035.
+- Bank nhop:4 (pass 7, partly in-sample): +25.0 (SE 10.0, +10/-2); h-1 wrong answers 9 -> 1.
+- Practice chains at 5-6 hops (pass 6): +3.1 (+2/-1).
+- Holdout chains, original -> edited, of 9: h3 8 -> 9, h4 6 -> 8, h5 0 -> 1, h6 0 -> 0. First restatement exact 25 -> 29 of 32; one-short restatements 153 -> 88.
+- Knights and Knaves (the unit cannot fire there; traces diverge at about 310 characters):
+  - Holdout +8/-1; practice (60) +7/-4.
+  - Pooled 87: +15/-5, +11.5 (SE 5.0). Reasoning markers unchanged.
+  - Mostly resampling.
+- MMLU-Pro direct answer (256): 0 predictions changed. GSM8K not measured.
+- Expected on selection: a gain at 3-4-hop chains and about 0 to small on Knights and Knaves, so z >= 2 is uncertain.
+
+NEXT.
+- Hop counting beyond 4 (subitizing) is the remaining chain bottleneck. Look for a per-repeat counter (attention from the count position to each " of"; pass 1 count probes in work/fwd_01), or make the model trace against the copied phrase hop by hop.
+- Knights and Knaves needs its own mechanism (all failures are cuts).
+- The server reported NOT RUNNING after my last pass (out-of-memory kill); not touched by me.
