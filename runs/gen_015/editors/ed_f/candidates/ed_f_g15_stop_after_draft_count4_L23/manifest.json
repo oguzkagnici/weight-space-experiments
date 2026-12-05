@@ -1,0 +1,26 @@
+{
+ "label": "ed_f_g15_stop_after_draft_count4_L23",
+ "editor": "ed_f",
+ "gen": 15,
+ "time": 1796501929.335701,
+ "tensors": {
+  "model.layers.23.feed_forward.w1.weight": {
+   "changed_bf16": 4096,
+   "numel": 15728640,
+   "rel_change": 0.08245937526226044,
+   "sha_bf16": "17baad426c29e88e"
+  },
+  "model.layers.23.feed_forward.w2.weight": {
+   "changed_bf16": 6143,
+   "numel": 15728640,
+   "rel_change": 0.03593657910823822,
+   "sha_bf16": "ce39b1833e2de23e"
+  },
+  "model.layers.23.feed_forward.w3.weight": {
+   "changed_bf16": 4095,
+   "numel": 15728640,
+   "rel_change": 0.018713073804974556,
+   "sha_bf16": "de43904c61586b33"
+  }
+ }
+}

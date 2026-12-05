@@ -1611,3 +1611,36 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - **Editor's expectation on selection:** a real gain on 3–4-hop chains, about zero on Knights and Knaves. Passes 12 of 12 (5 read, 6 generate, 1 score).
 - **Infrastructure:** at about 08:09 UTC the server was killed by the out-of-memory killer (13.9 GB, during `ed_f`'s replayed pass 1); the watchdog restarted it and the replay resumed.
 - 2026-12-05 17:05 UTC: the parent's 168 selection answers are done (6 chunks). `ed_f` resumed after the Fable limit reset. The `claude` candidate's selection run (one 168-item job, about 8 h) was stopped a few minutes in and re-queued as 6 chunks of 32 at priority 9 (per-item cache), with the full job last at priority 10, so `ed_f`'s passes can run in between.
+
+#### Generation 15: editor `ed_f` (Fable 5.2) hand-back (2026-12-05, 20:18 UTC)
+
+- **Candidate `ed_f_g15_stop_after_draft_count4_L23`:** 3 tensors in `model.layers.23.feed_forward` (w1, w3, w2), 14,334 weights changed against the parent, no loop. It is saved as `delta.npz` against the base, which holds 34,789 weights because it also includes the parent's own layer-23 edits. The round trip reproduces the edited tensors exactly.
+- **Findings:**
+  - **Knights and Knaves: the model does not stop once it has the answer.** Every finished parent trace (72/72, all right) writes the exact CONCLUSION draft inside its thinking, then rewrites it about 3.4 times (about 600 tokens). P(`</think>`) after the draft is below 1e-4.
+  - **Lookup chains: the model miscounts the hops.** All 9 finished-wrong 4-hop answers are the 3rd mentor. "We need to go up ___" is exact for 1–3 hops, says "three" at 4 (P .74) and "four" at 5–8.
+  - **Where the count comes from:** a layer-14 count code (mainly head 0), built from attention on the repeated "the mentor of", exact up to 3. At 5–6 hops it cannot be told apart from 4.
+- **Mechanism:** the near-duplicate neurons n881 and n5105 are folded into n331, which frees two slots for two gated units.
+  - **S, stop after the final-format draft:** the gate reads a "paragraph break right after an exact-format draft" direction. It writes `</think>` minus 20 reopening openers.
+  - **C4, do not say "three" when the count is four:** the gate reads the 4-hop-minus-3-hop direction. It writes 0.45 × " four" minus " three".
+- **Gate checks:**
+  - On held-out texts, P(`</think>`) at draft-end breaks is .94 (Knights and Knaves) and .80 (chains). 116 of 84.7k other thinking positions exceed .1. Mean |dlogprob| elsewhere is .002.
+  - At 4 hops, P(three) falls from .33 to .07.
+- **Editor-measured, paired vs the parent at 8,192 tokens:**
+  - **Hold-out (63): 33.3% → 42.9%, +9.52 (SE 5.86, z 1.62, +10/−4).**
+    - Lookup chains: +5.6 (+4/−2).
+    - Knights and Knaves: +14.8 (+6/−2).
+    - Cut share: 41.3% → 33.3%.
+    - Accuracy at 4,096 tokens: 17.5 → 22.2.
+    - Tokens on puzzles both answer right: 3,767 → 3,661.
+  - Bank dev (used in design): +31.3 (SE 11.4).
+  - Fresh practice (32): +3.1 (SE 7.1).
+  - 5–6-hop chains: 0/18 → 1/18.
+  - GSM8K and MMLU-Pro: not measured.
+- **Editor's expectation on selection:** about +5 to +10. Passes used: 9 of 12.
+- **Next steps the editor suggests:**
+  - Chains: make the model count by enumerating; the copy probe is exact to 4 and stops one early at 5+.
+  - Knights and Knaves: most cut traces never reach a draft, so the cost is in the case search.
+- **Recovery:** the editor rebuilt its `work/` files and its edit from its own scripts after the container loss. The read requests are byte-identical to those in `requests.jsonl`, and the gate numbers match its notes.
+- **20:25 UTC:** queued the candidate's selection run.
+  - 6 chunks of the same 32-item groups at priority 9, after the `claude` chunks, then the full job at priority 10.
+  - Remaining selection work: 4 `claude` chunks + 6 `ed_f` chunks, roughly 12–14 h.

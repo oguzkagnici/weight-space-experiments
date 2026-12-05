@@ -52,3 +52,7 @@
 ## RESUME after container loss (D87)
 - Rebuilt work/ intermediates with 011, 020, 023, 025, 030 (requests byte-identical to the originals in requests.jsonl; replayed fwd_02/03 token counts match) and the edit E2 with `036_save_units_v2.py 0.45 2.25 save`: w1 4096, w3 4095, w2 6143 entries changed (14,334 weights; L23 MLP n881 = S, n5105 = C4, both folded into n331). Checks reproduce the notes: stop gate held-out 90% of draft-end breaks z>0, 104 of 47,089 other positions; C4 at act 1: three -2.76, " the" -0.73, four -0.82.
 - Passes 8, 9 (holdout, generate both, 32 + 31) resubmitted unchanged.
+
+## Passes 8, 9 (HOLDOUT 63, generate both, E2) and submission
+- ALL 33.3 -> 42.9, +9.52 (SE 5.86, z 1.62), +10/-4. nhop (36) 38.9 -> 44.4 (+4/-2; by hops 8/6/0/0 -> 9/6/0/1 of 9). knk (27) 25.9 -> 40.7 (+6/-2; 3/4/0 -> 4/5/2). Cut 26 -> 21; both-right tokens 3767 -> 3661; @4096 17.5 -> 22.2; knk in-think drafts 58 -> 18. One knk X>W.
+- Submitted `ed_f_g15_stop_after_draft_count4_L23` (3 tensors, 14,334 weights). 9 of 12 passes used. Report in report.md.
