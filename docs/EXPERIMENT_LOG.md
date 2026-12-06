@@ -1680,3 +1680,11 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - Both candidates hurt 6-hop chains (see MODEL_FINDINGS, "Generation 15").
 - `ed_f`'s candidate is a strong near-miss. It is significant at the 4,096-token cap and cuts tokens. It is kept in its candidate folder (`delta.npz`) as a possible starting point.
 - Report: `runs/gen_015/REPORT.md`.
+- **2026-12-06 ~13:00 UTC: flaw found in the selection questions (after the decision).**
+  - `reason.nhop_item` draws each mentor at random, so a chain can revisit a person. This affects 20 of the 96 chain puzzles: 2 at 4 hops, 6 at 5 and 12 at 6.
+  - In 6 of the 6-hop puzzles the gold answer equals the 4th mentor. The parent always answers the 4th mentor, so it gets those 6 right by accident.
+  - Scored only on the 148 puzzles without a revisited person:
+    - `ed_f`: 47.3% → 56.1%, **+8.78 (z +2.16)**.
+    - `claude`: +0.00.
+  - The exclusion was found after seeing the results, so the recorded decision stands. Changing it is left to the user.
+  - Proposed for the future: generate only chains that never revisit a person.
