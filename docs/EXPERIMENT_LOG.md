@@ -1661,3 +1661,22 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
   - The editor read its Knights-and-Knaves changes as resampling. Here they net −1.
   - The editor's hold-out gain (+17.5, z 3.3, on 63 puzzles) did not hold on the hidden set.
   - The `ed_f` candidate's selection (6 chunks, then the full job) runs next.
+- **2026-12-06 06:37 UTC: selection result for `ed_f_g15_stop_after_draft_count4_L23`.** 51.79% against the parent's 45.83%: **+5.95 (SE 3.84, z +1.55, +26/−16)**. It is below z ≥ 2, so it does not pass. At 4,096 tokens: 29.17% vs 19.05%, +10.12 (z +3.86). Tokens on puzzles both answer right: −551.
+
+  | size | parent | candidate | +/− | cut (parent → candidate) |
+  |---|---|---|---|---|
+  | chains, 3 hops | 23/24 | 23/24 | +1/−1 | 1 → 1 |
+  | chains, 4 hops | 17/24 | 23/24 | +7/−1 | 3 → 1 |
+  | chains, 5 hops | 0/24 | 2/24 | +2/−0 | 4 → 3 |
+  | chains, 6 hops | 6/24 | 3/24 | +1/−4 | 4 → 9 |
+  | K&K, 5 people | 16/24 | 17/24 | +5/−4 | 8 → 7 |
+  | K&K, 6 people | 8/24 | 12/24 | +6/−2 | 16 → 12 |
+  | K&K, 7 people | 7/24 | 7/24 | +4/−4 | 17 → 16 |
+
+#### Generation 15 decision (2026-12-06, 06:38 UTC)
+
+- **No candidate passed. The gen 8 champion survives** (elitism, `ga decide --guard-z -2 --mmlu-min -3`; no guards were needed).
+- `ed_f`'s gain landed close to its own forecast of +5 to +10. `claude`'s hold-out gain (+17.5) did not hold up.
+- Both candidates hurt 6-hop chains (see MODEL_FINDINGS, "Generation 15").
+- `ed_f`'s candidate is a strong near-miss. It is significant at the 4,096-token cap and cuts tokens. It is kept in its candidate folder (`delta.npz`) as a possible starting point.
+- Report: `runs/gen_015/REPORT.md`.

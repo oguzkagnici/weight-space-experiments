@@ -117,3 +117,6 @@
 {"time": "2026-12-04T22:59:11Z", "cmd": "select", "args": {"wait": false, "priority": 9, "parent_chunks": 32}}
 {"time": "2026-12-05T08:11:28Z", "cmd": "select", "args": {"wait": false, "priority": 9, "parent_chunks": 0}}
 {"time": "2026-12-06T02:20:39Z", "cmd": "decide", "args": {"z": 2.0, "force": null, "bf_z": null, "guard_z": null, "keep": false, "mmlu_min": null, "dry": true}}
+{"time": "2026-12-06T06:37:24Z", "cmd": "decide", "args": {"z": 2.0, "force": null, "bf_z": null, "guard_z": null, "keep": false, "mmlu_min": null, "dry": true}}
+{"time": "2026-12-06T06:37:33Z", "cmd": "decide", "args": {"z": 2.0, "force": null, "bf_z": null, "guard_z": -2.0, "keep": false, "mmlu_min": -3.0, "dry": false}}
+{"time": "2026-12-06T06:37:35Z", "cmd": "report", "args": {"gen": null}}

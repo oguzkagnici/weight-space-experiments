@@ -573,3 +573,23 @@ Two editors (Opus 5.5 fork, Fable 5.2) independently examined the parent's think
 - LFM3-1.7B answers a one-step lookup from in-context facts ("X's mentor is Y") in a single forward pass about half the time (45% at 1 hop, 10 options), but not a two-step one: at 2 hops it names the first-hop person half the time and is right at chance (10%), and confidently so (log P(gold) −3.14, worse than uniform). In this setting it does one lookup per pass.
 - The champion's edits change none of this; they act only in thinking mode.
 - Repeating the middle layers once (layers 6–17 or 8–15 run twice) lowers the pull toward the first-hop person on every chain length. Only a little of that probability reaches the right answer: on 160 fresh 2-hop questions accuracy goes 9.4% → 13.1% (+10/−4, z 1.61, not significant) and P(gold) 0.10 → 0.12, while P(first-hop person) drops 0.36 → 0.24. The +10–15 points first seen on 40 questions were inflated by picking that subset after looking. Longer chains get no gain, and repeating early (4–11) or late (12–19) layers hurts. Looping a copy of the middle layers weakens the wrong one-hop answer more than it composes a second hop; the effect the Inkling post credits looping with (trained with the loop) does not appear from copying layers alone.
+
+## Generation 15: where thinking-mode reasoning fails (D84)
+
+Editor findings, measured on the champion (gen 8):
+
+- **Knights and Knaves: the model does not stop once it has the answer.** Every finished trace writes the exact final answer as a draft inside its thinking (72/72, all right), then rewrites it about 3.4 more times (about 600 tokens). After the first draft, P(`</think>`) is below 1e-4. The cost behind cut answers sits mostly earlier: most cut traces never reach a draft at all, because the case search runs out of tokens.
+- **Lookup chains: the model miscounts the hops.**
+  - Looking up each single fact is almost never wrong (0.27% of 19,699 claims).
+  - The count of repeated "the mentor of" is exact up to 3 hops. At 4 hops it says "three" (P .74), and from 5 hops on it says "four". Finished-wrong 4-hop answers are the 3rd mentor (9/9).
+  - The count comes from a layer-14 code (mainly head 0), built from attention on the repeated phrase. At 5–6 hops the hidden state cannot be told apart from 4.
+  - When restating the chain, the model stops copying one repeat early (P .44 at 5 hops, .70 at 6).
+- **Hidden-set selection (168 puzzles, 8,192 tokens):**
+  - **A gated `</think>` unit after the final draft, plus a "four, not three" unit (`ed_f`):** +5.95 (z 1.55, +26/−16).
+    - 4-hop chains: 17 → 23 of 24.
+    - Knights and Knaves with 6 people: 8 → 12.
+    - At 4,096 tokens: +10.1 (z 3.86).
+    - It is the strongest token-efficiency gain seen so far: about 550 fewer tokens on puzzles both answer right, and 5,462 → 5,125 mean tokens overall.
+  - **A gated "keep copying" unit (`claude`):** −1.79 (z −0.51). 4-hop chains: +2 net.
+- **6-hop chains get worse under both edits.** Correct answers fall from 6 to 3 (`ed_f`) and from 6 to 2 (`claude`), and cut answers rise from 4 to 9 and from 4 to 13. Pushing copying or counting past 4 without a real count of 5–6 leads into runaway restating.
+- **Parent quirk:** the parent gets 0/24 right at 5 hops but 6/24 at 6 hops. Not yet explained.
