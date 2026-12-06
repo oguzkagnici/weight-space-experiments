@@ -35,22 +35,32 @@ KNK_HEAD = ("A very special island is inhabited only by knights and knaves. Knig
 
 
 # ---------------------------------------------------------------- lookup chains
-def nhop_item(set_name, hops, i, n_people=30, salt=""):
-    """Same generator and prompt as wsp.bench.nhop_item (D80), seeded per (set, hops, i)."""
+def nhop_item(set_name, hops, i, n_people=30, salt="", simple=False):
+    """Same generator and prompt as wsp.bench.nhop_item (D80), seeded per (set, hops, i).
+
+    simple=True (D88): the asked chain must not revisit a person. Random mentors make loops common (20 of 96 gen-15
+    selection chains), and in a loop the gold can equal an earlier mentor, so a wrong-count answer scores. A seed whose
+    chain loops is redrawn with suffix "~k"; the id carries the same suffix, so a redrawn item never shares a cache
+    entry with the looped one. Seeds whose chain is already simple give exactly the old item."""
     from .bench import _names
-    rng = random.Random(f"{salt}{set_name}:nhop:{hops}:{i}")
-    people = _names(rng, n_people)
-    mentor = {p: rng.choice([q for q in people if q != p]) for p in people}
-    start = rng.choice(people)
-    x = start
-    for _ in range(hops):
-        x = mentor[x]
+    for k in range(1000):
+        sfx = "" if k == 0 else f"~{k}"
+        rng = random.Random(f"{salt}{set_name}:nhop:{hops}:{i}{sfx}")
+        people = _names(rng, n_people)
+        mentor = {p: rng.choice([q for q in people if q != p]) for p in people}
+        start = rng.choice(people)
+        walk = [start]
+        for _ in range(hops):
+            walk.append(mentor[walk[-1]])
+        if not simple or len(set(walk)) == len(walk):
+            break
+    x = walk[-1]
     facts = [f"{p}'s mentor is {mentor[p]}." for p in people]
     rng.shuffle(facts)
     q = f"Who is {('the mentor of ' * hops).strip()} {start}?"
     content = ("Here are some facts about a group of people. Each person has exactly one mentor.\n\n" + "\n".join(facts)
                + "\n\n" + q + '\n\nThink step by step, then finish with "The answer is NAME".')
-    return {"id": f"{set_name}:nhop:{hops}:{i}", "messages": [{"role": "user", "content": content}],
+    return {"id": f"{set_name}:nhop:{hops}:{i}{sfx}", "messages": [{"role": "user", "content": content}],
             "meta": {"kind": "nhop", "size": hops, "gold": x, "hops": hops, "people": people}}
 
 
@@ -118,14 +128,15 @@ def knk_item(set_name, n, i, salt=""):
 
 
 # ---------------------------------------------------------------- item sets
-def make_set(set_name, nhop_sizes, knk_sizes, per, salt=""):
-    return ([nhop_item(set_name, h, i, salt=salt) for h in nhop_sizes for i in range(per)]
+def make_set(set_name, nhop_sizes, knk_sizes, per, salt="", simple=False):
+    return ([nhop_item(set_name, h, i, salt=salt, simple=simple) for h in nhop_sizes for i in range(per)]
             + [knk_item(set_name, n, i, salt=salt) for n in knk_sizes for i in range(per)])
 
 
-def selection_items(gen, salt, per=24):
-    """D84: hidden selection set of a generation: nhop 3-6 hops and knk 5/6/7 people, `per` of each (168 at 24)."""
-    return make_set(f"rs{gen}", (3, 4, 5, 6), (5, 6, 7), per, salt=f"{salt}:")
+def selection_items(gen, salt, per=24, simple=True):
+    """D84: hidden selection set of a generation: nhop 3-6 hops and knk 5/6/7 people, `per` of each (168 at 24).
+    D88: chains never revisit a person (simple=True); gen 15 was first drawn with simple=False."""
+    return make_set(f"rs{gen}", (3, 4, 5, 6), (5, 6, 7), per, salt=f"{salt}:", simple=simple)
 
 
 def _bench_items(bench):

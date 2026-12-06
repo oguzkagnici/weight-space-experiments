@@ -479,3 +479,22 @@ The user moved the goal (same experiment, same rules): small training-free edits
   - Caches seeded from committed outputs: bench answers (base and parent), the parent's 63 hold-out answers, and the parent's 256 MMLU-Pro guard answers (`runs/gen_014/selection/champion.jsonl`). Reasoning trace bank rebuilt from `runs/bench/{nhop,knk}` (parent 118/270 right, base 119/270, as in D80).
   - Engine check: the base model reproduced 4 of 4 committed traces byte for byte, and the rebuilt parent GGUF (patched and quantised here) reproduced 3 of 3 committed hold-out traces.
 - **Editors.** Their earlier passes on the unedited model are re-run without charge into the same `work/fwd_NN` folders (`scripts/replay_lost_passes.py`; deterministic, so the outputs are the ones they had). Outputs of passes on edited weights cannot be replayed (the edited weights at the time are lost), so each editor's budget rises from 10 to 12 (2 recovery passes, the same for both). Each editor restarts as a fresh agent from its committed notes and code and rebuilds its edit from its scripts.
+
+## D88 — Chain puzzles must not loop; gen 15 is decided again on a corrected question set (user: "Go with option A")
+
+- **Problem.**
+  - `reason.nhop_item` gave every person a random mentor, so the asked chain could revisit a person.
+  - In the gen 15 selection set this affected 20 of 96 chains: 2 at 4 hops, 6 at 5 and 12 at 6.
+  - In 6 of the 6-hop chains the gold answer equals the 4th mentor. The parent answers the 4th mentor on every chain of 4+ hops, so it scored those 6 by accident.
+  - The flaw was found after the gen 15 decision.
+- **Fix.**
+  - `nhop_item(..., simple=True)` redraws a looping seed with suffix `~k` until the chain visits hops + 1 different people. The id carries the suffix, so the per-item cache never mixes old and new answers.
+  - Seeds whose chain is already simple produce exactly the old item.
+  - `selection_items` now defaults to `simple=True`.
+  - Editor practice and hold-out sets keep `simple=False`, so existing files and editor scripts reproduce. New editor sets should use `simple=True`.
+  - The D80 bench generator (`bench.nhop_item`) is unchanged; its committed results stay as they are.
+- **Gen 15 is decided again, as the user chose.**
+  - The corrected set keeps the 148 puzzles without a loop (byte-identical) and replaces the 20 looping chains with fresh redraws of the same sizes. Their content was not chosen by looking at any result.
+  - The parent and both candidates answer only the 20 new puzzles; the other 148 answers are reused.
+  - The same rule applies: z ≥ 2 at 8,192 tokens; if a candidate passes, the GSM8K-boxed guard z > −2 and MMLU-Pro ≥ −3.
+  - The first decision stays in the history, ledger and `decision_v1.json`, marked as superseded.
