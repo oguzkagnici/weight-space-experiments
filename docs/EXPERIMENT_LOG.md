@@ -1644,3 +1644,20 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - **20:25 UTC:** queued the candidate's selection run.
   - 6 chunks of the same 32-item groups at priority 9, after the `claude` chunks, then the full job at priority 10.
   - Remaining selection work: 4 `claude` chunks + 6 `ed_f` chunks, roughly 12–14 h.
+- **2026-12-06 02:20 UTC: selection result for `claude_g15_copy_continue_L17`.** On 168 puzzles at 8,192 tokens it scored 44.05% against the parent's 45.83%: **−1.79 (SE 3.53, z −0.51, +16/−19)**. It does not pass. At 4,096 tokens it scored 20.24%, +1.19 (z +0.47).
+
+  | size | parent | candidate | +/− | cut (parent → candidate) |
+  |---|---|---|---|---|
+  | chains, 3 hops | 23/24 | 22/24 | +1/−2 | 1 → 2 |
+  | chains, 4 hops | 17/24 | 19/24 | +5/−3 | 3 → 2 |
+  | chains, 5 hops | 0/24 | 0/24 | +0/−0 | 4 → 2 |
+  | chains, 6 hops | 6/24 | 2/24 | +0/−4 | **4 → 13** |
+  | K&K, 5 people | 16/24 | 13/24 | +3/−6 | 8 → 11 |
+  | K&K, 6 people | 8/24 | 10/24 | +4/−2 | 16 → 14 |
+  | K&K, 7 people | 7/24 | 8/24 | +3/−2 | 17 → 16 |
+
+  - The predicted gain on 4-hop chains appears (+2 net) but is small.
+  - At 6 hops, cut traces rise from 4 to 13. The "keep copying" unit most likely makes the model keep restating the chain until the token cap.
+  - The editor read its Knights-and-Knaves changes as resampling. Here they net −1.
+  - The editor's hold-out gain (+17.5, z 3.3, on 63 puzzles) did not hold on the hidden set.
+  - The `ed_f` candidate's selection (6 chunks, then the full job) runs next.
