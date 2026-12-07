@@ -1688,3 +1688,25 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
     - `claude`: +0.00.
   - The exclusion was found after seeing the results, so the recorded decision stands. Changing it is left to the user.
   - Proposed for the future: generate only chains that never revisit a person.
+
+#### Generation 15 decided again on the corrected question set (D88, 2026-12-07 01:52 UTC)
+
+- **New question set.** The 148 puzzles without a loop are unchanged. The 20 looping chains were redrawn (ids `…~k`), and the parent and both candidates answered only those 20.
+  - Answers: `selection/fix/`.
+  - First-run files: `items_v1.jsonl`, `*_v1.jsonl`, `decision_v1.json` and `REPORT_v1.md`.
+  - The first decision stays in `ga_state` history and the ledger. It is superseded by this one.
+
+| candidate | accuracy (parent 42.86%) | diff (SE, z) | +/− | at 4,096 tokens | GSM8K-boxed guard | MMLU-Pro 256 guard |
+|---|---|---|---|---|---|---|
+| `ed_f_g15_stop_after_draft_count4_L23` | 50.60% | **+7.74 (3.58, z +2.16)** | +25/−12 | +10.12 (z +3.86) | +0.40 (z +0.33) | −1.95 (SE 2.0) |
+| `claude_g15_copy_continue_L17` | 42.86% | +0.00 (3.38, z 0.00) | +16/−16 | +2.38 (z +0.94) | – | – |
+
+- **Winner: `ed_f/ed_f_g15_stop_after_draft_count4_L23` → champion `gen015_ed_f_ed_f_g15_stop_after_draft_count4_L23`.** It passes selection and both guards.
+  - The champion is the gen 8 champion plus the editor's layer-23 MLP edit (9 tensors in all), exported as `delta.npz`. The round trip is exact.
+- **By size:**
+  - 4-hop chains: 100% (parent 70.8%).
+  - Knights and Knaves, 5 / 6 / 7 people: 70.8 / 50.0 / 29.2%.
+  - 5–6-hop chains: still about 0 for every model. With the looping chains gone, the parent also scores 0 at 6 hops.
+  - Tokens on puzzles both answer right: −520.
+- **This is the first champion since gen 8, and the first chosen by the reasoning score.**
+- Report: `runs/gen_015/REPORT.md`.

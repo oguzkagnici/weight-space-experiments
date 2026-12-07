@@ -498,3 +498,4 @@ The user moved the goal (same experiment, same rules): small training-free edits
   - The parent and both candidates answer only the 20 new puzzles; the other 148 answers are reused.
   - The same rule applies: z ≥ 2 at 8,192 tokens; if a candidate passes, the GSM8K-boxed guard z > −2 and MMLU-Pro ≥ −3.
   - The first decision stays in the history, ledger and `decision_v1.json`, marked as superseded.
+- **Outcome (2026-12-07).** On the corrected set `ed_f_g15_stop_after_draft_count4_L23` scores +7.74 (z 2.16). Its guards: GSM8K-boxed +0.40 (z 0.33) and MMLU-Pro −1.95. It becomes champion `gen015_ed_f_ed_f_g15_stop_after_draft_count4_L23`.

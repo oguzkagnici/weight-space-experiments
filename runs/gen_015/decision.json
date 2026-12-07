@@ -1,0 +1,106 @@
+{
+ "gen": 15,
+ "parent": "gen008_carry_stack_shortans_L23_finalist_L22",
+ "champion_selection": {
+  "n": 168,
+  "acc": 42.86,
+  "se": 3.82,
+  "cut_share": 31.5,
+  "mean_tokens": 5315,
+  "acc_if_finished": 62.6,
+  "by_size": {
+   "knk5": 66.7,
+   "knk6": 33.3,
+   "knk7": 29.2,
+   "nhop3": 95.8,
+   "nhop4": 70.8,
+   "nhop5": 0.0,
+   "nhop6": 4.2
+  },
+  "at_cap4096": {
+   "n": 168,
+   "acc": 19.05,
+   "se": 3.03,
+   "cut_share": 60.7,
+   "mean_tokens": 3357,
+   "acc_if_finished": 48.5,
+   "by_size": {
+    "knk5": 0.0,
+    "knk6": 0.0,
+    "knk7": 0.0,
+    "nhop3": 91.7,
+    "nhop4": 41.7,
+    "nhop5": 0.0,
+    "nhop6": 0.0
+   }
+  }
+ },
+ "candidates": [
+  {
+   "name": "claude/claude_g15_copy_continue_L17",
+   "acc": 42.86,
+   "n": 168,
+   "acc_diff": 0.0,
+   "acc_diff_se": 3.38,
+   "z": 0.0,
+   "wrong_to_right": 16,
+   "right_to_wrong": 16,
+   "both_right": 56,
+   "tokens_diff_both_right": 140.3,
+   "logp_correct_diff": 0.0,
+   "acc4k": 21.43,
+   "acc4k_diff": 2.38,
+   "acc4k_se": 2.53,
+   "z4k": 0.94,
+   "by_size": {
+    "knk5": 54.2,
+    "knk6": 41.7,
+    "knk7": 33.3,
+    "nhop3": 91.7,
+    "nhop4": 79.2,
+    "nhop5": 0.0,
+    "nhop6": 0.0
+   },
+   "cut_share": 33.9,
+   "weights_changed": 12284,
+   "description": "# claude_g15_copy_continue_L17: keep copying \"the mentor of\" to its true length (gated L17 MLP unit, two neurons)\n\nTARGETED BEHAVIOUR (lookup chains, state tracking). Finished-wrong chains are ONE HOP SHORT: at 4 hops 9 of 9 parent wrong answers are the (h-1)-th mentor. Fact look-ups are not the problem (19,699 \"X's mentor is Y\" claims in bank traces, 0.27% wrong). The error is in COPYING the question: whenever the model restates \"the mentor of the mentor of ... X\" it stops one repetition early, and later re-parses its own short copy. Teacher-forced restatement right after <think> (pass 2): P(stop one early) .01 at h4, .44 at h5, .70 at h6, .74 at h8; after 2,000 chars of its own thinking .24 at h4. In bank traces, 175 of 556 4-hop restatements are one short; all 9 finished-wrong 4-hop traces contain one.\n\nMECHANISM / CHANGE. model.layers.17.feed_forward, neurons 504 and 416 (the two quietest on 24k background tokens, different Q8 blocks), each rebuilt as the same gated unit (12,284 weights: w1 4,094, w3 4,096, w2 4,094 entries):\n- gate (w1 row) = dd + 0.75*cn - 5.72*p. dd = item-paired mean difference of the exact L17 MLP input at the (h-1)-th vs the h-th \" of\" of a restatement (removes the copy-length drift). cn = mean of decision \" of\" states minus the background mean. p = background-mean bias proxy.\n- In-sample firing: at k=h-1, 100% at h4/h5, 95% at h6, 72% at h8; never at k=h (h3-h12); 0.6% of background positions (q99.9 pre-activation 0.72).\n- up (w3 row) = p, scaled so p.x is about 1 at decisions.\n- down (w2 col) = the paired h18 continue-minus-stop residual direction (|.| 2.26), sized for one full shift at the h6 k=h-1 firing, divided by the post_ffn_norm gain and clipped to 0.98x the Q8 block absmax (42% of entries clipped).\n- Estimated residual shift: +2.5/+2.4/+1.5/+0.55 at k=h-1 for h4/5/6/8; -0.2 to -0.5 at k=h.\n- No loop.\n\nREAD GATE (pass 5, edited vs original, paired). P(correct next token) at the k-th \" of\":\n- First restatement: h5 k=h-1 .56 -> 1.00; h6 .30 -> .82; h8 .26 -> .52. Stops at k=h stay .96-1.00 -> .99-1.00.\n- After own thinking: h4 .76 -> .95.\n- 90 fresh own-generator restatements (held out): k=h-1 h5 1.00, h6 .72, h7 .62; k=h .99-1.00.\n- 24 background traces: mean dlogp -0.0035; |d| > 0.5 on 0.33% of tokens.\n\nMEASURED (thinking mode, cap 8,192, paired vs parent):\n- HOLDOUT 63 (rhold, passes 8+9): 33.3 -> 50.8, +17.46 points (SE 5.33, +12/-1). Cut share 41.3 -> 33.3%; mean tokens 5,833 -> 5,530.\n  - Lookup chains (36): +11.1 (+4/-0). By hops, original -> edited, of 9: h3 8 -> 9, h4 6 -> 8, h5 0 -> 1, h6 0 -> 0.\n  - Knights and Knaves (27): +8/-1 (knk5 3 -> 7, knk6 4 -> 5, knk7 0 -> 2). The unit cannot fire on Knights-and-Knaves text, and those traces diverge from the parent within the first 24-1,500 characters. I attribute this part to resampling, not to the mechanism; expect about 0 on Knights and Knaves.\n- Bank nhop:4 x30 + nhop:8 x2 (pass 7; partly used in design): +25.0 (SE 10.0, +10/-2). 4-hop accuracy 46.7 -> 73.3. Wrong (h-1) answers 9 -> 1.\n- Practice nhop 5/6 x16 each (pass 6): +3.1 (SE 5.5, +2/-1).\n\nLIMIT. At 5-6 hops the copy is now exact, but the model then plans \"go up four levels\". Its direct count of the repeats saturates at 4 (pass 1: for h5 the count probe says \"four\" 20/20), and wrong answers remain the 4th mentor. A second, separate bottleneck (hop counting beyond 4) is untouched.\n\nADDENDUM (passes 10-12, after submission; the edit is unchanged):\n- MMLU-Pro direct answer, 256 questions, both: 30.86 -> 30.86, 0 predictions changed; mean logp(correct) -0.007 (SE .003).\n- Knights-and-Knaves replication on all 60 practice puzzles (rprac knk 5/6/7 x20, both, cap 8,192): +7/-4, +5.0 points (pass 11: +4/-1; pass 12: +3/-3).\n- Pooled with the holdout, Knights and Knaves (87 puzzles): +15/-5, +11.5 (SE 5.0). The effect shrinks out of the holdout. It is most likely resampling; there is no change in reasoning markers (Wait -0.09 per 1k tokens, SE .07).\n- The expected selection gain comes from lookup chains at 3-4 hops: holdout +4/-0 of 36 chains; bank 4-hop +10/-2.\n"
+  },
+  {
+   "name": "ed_f/ed_f_g15_stop_after_draft_count4_L23",
+   "acc": 50.6,
+   "n": 168,
+   "acc_diff": 7.74,
+   "acc_diff_se": 3.58,
+   "z": 2.16,
+   "wrong_to_right": 25,
+   "right_to_wrong": 12,
+   "both_right": 60,
+   "tokens_diff_both_right": -520.3,
+   "logp_correct_diff": 0.0,
+   "acc4k": 29.17,
+   "acc4k_diff": 10.12,
+   "acc4k_se": 2.62,
+   "z4k": 3.86,
+   "by_size": {
+    "knk5": 70.8,
+    "knk6": 50.0,
+    "knk7": 29.2,
+    "nhop3": 95.8,
+    "nhop4": 100.0,
+    "nhop5": 8.3,
+    "nhop6": 0.0
+   },
+   "cut_share": 25.6,
+   "guard_diff": 0.4,
+   "guard_se": 1.2,
+   "guard_z": 0.33,
+   "mmlu_diff": -1.95,
+   "mmlu_se": 2.0,
+   "weights_changed": 14334,
+   "description": "# ed_f_g15_stop_after_draft_count4_L23: two gated units in the layer-23 MLP\n\nCHANGED: model.layers.23.feed_forward w1, w3, w2 (14,334 weights after bf16 rounding: w1 4,096, w3 4,095, w2 6,143). No loop.\nSlots: near-duplicate neurons 881 and 5105 folded into n331 (w2[:,331] += .989*w2[:,881] + 1.010*w2[:,5105]) and rebuilt.\n- S (n881), \"stop after the final-format draft\". Gate w1 = 3*(v - 16p) projected off the BOS input; v = sum of three unit mean-difference directions of the L23 MLP input (paragraph break right after an exact-format answer draft inside <think> minus other breaks / all thinking tokens / draft-internal tokens; 17 even-numbered short finished traces); p = mean-input bias proxy. w3 = 4p. w2 = (E[</think>] - mean E[20 reopen openers: But, We, Make, Let, Yes, Wait, ...]) through the final-norm gain and post_ffn_norm gain, norm 4.5, clipped to .98 of the Q8 block absmax.\n- C4 (n5105), \"do not say three when the count is four\". Gate w1 = 6*(v4 - p) off-BOS; v4 = mean difference of the L23 MLP input between 4-hop and 3-hop count probes (\"That means we need to go up\"). w3 = .27*(p - .16 v4). w2 = (0.45*E[\" four\"] - E[\" three\"]) through the same gains, norm 2.25 before clipping.\n\nTARGETED BEHAVIOUR AND EVIDENCE (parent trace bank and read passes).\n1. Knights and Knaves: every finished parent trace writes the exact CONCLUSION draft inside <think> (72/72, all right) and then re-writes it 3.4 times, about 600 tokens of format fretting; P(</think>) at the break after the draft is < 1e-4. All failures are cuts.\n2. Lookup chains: the model miscounts the nested \"the mentor of\": 9/9 finished-wrong 4-hop answers are the 3rd mentor; probes give \"go up three\" for 4 hops with P .74. The count code is written by layer 14 (head 0, attention mass over the repeated phrase, exact to 3, compressive beyond); at L23 a \"next is 4\" feature is present at 4-hop statements where the model still writes \"three\" (15 of 23).\nREAD GATE (edited, held-out texts): P(</think>) at draft-end breaks < 1e-4 -> .94 (Knights and Knaves, n 36) / .80 (chains, n 15); 116 of 84.7k other thinking positions above .1, all after a settled answer; 0 in 8 cut 7-person prefixes; mean |dlogprob| .002 on other thinking tokens. Held-out 4-hop probes P(three) .33 -> .07; 3-hop unchanged.\n\nMEASURED (paired, 8,192 tokens).\n- HOLDOUT, 63 puzzles: 33.3 -> 42.9, +9.52 points (SE 5.86, z 1.62), wrong->right 10, right->wrong 4. Chains (36): 38.9 -> 44.4, +5.6 (SE 6.8, +4/-2). Knights and Knaves (27): 25.9 -> 40.7, +14.8 (SE 10.3, +6/-2). Cut share 41.3% -> 33.3%; tokens on both-right puzzles 3,767 -> 3,661; at 4,096 tokens 17.5 -> 22.2.\n- Bank dev (32 puzzles, used to choose the edit): 46.9 -> 78.1, +31.3 (SE 11.4, +13/-3).\n- 32 fresh practice puzzles: 43.8 -> 46.9, +3.1 (SE 7.1, +3/-2).\nLIMITS: 5- and 6-hop chains stay wrong (0/18 -> 1/18): the model has no usable count above 4 at the statement (d' 5 vs 4 = 0.14-0.22), so C4 cannot help there. GSM8K and MMLU-Pro were not measured.\n"
+  }
+ ],
+ "winner": "ed_f/ed_f_g15_stop_after_draft_count4_L23",
+ "rule": "z >= 2.0; gsm8k_boxed guard z > -2.0; MMLU-Pro guard diff >= -3.0",
+ "time": 1796608318.4753683
+}
