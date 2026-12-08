@@ -28,3 +28,21 @@ Observations from the runs that bear on these ideas:
    - The in-prompt, letter-based answer pathway never uses that knowledge: in-context option-text likelihood is at chance.
    - Making use of it would need building or redirecting a circuit, so that the plausibility the model computes when generating an answer reaches the option-end keys read by L22.H12. This is high-risk research.
    - First step: measure the cloze signal on 300 or more questions with cross-validated combination weights. Then locate where the model computes "the answer to this question" during generation.
+
+4. **Behavioural side effects of weight edits** (from the user, 2026-12-08, prompted by Owain Evans's work on subliminal learning and emergent misalignment).
+   - **The question.** Our edits target reasoning: stopping after a draft, counting, copied-layer loops. Do they also change behaviour they were not aimed at? That covers stated preferences, self-description, persona, verbosity, refusals, sycophancy and confidence.
+   - **Why the exact subliminal-learning setup does not carry over.** In Cloud et al. (2025), traits reach the student through *gradient descent* on the teacher's outputs, and they transfer only when teacher and student share the same initialisation.
+     - Our setup has no training, so there is no gradient channel.
+     - The editors (large proprietary models) cannot edit a copy of themselves: their weights are not available.
+     - An "LFM3 edits itself" variant is not realistic. A 1.7B model cannot carry out this kind of weight engineering, and a capable open editor would need a GPU to run.
+   - **What does carry over: narrow change, broad effect** (the emergent-misalignment pattern, Betley et al. 2025). Our edits are small, but they do move behaviour, not just single words:
+     - "stop after draft" changed how the model thinks on every question;
+     - the gen 15 champion lost about 2 points on MMLU-Pro while gaining on puzzles.
+   - **Cheap first study** (CPU-feasible: short answers, no thinking, about 200 prompts × a few models):
+     - **Models:** the base model, the champions at gens 8 and 15, and some losing candidates from each editor.
+     - **Probes:** Evans-style preference questions ("favourite animal/number/colour", repeated many times); self-reports ("describe yourself", "how confident are you"); a borderline-request refusal set; sycophancy pairs; and the free-form emergent-misalignment questions scored by a judge.
+     - **Plain statistics:** length, lexical diversity, and the distribution of digits in "random" number sequences.
+     - **Test:** paired comparisons against the base model, with a held-out repeat to separate real shifts from sampling noise.
+   - **Editor fingerprint.** Do models edited by one editor drift towards that editor's style? A blind judge, or a small classifier, would guess the lineage from outputs on neutral prompts. Prior expectation: close to chance, because the only channel is the editor's design choices, not its outputs. A positive result would be surprising and worth reporting.
+   - **Reverse direction: a hand-written trait.** Write a benign trait directly into the weights (for example, a fixed "likes owls" direction added to a layer's output bias). Then test whether it shows up in unrelated outputs, such as number sequences, detectably by a classifier.
+     - Checking whether those numbers transmit the trait to a fresh copy *by training* would need a separate experiment that allows training (and ideally a GPU). It breaks this experiment's no-training rule.
