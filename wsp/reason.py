@@ -9,7 +9,9 @@ Item sets (ids are "<set>:<kind>:<size>:<i>"; bench items keep their own ids "nh
   nhop, knk   the D80 baseline items (runs/bench/<bench>/items.jsonl); the champion's traces exist (trace bank)
   rprac       fresh practice items: nhop 3-6 hops x 20, knk 5/6/7 people x 20 (editors: free use)
   rhold       editor hold-out: nhop 3-6 x 12, knk 5/6/7 x 12 (editors: measure the final edit only, never design on it)
-  rs<gen>     hidden selection items of a generation, seeded with a secret salt kept in gen.json
+  rp16, rh16  D89: loop-free practice (20 per kind and size) and editor hold-out (9 per kind and size) for gen 16
+  rs<gen>     hidden selection items of a generation, seeded with a secret salt kept in gen.json; released to later
+              editors once the generation is decided (D89: rs15)
 
 Knights and Knaves puzzles are made here (same prompt style as the K-and-K test set, which has no 6-person split and
 too few unseen items): every inhabitant makes one statement about one or two inhabitants (atom, and, or, if-then,
@@ -149,9 +151,20 @@ def _bench_items(bench):
     return out
 
 
+def _released_selection(gen):
+    """D89: a decided generation's selection puzzles, released to later editors (with the champion's traces)."""
+    p = os.path.join(ROOT, "runs", f"gen_{gen:03d}", "selection", "items.jsonl")
+    return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+
+
 def build_practice():
+    # D89 (gen 16): loop-free practice rp16 (20 per kind and size) and hold-out rh16 (9 per kind and size = 63), and
+    # the released gen-15 selection set rs15; the earlier sets are unchanged (same ids, same content).
     items = (make_set("rprac", (3, 4, 5, 6), (5, 6, 7), 20) + make_set("rhold", (3, 4, 5, 6), (5, 6, 7), 12)
-             + _bench_items("nhop") + _bench_items("knk"))
+             + _bench_items("nhop") + _bench_items("knk")
+             + make_set("rp16", (3, 4, 5, 6), (5, 6, 7), 20, simple=True)
+             + make_set("rh16", (3, 4, 5, 6), (5, 6, 7), 9, simple=True)
+             + _released_selection(15))
     with open(PRACTICE_FILE, "w") as f:
         for it in items:
             f.write(json.dumps(it) + "\n")

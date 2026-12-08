@@ -499,3 +499,24 @@ The user moved the goal (same experiment, same rules): small training-free edits
   - The same rule applies: z ≥ 2 at 8,192 tokens; if a candidate passes, the GSM8K-boxed guard z > −2 and MMLU-Pro ≥ −3.
   - The first decision stays in the history, ledger and `decision_v1.json`, marked as superseded.
 - **Outcome (2026-12-07).** On the corrected set `ed_f_g15_stop_after_draft_count4_L23` scores +7.74 (z 2.16). Its guards: GSM8K-boxed +0.40 (z 0.33) and MMLU-Pro −1.95. It becomes champion `gen015_ed_f_ed_f_g15_stop_after_draft_count4_L23`.
+
+## D89 — Generation 16: same score and rules, loop-free chains, released gen-15 puzzles (2026-12-08; user: "Yes, you can start generation 16 like that")
+
+- **Parent.** `gen015_ed_f_ed_f_g15_stop_after_draft_count4_L23`.
+  - Its merged weights are tensor-for-tensor identical to the evaluated candidate (gen-8 champion + the candidate's three L23 tensors; checked with `torch.equal` on all 9 files).
+  - So the candidate's cached answers (`rs15`, GSM8K-boxed, MMLU-Pro guard) were copied under the champion's weights key `0eba9e95126f8ad24435` (the engine is deterministic, and the key hashes path and mtime, not content).
+- **Score, guards and editors as in D84.**
+  - 168 hidden puzzles `rs16` (fresh salt, loop-free chains, D88).
+  - Thinking mode, cap 8,192, paired z ≥ 2. Guards: GSM8K-boxed z > −2, MMLU-Pro ≥ −3 points (both vs this parent).
+  - `claude` and `ed_f` (Fable 5.2), 10 passes and 1 candidate each, brief `prompts/editor_task_reason_g16.md`.
+  - Both editors are fresh agents. `claude` is not a fork, so it does not inherit the orchestrator's context.
+- **Targets (suggested starting points, from the gen-15 results).**
+  - `claude`: counting past 4 hops. On 5–6-hop chains the parent finishes and names the 4th mentor in 36 of 39 finished-wrong answers.
+  - `ed_f`: the Knights-and-Knaves search at 6–7 people. 35 of 72 traces are cut; finished answers are right 36 of 37.
+- **New editor sets** (`wsp/reason.py`, `build_practice`; the earlier 494 items are byte-identical):
+  - `rp16`: 140 loop-free practice puzzles.
+  - `rh16`: 63 loop-free hold-out puzzles, 9 per kind and size (`runs/shared/reason_holdout63_g16_ids.json`). The parent's answers run first (`gen_016_rh16_parent`, priority 6).
+- **Released: the gen-15 selection set `rs15`** (decided, so no longer hidden).
+  - Trace banks: this parent (`reason_bank_gen015champ_rs15`) and the previous parent (`reason_bank_gen008champ_rs15`) on the same 168 puzzles. They differ exactly by the gen-15 edit, and they reproduce 50.6% and 42.86%.
+  - This parent's `rs15` answers are cached, so "both" passes on `rs15` cost only the edited model's time.
+- **Pre-run.** The parent's 168 `rs16` answers run in 6 chunks of 32 at priority 9, between editor passes.

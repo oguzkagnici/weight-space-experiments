@@ -1710,3 +1710,12 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
   - Tokens on puzzles both answer right: −520.
 - **This is the first champion since gen 8, and the first chosen by the reasoning score.**
 - Report: `runs/gen_015/REPORT.md`.
+
+### Generation 16 (D89): launched 2026-12-08
+
+- **Container replaced twice since gen 15** (2026-12-07/08). The repo and the gitignored weights and caches survived; the server, watchdog and keep-alive were restarted. The uncommitted `HANDOFF.md` was lost.
+- **Parent:** `gen015_ed_f_ed_f_g15_stop_after_draft_count4_L23`. Its cached answers were copied from the identical candidate (D89).
+- **The parent on the released gen-15 puzzles (168, 8,192 tokens):** chains of 5–6 hops are finished but wrong (39 of 41 finished, 2 right), and 36 of the 39 wrong answers name the 4th mentor. Knights and Knaves at 6–7 people: 28 of 48 cut, finished right 19 of 20.
+- **Editors:** `claude` (fresh agent; focus: counting past 4 hops) and `ed_f` (Fable 5.2; focus: the Knights-and-Knaves search). 10 passes and 1 candidate each.
+- **Queue:** the parent's 63 `rh16` hold-out answers first (priority 6); the 168 `rs16` selection answers in 6 chunks at priority 9.
+- **New idea recorded (user):** behavioural side effects of weight edits (`docs/IDEAS.md`, idea 4).
