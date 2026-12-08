@@ -1,7 +1,7 @@
 # Hypothesis: (A) some layer at the count-statement position separates 5 from 4 hops (held-out paired test); (B/D) the stated count controls continuing the walk.
 from wsp.editor import *
 import json, numpy as np, sys
-D='work/fwd_1/'
+D='work/fwd_01/'
 meta=json.load(open('work/read1_meta.json')); M=json.load(open(D+'meta.json'))
 ti=np.load(D+'topk_ids.npy'); tl=np.load(D+'topk_logprobs.npy')
 def P(k,tid):

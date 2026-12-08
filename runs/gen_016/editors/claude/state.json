@@ -1,6 +1,18 @@
 {
- "passes_used": 0,
- "pending": [
-  "gen_016_claude_p01_223434"
+ "passes_used": 2,
+ "pending": [],
+ "passes": [
+  {
+   "k": 1,
+   "id": "gen_016_claude_p01_223434",
+   "type": "read",
+   "seconds": 1303.8
+  },
+  {
+   "k": 2,
+   "id": "gen_016_claude_p02_453128",
+   "type": "read",
+   "seconds": 2136.6
+  }
  ]
 }
