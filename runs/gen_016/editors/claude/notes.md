@@ -23,3 +23,21 @@
 
 ## Pass 2 (read, original, positions all): work/req_read2.json by code/012
 - 207 bank chain traces truncated right before their FIRST count word (champ rs15 h3-6, g8 rs15 h4-6, g8 270-bank h2/4/8); 8 K&K prefixes (1500 tok), 30 MMLU-Pro think prompts as background. L23 MLP input at all positions, topk 20.
+
+## Pass 2 results (code/014-017)
+- Real first count positions (n 207): P(five) h5 .00, h6 .01; P(four) h4 .24, h5 .40, h6 .41; at h8 five .07 six .07.
+- L23 MLP input at real positions: raw A1 u45 direction AUC 4v5 .79, 4v6 .90; real-data mean-diff LOO AUC 4 vs 5/6 .70.
+- Context (phrase before the count word) shifts the projection a lot. Projecting the A1 direction off the top-k within-h PCs of real count positions (PCs from OTHER puzzles, leave-one-puzzle-out): k=30: u45 AUC 4v5 .89, 4v6 .96; u56 AUC 5v6 .90, 4v6 .96.
+- Machine rebooted around 23:59 (uptime 0); server reported NOT RUNNING afterwards (not touched by me).
+
+## Edit v1 (code/024 with UP=3, W2NORM 4): two count units in L23 MLP
+- Slots: n2400 and n5821 folded into near-duplicate n331 (w2[:,331] += alpha*gamma*w2[:,j]; 1.026*.905 for 2400, 1.023*.940 for 5821).
+- Count direction u = A1 probe mean(h5)+mean(h6)-2 mean(h4) at L23 MLP input, projected off top-30 within-h PCs of real count positions (pass 2), unit norm (work/u_count.npy).
+  Context direction n = mean(real count positions) - mean(background tokens) (work/nctx.npy). Bias proxy q = mean input off top-100 bg PCs, scaled to mean 1 (sd .065; work/biasq_k100.npy).
+- C5 (n5821): w1 = 10*(u + 0.3 n - 3.106 q) [theta = 95th pct of h4 count positions], w3 = 3q, w2 = (E[five]-E[four]) * gF * gP, norm 4 -> 1.77 after Q8 block clip.
+- C6 (n2400): w1 = 10*(u + 0.3 n - 3.923 q) [theta = 95th pct of h5], w3 = 3q, w2 = (E[six]-E[five]) * gF * gP, 1.72 after clip.
+- In-sample (pass-2 count positions) fire rates: C5 h3 0, h4 .08, h5 .63, h6 .94; C6 h4 0, h5 .07, h6 .70. Background fire 10/10k (C5), 3/10k (C6); K&K/MMLU 0; sink tokens far below.
+- LOO estimates (code/021-022): C5 hit h5 ~.6-.7 at h4 false ~.05-.1.
+
+## Pass 3 (read, edited v1): work/req_read3.json by code/026
+- P1/P2/P3 probes on 12 held-out rp16 puzzles x h3-6 (3 phrasings, exact copy) + P4short (copy one short, h4-6); 48 champ rs15 chain traces (first 2000 tokens; later count statements are new positions); 3 K&K + 10 MMLU background.
