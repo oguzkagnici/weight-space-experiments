@@ -1,8 +1,6 @@
 {
- "passes_used": 5,
- "pending": [
-  "gen_016_ed_f_p06_262104"
- ],
+ "passes_used": 7,
+ "pending": [],
  "passes": [
   {
    "k": 1,
@@ -33,6 +31,18 @@
    "id": "gen_016_ed_f_p05_44d26b",
    "type": "read",
    "seconds": 804.9
+  },
+  {
+   "k": 6,
+   "id": "gen_016_ed_f_p06_262104",
+   "type": "read",
+   "seconds": 1747.8
+  },
+  {
+   "k": 7,
+   "id": "gen_016_ed_f_p07_370a33",
+   "type": "generate",
+   "seconds": 3906.3
   }
  ]
 }
