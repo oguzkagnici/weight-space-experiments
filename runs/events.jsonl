@@ -131,3 +131,6 @@
 {"time": "2026-12-08T19:52:48Z", "cmd": "brief", "args": {"editor": null}}
 {"time": "2026-12-08T19:53:15Z", "cmd": "select", "args": {"wait": false, "priority": 9, "parent_chunks": 32}}
 {"time": "2026-12-09T13:16:58Z", "cmd": "select", "args": {"wait": false, "priority": 9, "parent_chunks": 0}}
+{"time": "2026-12-09T23:41:46Z", "cmd": "decide", "args": {"z": 2.0, "force": null, "bf_z": null, "guard_z": null, "keep": false, "mmlu_min": null, "dry": true}}
+{"time": "2026-12-09T23:42:15Z", "cmd": "guard", "args": {"priority": 9, "cands": "claude/claude_g16_count5_6_copy_L23", "mmlupro": false}}
+{"time": "2026-12-09T23:42:23Z", "cmd": "guard", "args": {"priority": 9, "cands": "claude/claude_g16_count5_6_copy_L23", "mmlupro": true}}
