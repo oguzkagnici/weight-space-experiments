@@ -4,9 +4,10 @@ import json, re
 R=reason_items()
 pat=re.compile(r'(?:the mentor of )+', re.I)
 cre=re.compile(r'\b(three|four|five|six)\b (?:levels|steps|times|hops|generations|mentors)|go(?:es)? up (three|four|five|six)\b')
+import sys; K=sys.argv[1]
 for mdl in ['original','edited']:
     print('==',mdl)
-    for l in open(f'work/fwd_05/gen_5_{mdl}.jsonl'):
+    for l in open(f'work/fwd_0{K}/gen_{K}_{mdl}.jsonl'):
         r=json.loads(l); h=R[r['id']]['meta']['size']
         if h<5: continue
         t=r['think'] or ''

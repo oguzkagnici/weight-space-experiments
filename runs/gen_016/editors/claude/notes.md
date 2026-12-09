@@ -68,3 +68,12 @@
 - Unit in repurposed quietest-w2 neuron n3214 (w2 col norm .198): w1 = 20*(dK + rK - 5.687 q), w3 = 3q, w2 = (E[" the"] - mean E[134 stop-next tokens]) * gF * gP, norm 4 -> 1.81 after clip.
 - My script (code/036) loaded the embedding in float64 (~2 GB); the kernel OOM-killed a process at that moment and the server reported NOT RUNNING afterwards. Not restarted by me.
 ## Pass 6 (generate both, same 32 rs15 chain ids as pass 5, edit v3)
+- 04:25 container restart (coordinator): queue and files survived; p06 still queued, not charged. Deleted r2_bg_L23.npy and pass-2 L23 inputs to save disk.
+
+## Pass 6 results (edit v3, same 32 rs15 chains): +6.25 (SE 6.25), +3/-1
+- h4 8->7 (one cut), h5 0->3 (5:15, 5:17, 5:18~1 now right, answer = 5th mentor), h6 0->0. Cut share 12.5 -> 46.9%; tokens on both-right +850.
+- First restatement exact at h5 10/12 (v2: ~3/12): the copy unit works at k=4.
+- h6: RUNAWAY copying (restatements of 18, 51, 45 repeats): copy gate fires at k=6 at h6 (in-sample 91%) -> it never stops. code/037.
+## Edit v4 = v2 + copy unit with gate dK + rK - 1.0*r6 (r6 = mean k>=6 minus mean k=5 copy positions), threshold 90th pct of correct stops (t 3.968). code/036 args 90 1.0, code/038.
+- In-sample fire: h4k4 .04, h5k4 .60, h5k5 .25, h6k4 .72, h6k5 .66, h6k6 .22, h6k7 .14, h8k6 .20 (runaway bounded).
+## Pass 7 (generate both, same 32 rs15 ids, edit v4)
