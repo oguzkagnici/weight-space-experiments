@@ -68,8 +68,62 @@ def restore(champ, out_dir=None):
     print(f"{champ}: restored {len(meta)} tensors into {wdir}")
 
 
+def export_dir(wdir, out):
+    """Like export() but for an arbitrary weights dir (e.g. a candidate's edited/); writes <out>/delta.npz."""
+    arrays, meta, total = {}, {}, 0
+    for fn in sorted(os.listdir(wdir)):
+        if not fn.endswith(".safetensors"):
+            continue
+        tname = fn[: -len(".safetensors")]
+        new = load_file(os.path.join(wdir, fn))["tensor"].to(torch.bfloat16)
+        base = _base(tname)
+        assert new.shape == base.shape and base.dtype == torch.bfloat16, (tname, new.shape, base.dtype)
+        nb, bb = new.view(torch.int16).flatten(), base.view(torch.int16).flatten()
+        idx = torch.nonzero(nb != bb).flatten()
+        k = tname.replace(".", "_")
+        arrays[f"{k}__idx"] = idx.numpy().astype(np.int64)
+        arrays[f"{k}__val"] = nb[idx].numpy().astype(np.int16)
+        meta[tname] = {"file": fn, "shape": list(new.shape), "n_changed": int(idx.numel()), "dtype": "torch.float32",
+                       "mtime_ns": os.stat(os.path.join(wdir, fn)).st_mtime_ns}
+        total += idx.numel()
+    p = os.path.join(out, "delta.npz")
+    np.savez_compressed(p, **arrays, meta=np.array(json.dumps(meta)))
+    print(f"{out}: {total} changed weights in {len(meta)} tensors -> {p} ({os.path.getsize(p)/1e3:.0f} kB)")
+    return total
+
+
+def restore_dir(delta_dir, wdir):
+    """Rebuild weights into wdir from <delta_dir>/delta.npz + base, preserving mtimes (and the weights key)."""
+    z = np.load(os.path.join(delta_dir, "delta.npz"))
+    meta = json.loads(str(z["meta"]))
+    os.makedirs(wdir, exist_ok=True)
+    for tname, m in meta.items():
+        k = tname.replace(".", "_")
+        flat = _base(tname).clone().view(torch.int16).flatten()
+        flat[torch.from_numpy(z[f"{k}__idx"])] = torch.from_numpy(z[f"{k}__val"])
+        t = flat.view(torch.bfloat16).reshape(m["shape"])
+        p = os.path.join(wdir, m["file"])
+        save_file({"tensor": t.to(getattr(torch, m.get("dtype", "torch.float32").split(".")[-1]))}, p)
+        os.utime(p, ns=(m["mtime_ns"], m["mtime_ns"]))
+    print(f"restored {len(meta)} tensors into {wdir}")
+
+
 if __name__ == "__main__":
-    cmd, champ = sys.argv[1], sys.argv[2]
+    cmd = sys.argv[1]
+    if cmd == "export-dir":          # export-dir <weights_dir> <out_dir>
+        wdir, out = sys.argv[2], sys.argv[3]
+        n = export_dir(wdir, out)
+        import tempfile, shutil
+        tmp = tempfile.mkdtemp(); restore_dir(out, tmp)
+        for fn in os.listdir(tmp):
+            a = load_file(os.path.join(tmp, fn)); b = load_file(os.path.join(wdir, fn))
+            assert torch.equal(a["tensor"].to(torch.bfloat16), b["tensor"].to(torch.bfloat16)), fn
+            assert os.path.getsize(os.path.join(tmp, fn)) == os.path.getsize(os.path.join(wdir, fn)), fn
+        shutil.rmtree(tmp); print("round trip: identical bf16 weights and file sizes")
+        sys.exit(0)
+    elif cmd == "restore-dir":       # restore-dir <delta_dir> <weights_dir>
+        restore_dir(sys.argv[2], sys.argv[3]); sys.exit(0)
+    champ = sys.argv[2]
     if cmd == "export":
         export(champ)
         # round-trip check into a scratch dir

@@ -1,0 +1,26 @@
+{
+ "label": "claude_g16_count5_6_copy_L23",
+ "editor": "claude",
+ "gen": 16,
+ "time": 1796822005.9022264,
+ "tensors": {
+  "model.layers.23.feed_forward.w1.weight": {
+   "changed_bf16": 6144,
+   "numel": 15728640,
+   "rel_change": 0.4158293902873993,
+   "sha_bf16": "45d73ba872b1ff5a"
+  },
+  "model.layers.23.feed_forward.w2.weight": {
+   "changed_bf16": 8185,
+   "numel": 15728640,
+   "rel_change": 0.04453142359852791,
+   "sha_bf16": "ad2a09ad7af03286"
+  },
+  "model.layers.23.feed_forward.w3.weight": {
+   "changed_bf16": 6142,
+   "numel": 15728640,
+   "rel_change": 0.03310959413647652,
+   "sha_bf16": "f0e359c698037aaa"
+  }
+ }
+}

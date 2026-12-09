@@ -90,3 +90,6 @@
 ## Chosen for holdout: v3 (best dev). edited/ restored from work/edit_v3 (identical to the pass-6 snapshot).
 ## Passes 9-10: holdout rh16 63 (32 + 31), generate both, cap 8192, edit v3.
 ## Pass 9 (holdout part 1, 32 chains h3-6): +18.75 (SE 8.32, z 2.25), +7/-1; h3 8->8, h4 7->8, h5 0->5 of 9, h6 0->0 (5 of 32 h6); cut 25%.
+## Pass 10 (holdout part 2, 31: 4 chains + 27 K&K): K&K +6/-6 (units never fire there; resampling).
+## Holdout total (63 rh16, code/041): 42.9 -> 52.4, +9.52 (SE 7.05, z 1.35), +13/-7. Chains +7/-1, K&K +6/-6. Cut 28.6 -> 41.3% (h6 cut 1 -> 7, runaway copying). Mean tokens 5117 -> 5918; acc@4096 23.8 -> 23.8; both-right token change -244.
+## Submitted: claude_g16_count5_6_copy_L23 (= edit v3, edited/). Report in report.md.
