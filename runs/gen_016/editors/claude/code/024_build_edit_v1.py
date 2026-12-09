@@ -2,7 +2,7 @@
 # make the model say "five" (C5) / "six" (C6) at count-word positions of 5/6-hop chains, and stay silent elsewhere.
 from wsp.editor import *
 import json, numpy as np, torch, sys
-BETA=0.3; A=10.0; UP=3.0; W2NORM=float(sys.argv[1]) if len(sys.argv)>1 else 4.0; Q5=95; Q6=95
+BETA=0.3; A=float(sys.argv[2]) if len(sys.argv)>2 else 10.0; UP=3.0; UP6=float(sys.argv[3]) if len(sys.argv)>3 else 3.0; W2NORM=float(sys.argv[1]) if len(sys.argv)>1 else 4.0; Q5=95; Q6=95
 pfx='model.layers.23.feed_forward.'
 w1=load_original(pfx+'w1.weight').clone(); w3=load_original(pfx+'w3.weight').clone(); w2=load_original(pfx+'w2.weight').clone()
 # --- fold 2400 and 5821 into 331
@@ -38,11 +38,11 @@ def out_col(a,b,j):
     lim=0.98*others; vc=torch.maximum(torch.minimum(v,lim),-lim)
     print(f'  col {j} {a}-{b}: norm before {v.norm():.2f} after clip {vc.norm():.2f} cos {float(vc@v/vc.norm()/v.norm()):.3f}')
     return vc.float()
-units=[(5821,t5,'five','four'),(2400,t6,'six','five')]
+units=[(5821,t5,'five','four',UP),(2400,t6,'six','five',UP6)]
 info={}
-for j,t,a,b in units:
+for j,t,a,b,up in units:
     g=gate_row(t)
-    w1[j]=torch.tensor(g,dtype=torch.float32); w3[j]=torch.tensor(UP*p,dtype=torch.float32)
+    w1[j]=torch.tensor(g,dtype=torch.float32); w3[j]=torch.tensor(up*p,dtype=torch.float32)
     w2[:,j]=out_col(a,b,j)
     # report gate pre-activations
     gc=XC@g; gb=XB@g; gs=sink@g
@@ -50,4 +50,4 @@ for j,t,a,b in units:
     info[j]=dict(t=float(t),word=a,against=b)
 print(save_edit(pfx+'w1.weight',w1)); print(save_edit(pfx+'w3.weight',w3)); print(save_edit(pfx+'w2.weight',w2))
 np.save('work/gate5821.npy',w1[5821].numpy()); np.save('work/gate2400.npy',w1[2400].numpy()); np.save('work/biasp.npy',p)
-json.dump(dict(beta=BETA,a=A,up=UP,w2norm=W2NORM,q5=Q5,q6=Q6,units=info),open('work/edit_v1.json','w'))
+json.dump(dict(beta=BETA,a=A,up=UP,up6=UP6,w2norm=W2NORM,q5=Q5,q6=Q6,units=info),open('work/edit_current.json','w'))

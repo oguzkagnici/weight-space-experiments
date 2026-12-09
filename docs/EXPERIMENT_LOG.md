@@ -1719,3 +1719,5 @@ Knights and Knaves (K-and-K test), 40 puzzles each with 3/5/7 people, thinking m
 - **Editors:** `claude` (fresh agent; focus: counting past 4 hops) and `ed_f` (Fable 5.2; focus: the Knights-and-Knaves search). 10 passes and 1 candidate each.
 - **Queue:** the parent's 63 `rh16` hold-out answers first (priority 6); the 168 `rs16` selection answers in 6 chunks at priority 9.
 - **New idea recorded (user):** behavioural side effects of weight edits (`docs/IDEAS.md`, idea 4).
+- 2026-12-08 ~23:59 UTC: container restart. All files survived; the server and watchdog stopped. Both editor agents survived (`claude` submitted pass 3 at 00:10). At the 00:10 check-in, the server, watchdog and keep-alive were restarted, and `ed_f`'s interrupted pass 3 was requeued without charge.
+- 2026-12-09 ~00:15 UTC: the `ed_f` agent (Fable 5.2) stopped on the Fable usage limit, which resets 2026-12-12 17:00 UTC. It had used 2 of 10 passes; its pass 3 is still queued, and its notes, code, work and current edit are saved. `claude` continues.

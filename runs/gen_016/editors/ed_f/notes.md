@@ -13,3 +13,6 @@
 - v2: write = -mean E["?" tokens] (gain-mapped), projected off the gain-mapped embeddings of the 60 tokens most predicted where the gate fires (95% of non-? mass) and the mean embedding; profile: "?" tokens -.25, alternatives 0.000, vocab sd .008. Gate TH 2.25 (covers 89% of P(?) mass), K 2, C3 0.4 (expected -4.4 logits at the median Q event).
 - pass 3 (read, edited v2) on the pass-1 texts.
 - NOTE (transparency): 013_build2.py first forgot to write the new w2 column (only the fold was saved). Found right after queuing pass 3, before it ran; I re-saved the edit and replaced the w2 file in my own work/fwd_03_snapshot with the corrected one (same w1/w3), so pass 3 measures the intended v2.
+- (machine rebooted during pass 3; server came back by itself and re-ran it.)
+- pass 3 result (v2, C3 .4): Q events dlogp(?) mean -3.21 (slope ~ -1.35/act); sum P(?) 348 -> 98.6; non-Q positions mean |dlogp| .0028 (q99 .039); top-1 changed at 245 positions, 225 of them had "?" as top-1 (new top-1 '.', ' (', ':', ','). Clean.
+- pass 4 (generate both, cap 8192): v2 with C3 .8 (K 2, TH 2.25, NALT 60) on rs15 knk 5/6/7 i=8..14 + chains (h3 x2, h4 x3, h5 x3, h6 x3; sorted index 3..).

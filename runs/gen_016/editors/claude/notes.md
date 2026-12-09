@@ -41,3 +41,10 @@
 
 ## Pass 3 (read, edited v1): work/req_read3.json by code/026
 - P1/P2/P3 probes on 12 held-out rp16 puzzles x h3-6 (3 phrasings, exact copy) + P4short (copy one short, h4-6); 48 champ rs15 chain traces (first 2000 tokens; later count statements are new positions); 3 K&K + 10 MMLU background.
+
+## Pass 3 results (code/027, 028), edit v1 (A=10, UP=3 both)
+- Held-out probes (rp16): h3/h4 unchanged (P(three) .86/.50/.84; P(four) h4 .13-.19; gates never fire). h5: P(five) P1 .005 (gate margin ~0, fires 50%), P2 .47, P3 .998. h6: P(five) .96-1.0, P(six) .00-.36 (C6 too weak vs C5).
+- P4short (copy one short): h5 does not fire (gate follows the copy), h6 fires (five 1.0).
+- Bank traces (first 2000 tokens): first count statement P(five) h5 .39 (4/11 >.5; 7/11 have some statement >.5), h6 five .90 / six .00; h4: first statements unchanged, 1/10 traces has a later statement with P(five)>.5. K&K/MMLU: 0 fires.
+## Edit v2 (code/024 args 4.0 20 12): same directions/thresholds, gate slope A=20 for both, UP 3 (C5) and 12 (C6).
+## Pass 4 (read, edited v2): same texts as pass 3, topk only.
