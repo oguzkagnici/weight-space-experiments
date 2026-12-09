@@ -48,3 +48,8 @@
 - Bank traces (first 2000 tokens): first count statement P(five) h5 .39 (4/11 >.5; 7/11 have some statement >.5), h6 five .90 / six .00; h4: first statements unchanged, 1/10 traces has a later statement with P(five)>.5. K&K/MMLU: 0 fires.
 ## Edit v2 (code/024 args 4.0 20 12): same directions/thresholds, gate slope A=20 for both, UP 3 (C5) and 12 (C6).
 ## Pass 4 (read, edited v2): same texts as pass 3, topk only.
+## Pass 4 results (edit v2)
+- Probes: h3/h4 unchanged. h5 P(five): P1 .13, P2 .74, P3 1.00. h6 P(six): P1 1.00, P3 1.00, P2 .00 (five .999; C6 silent on that phrasing).
+- Bank traces, first count statement: h5 five .53 (5/11 >.5); h6 six .51 (6/12), five .40; h4 first statements unchanged; 2/10 h4 traces have a later statement with P(five)>.5.
+- Copy of v2 weights in work/edit_v2/.
+## Pass 5 (generate both, cap 8192): rs15 chains 12 x h5, 12 x h6, 8 x h4 (work/req_gen5.json); parent cached.
