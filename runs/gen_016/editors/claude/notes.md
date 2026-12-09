@@ -84,3 +84,8 @@
 - code/039-040: the v4 copy gate fires on 12.5 non-" of" tokens per 10k in chain traces ('-', '.', ':', ' is'), and the saturated push writes " the" there ("mentor is the the"). A suppression direction did not separate (it fired on 41% of all " of"). Margins: wrong stops median .83 (75th pct 2.27); non-of false fires median .36 (90th 1.18).
 ## Edit v5 = v2 + graded copy unit: same gate direction/threshold as v4 (dK + rK - r6, Q90), but slope A=2 and up 1.5q (was 20 and 3q) so the push grows with the margin (~ +2 logits at false-fire margins, ~+6 at margin 1, ~+15 at 2.3; rough calibration from C5 in pass 3). code/036 args 90 1.0 2.0 1.5. Weights in work/edit_v5/.
 ## Pass 8 (generate both, same 32 rs15, edit v5)
+
+## Pass 8 results (edit v5): 0.0 (SE 6.35), +2/-2. h4 8->6 (one cut, one "The answer is MAGRAS" all-caps formatting miss = resampling), h5 0->2 (5:0, 5:11~1), h6 0. Cut 43.8%.
+## Dev summary (same 32 rs15 ids, paired vs parent): v2 -3.1 (+0/-1); v3 +6.25 (+3/-1); v4 +3.1 (+3/-2); v5 0.0 (+2/-2).
+## Chosen for holdout: v3 (best dev). edited/ restored from work/edit_v3 (identical to the pass-6 snapshot).
+## Passes 9-10: holdout rh16 63 (32 + 31), generate both, cap 8192, edit v3.
