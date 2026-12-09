@@ -77,3 +77,10 @@
 ## Edit v4 = v2 + copy unit with gate dK + rK - 1.0*r6 (r6 = mean k>=6 minus mean k=5 copy positions), threshold 90th pct of correct stops (t 3.968). code/036 args 90 1.0, code/038.
 - In-sample fire: h4k4 .04, h5k4 .60, h5k5 .25, h6k4 .72, h6k5 .66, h6k6 .22, h6k7 .14, h8k6 .20 (runaway bounded).
 ## Pass 7 (generate both, same 32 rs15 ids, edit v4)
+
+## Pass 7 results (edit v4, same 32 rs15): +3.1 (SE 7.1), +3/-2
+- h4 8->6 (two cuts), h5 0->2, h6 0->1 (6:0 right, answered the 6th mentor). Cut 12.5 -> 46.9%. Runaway restatements still in 4 h6 traces.
+- Side effect in rs15:nhop:4:12: "Lozomin's mentor is the the?" -> the copy unit fires outside " of" positions and pushes " the" into fact statements; leads to confusion.
+- code/039-040: the v4 copy gate fires on 12.5 non-" of" tokens per 10k in chain traces ('-', '.', ':', ' is'), and the saturated push writes " the" there ("mentor is the the"). A suppression direction did not separate (it fired on 41% of all " of"). Margins: wrong stops median .83 (75th pct 2.27); non-of false fires median .36 (90th 1.18).
+## Edit v5 = v2 + graded copy unit: same gate direction/threshold as v4 (dK + rK - r6, Q90), but slope A=2 and up 1.5q (was 20 and 3q) so the push grows with the margin (~ +2 logits at false-fire margins, ~+6 at margin 1, ~+15 at 2.3; rough calibration from C5 in pass 3). code/036 args 90 1.0 2.0 1.5. Weights in work/edit_v5/.
+## Pass 8 (generate both, same 32 rs15, edit v5)

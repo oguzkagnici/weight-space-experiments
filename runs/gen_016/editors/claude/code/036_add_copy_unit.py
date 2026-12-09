@@ -2,7 +2,7 @@
 from wsp.editor import *
 import json, numpy as np, torch
 import sys
-A=20.0; UP=3.0; W2NORM=4.0; Q=int(sys.argv[1]) if len(sys.argv)>1 else 95; GAM=float(sys.argv[2]) if len(sys.argv)>2 else 0.0
+A=float(sys.argv[3]) if len(sys.argv)>3 else 20.0; UP=float(sys.argv[4]) if len(sys.argv)>4 else 3.0; W2NORM=4.0; Q=int(sys.argv[1]) if len(sys.argv)>1 else 95; GAM=float(sys.argv[2]) if len(sys.argv)>2 else 0.0
 pfx='model.layers.23.feed_forward.'
 w1=load(pfx+'w1.weight').clone(); w3=load(pfx+'w3.weight').clone(); w2=load(pfx+'w2.weight').clone()   # current edit = v2
 used={1228,3401,3793,6986,881,5105,331,2400,5821}
