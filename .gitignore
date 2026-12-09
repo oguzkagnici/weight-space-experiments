@@ -16,3 +16,4 @@ runs/heldout/*gpqa*.jsonl
 *.tmp
 # D84: rebuilt from runs/bench/{nhop,knk}/*_cap8192.jsonl (already committed)
 runs/shared/reason_bank_*.jsonl
+runs/shared/behav1_*_out.jsonl

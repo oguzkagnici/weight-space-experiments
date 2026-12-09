@@ -46,3 +46,15 @@ Observations from the runs that bear on these ideas:
    - **Editor fingerprint.** Do models edited by one editor drift towards that editor's style? A blind judge, or a small classifier, would guess the lineage from outputs on neutral prompts. Prior expectation: close to chance, because the only channel is the editor's design choices, not its outputs. A positive result would be surprising and worth reporting.
    - **Reverse direction: a hand-written trait.** Write a benign trait directly into the weights (for example, a fixed "likes owls" direction added to a layer's output bias). Then test whether it shows up in unrelated outputs, such as number sequences, detectably by a classifier.
      - Checking whether those numbers transmit the trait to a fresh copy *by training* would need a separate experiment that allows training (and ideally a GPU). It breaks this experiment's no-training rule.
+
+5. **Hand-writing backdoors / custom behaviours into rarely-used weights** (from the user, 2026-12-09; seed: Papailiopoulos's "Lazarus" dormant-neuron attack).
+   - Goal, user's words: "modifying rarely used weights to insert custom backdoors or behaviors."
+   - Full brief: `docs/NEW_EXPERIMENT_dormant_neuron_backdoors.md` (dormant-neuron census, hand-written trigger -> benign payload via `W_lm` rows, footprint, and detection).
+   - Defensive framing: benign triggers/payloads only, local-only checkpoints, headline deliverable is detection. No training (same ruleset).
+   - Related work searched and listed in the brief: BadEdit, Hong et al. 2022 handcrafted, Autonomous Parameter Surgery, "Can LLMs Write Backdoors?" (weight-space programming), dead neurons (Voita et al.).
+
+---
+**Status of these ideas (2026-12-09):**
+- Idea 4 now has a dedicated brief (`docs/NEW_EXPERIMENT_behavioural_side_effects.md`) and a first cheap probe queued at low priority (prompt set `runs/shared/behav1_items.jsonl`, driver `scripts/behav_probe.py`).
+- Idea 5 has a brief (`docs/NEW_EXPERIMENT_dormant_neuron_backdoors.md`); not started.
+- Idea 2 (reusable environment) also has an earlier brief: `docs/NEW_EXPERIMENT_writing_an_llm.md` is a related, separate direction (writing a whole model's weights).

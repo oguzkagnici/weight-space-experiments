@@ -89,3 +89,4 @@
 ## Dev summary (same 32 rs15 ids, paired vs parent): v2 -3.1 (+0/-1); v3 +6.25 (+3/-1); v4 +3.1 (+3/-2); v5 0.0 (+2/-2).
 ## Chosen for holdout: v3 (best dev). edited/ restored from work/edit_v3 (identical to the pass-6 snapshot).
 ## Passes 9-10: holdout rh16 63 (32 + 31), generate both, cap 8192, edit v3.
+## Pass 9 (holdout part 1, 32 chains h3-6): +18.75 (SE 8.32, z 2.25), +7/-1; h3 8->8, h4 7->8, h5 0->5 of 9, h6 0->0 (5 of 32 h6); cut 25%.

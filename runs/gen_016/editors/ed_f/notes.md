@@ -16,3 +16,6 @@
 - (machine rebooted during pass 3; server came back by itself and re-ran it.)
 - pass 3 result (v2, C3 .4): Q events dlogp(?) mean -3.21 (slope ~ -1.35/act); sum P(?) 348 -> 98.6; non-Q positions mean |dlogp| .0028 (q99 .039); top-1 changed at 245 positions, 225 of them had "?" as top-1 (new top-1 '.', ' (', ':', ','). Clean.
 - pass 4 (generate both, cap 8192): v2 with C3 .8 (K 2, TH 2.25, NALT 60) on rs15 knk 5/6/7 i=8..14 + chains (h3 x2, h4 x3, h5 x3, h6 x3; sorted index 3..).
+- pass 4 result (Q unit, C3 .8; 21 K&K + 11 chains from rs15, paired): 56.2 -> 53.1, -3.1 (SE 9.5, +4/-5). Behaviour changed as designed ("?" per 1k tokens 6.7 -> 0.9 in K&K, Actually 2.4 -> .9, Wait 1.5 -> .7) BUT K&K tokens did not fall (6597 -> 6872; first case split 2643 -> 3678 tokens): the self-question episodes are a habit, not the cause of length. Chains: tokens 3449 -> 2874, accuracy unchanged (5-6 hop errors are the count). Q unit = NULL for accuracy; dropped.
+- New target L: "close after the solution list". Parent rs15 K&K: 10-12 of 35 cut traces already contain a correct full role list; ~715 tokens follow the first correct list (re-verification, uniqueness checks, format talk) before the draft that S closes on.
+- pass 5 (read, original): prefixes of K&K traces from 3 banks cut 30 tokens after a correct full list (<3900 tokens), L23 w1 input all positions + top20.
