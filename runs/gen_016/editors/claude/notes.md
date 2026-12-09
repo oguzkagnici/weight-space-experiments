@@ -53,3 +53,18 @@
 - Bank traces, first count statement: h5 five .53 (5/11 >.5); h6 six .51 (6/12), five .40; h4 first statements unchanged; 2/10 h4 traces have a later statement with P(five)>.5.
 - Copy of v2 weights in work/edit_v2/.
 ## Pass 5 (generate both, cap 8192): rs15 chains 12 x h5, 12 x h6, 8 x h4 (work/req_gen5.json); parent cached.
+
+## Pass 5 results (generate both, rs15 12 h5 + 12 h6 + 8 h4, edit v2): -3.1 (SE 3.1), +0/-1
+- h4 8->7 (one now says "three"), h5 0->0, h6 0->0; cut 12.5% -> 31%; tokens +1,200.
+- The unit acts: first count word h5 "five" 8/12 (parent 0), h6 five 9 / six 3 (parent five 2).
+- But answers stay at the 4th mentor (h6: 5th in 3). Example rs15:nhop:5:13: says "go five steps up", walks 4 "find that mentor's mentor" steps, writes "Step 5? Actually we need 'the mentor of x4 of Mudaidar'" re-reading its own ONE-SHORT restatement, answers M4.
+- Restatement lengths stay h-1 (h5: mostly 4; h6: mostly 5), so count says h but copies say h-1 -> conflict, more "five"/"four" disputes, more cuts.
+- Conclusion: count alone is not sufficient; the one-short copy is the other source of the wrong length.
+
+## Keep-copying unit (code/032-036), added to v2 -> edit v3
+- Copy decision positions: " of" tokens inside "the mentor of" runs in recorded traces (pass 2 C texts, pass 3 T texts), with k = repeats so far, h = true hops.
+- dK = sum over k=4,5 of mean(h>k) - mean(h=k) at L23 input; rK = mean(k>=4) - mean(k<=3). Among actual stops at k=4: correct (h4) vs wrong (h5/6) LOO AUC .91 for dK; k=5 .82.
+- Gate dK + 1.0 rK, threshold = 95th pct of correct stops (ratio to bias proxy q): in-sample fires on wrong stops k4 .66, k5 .84; correct stops ~.05; partial references k<=3 .07; bg chain 39/10k, K&K 0, MMLU 0.
+- Unit in repurposed quietest-w2 neuron n3214 (w2 col norm .198): w1 = 20*(dK + rK - 5.687 q), w3 = 3q, w2 = (E[" the"] - mean E[134 stop-next tokens]) * gF * gP, norm 4 -> 1.81 after clip.
+- My script (code/036) loaded the embedding in float64 (~2 GB); the kernel OOM-killed a process at that moment and the server reported NOT RUNNING afterwards. Not restarted by me.
+## Pass 6 (generate both, same 32 rs15 chain ids as pass 5, edit v3)

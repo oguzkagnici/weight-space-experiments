@@ -1,7 +1,7 @@
 {
- "passes_used": 4,
+ "passes_used": 5,
  "pending": [
-  "gen_016_claude_p05_4b5f71"
+  "gen_016_claude_p06_94e6a9"
  ],
  "passes": [
   {
@@ -27,6 +27,12 @@
    "id": "gen_016_claude_p04_09cc8e",
    "type": "read",
    "seconds": 1278.4
+  },
+  {
+   "k": 5,
+   "id": "gen_016_claude_p05_4b5f71",
+   "type": "generate",
+   "seconds": 2722.1
   }
  ]
 }
